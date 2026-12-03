@@ -139,7 +139,6 @@ export default function SettingsScreen() {
         createdBy: userId,
         usedBy: null,
         usedAt: null,
-        adminSecret: 'BIGBEN2026',
       });
 
       Alert.alert('Code Generated!', `Your new code is:\n\n${randomCode}\n\n(Write this down or copy it)`, [
@@ -216,7 +215,6 @@ export default function SettingsScreen() {
                 adminId: user.uid,
                 targetGroupId: myGroupId,
                 message: 'The leaderboard has been ended by the Admin. You have been placed into a private group.',
-                adminSecret: 'BIGBEN2026',
               });
 
               Alert.alert('Success', 'Leaderboard has been Ended. You are now in a private group.', [
@@ -237,7 +235,7 @@ export default function SettingsScreen() {
   const handleLocalReset = async () => {
     Alert.alert(
       'Reset My Progress',
-      'This will clear your progress report, daily streaks, global leaderboard score, and all saved data. You will start completely fresh.',
+      'This will clear your learning progress, daily streaks, and leaderboard score. Your registered student name will remain locked to this device.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -269,7 +267,7 @@ export default function SettingsScreen() {
                 await scoreService.setGroupId(currentGroupId);
               }
 
-              await AsyncStorage.removeItem('pte_flow_user_name');
+              //await AsyncStorage.removeItem('pte_flow_user_name');
               await AsyncStorage.removeItem('pte_flow_has_synced_v2');
 
               router.replace('/');
@@ -705,7 +703,7 @@ export default function SettingsScreen() {
             <View style={dynamicStyles.itemText}>
               <Text style={dynamicStyles.itemTitle}>Reset My Progress</Text>
               <Text style={dynamicStyles.itemDesc}>
-                Clear your name and score from this device.
+                Reset your learning progress while keeping your registered name.
               </Text>
             </View>
             <MaterialCommunityIcons name="chevron-right" size={24} color={colors.border} />
@@ -815,10 +813,23 @@ export default function SettingsScreen() {
               )}
             </TouchableOpacity>
 
+                        {/* ORIGINAL — PRESERVED FOR RECOVERY
             <TouchableOpacity
               style={[dynamicStyles.item, dynamicStyles.dangerItem]}
               onPress={handleGlobalReset}
               disabled={loading}
+            >
+            */}
+
+            {/* UPDATED — DISABLED */}
+            <TouchableOpacity
+              style={[
+                dynamicStyles.item,
+                dynamicStyles.dangerItem,
+                { opacity: 0.45 },
+              ]}
+              onPress={handleGlobalReset}
+              disabled={true}
             >
               <View
                 style={[

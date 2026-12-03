@@ -1,1064 +1,1052 @@
 export const SUMMARIZE_SPOKEN_QUESTIONS = [
-  
-  //A1 (1-15)
 {
-  id: '1',
-  title: 'Technology in Daily Life',
-  transcript: "Technology is now part of almost everything we do. People use smartphones to communicate, shop, and learn new things. Many workplaces also depend on digital tools to complete tasks faster. However, some people worry that too much screen time can affect health and social skills. Finding a balance between using technology and taking breaks is important for a healthy lifestyle.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/1.mp3",
-  modelAnswer: "The speaker discusses how technology has become integrated into nearly all aspects of modern life, including communication, shopping, learning, and workplace efficiency. While digital tools help people complete tasks faster, concerns are raised regarding the negative effects of excessive screen time on physical health and social skills. Ultimately, the speaker emphasizes that finding a balance between using technology and taking regular breaks is crucial for maintaining a healthy lifestyle."
+  id: "1",
+  title: "The Benefits of Walking",
+  transcript: "Walking is a simple activity that can improve our health. Many people walk every day to travel to work, visit shops or enjoy the outdoors. Walking helps the heart and makes the muscles stronger. It can also help people feel less stressed and sleep better at night. You do not need expensive equipment to start walking. A comfortable pair of shoes is usually enough. Doctors often suggest walking for thirty minutes a day. People who find this difficult can begin with ten minutes and slowly walk for longer. Walking with a friend can also make the activity more enjoyable. Even a short daily walk can make a positive difference to your health.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/1.mp3",
+  modelAnswer: "Walking is an easy and inexpensive way to improve health. It strengthens the heart and muscles, reduces stress and can help people sleep better. People can start with a short walk and gradually increase the time. Walking for thirty minutes each day is recommended, and walking with a friend can make the activity more enjoyable."
 },
 {
-  id: '2',
-  title: 'Healthy Lifestyle Choices',
-  transcript: "Living a healthy lifestyle means eating good food, exercising often, and getting enough sleep. These habits help the body stay strong and prevent sickness. Many people also try to relax by walking outside or spending time with family. Even small daily changes can make health better over time and help people feel happier and more energetic.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/2.mp3",
-  modelAnswer: "The speaker explains that a healthy lifestyle consists of eating nutritious food, exercising regularly, and obtaining sufficient sleep, as these habits strengthen the body and prevent illness. Additionally, relaxation through outdoor walks or family time is recommended. The speaker concludes that even small daily changes can gradually improve health, leading to increased happiness and energy levels."
+  id: "2",
+  title: "Learning to Cook",
+  transcript: "Learning to cook is a useful skill for people of all ages. When people prepare their own meals, they can choose the food they want to eat. They can also control how much salt, sugar and oil they use. Cooking at home may save money because buying ingredients is often cheaper than eating at restaurants. Beginners should start with simple meals, such as soup, eggs or rice. Following a recipe can help people understand each step. It is also important to keep the kitchen clean and wash hands before preparing food. With practice, people become more confident and can try new recipes. Cooking can also be a fun activity for families and friends.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/2.mp3",
+  modelAnswer: "Cooking is a useful skill because it allows people to choose their food and control the ingredients in their meals. Preparing food at home can also save money. Beginners can start with simple recipes and learn by practising. Keeping the kitchen clean is important, and cooking can become an enjoyable activity with family and friends."
 },
 {
-  id: '3',
-  title: 'Environmental Protection',
-  transcript: "Protecting the environment is important because pollution and climate change are growing problems. People can help by recycling, saving electricity, and using less plastic. Governments also make rules to protect forests, rivers, and animals. When communities work together, they can make the planet cleaner and safer for future generations.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/3.mp3",
-  modelAnswer: "People need to protect the environment. Recycling and saving energy help the planet. Working together makes a big difference."
+  id: "3",
+  title: "The Importance of Sleep",
+  transcript: "Sleep is important for both the body and the mind. Most adults need around seven to nine hours of sleep each night. Children usually need more. During sleep, the body rests and the brain processes information from the day. People who do not get enough sleep may feel tired and find it difficult to concentrate. They may also become unhappy or easily annoyed. There are several ways to improve sleep. Going to bed at the same time each night can help the body follow a regular routine. It is also helpful to avoid using phones just before bedtime. A quiet, dark bedroom can make it easier to fall asleep. Good sleep helps people feel ready for the next day.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/3.mp3",
+  modelAnswer: "Sleep helps the body rest and allows the brain to process information. People who do not sleep enough may feel tired and have difficulty concentrating. A regular bedtime, avoiding phones before sleeping and having a quiet, dark bedroom can improve sleep. Getting enough rest helps people feel healthier and more prepared for the day."
 },
 {
-  id: '4',
-  title: 'Online Safety',
-  transcript: "More people use the internet for school, work, and fun, so online safety is very important. Users should avoid sharing personal information and choose strong passwords. Parents and teachers also help children learn how to stay safe online. Simple steps can protect people from problems and make the internet a safer place for everyone.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/4.mp3",
-  modelAnswer: "Online safety is important. People should not share personal information and should use strong passwords. These steps help keep everyone safe."
+  id: "4",
+  title: "Growing Vegetables at Home",
+  transcript: "Growing vegetables at home is becoming popular in many places. People can grow vegetables in gardens, small yards or even containers on balconies. Some easy vegetables for beginners include tomatoes, lettuce and beans. Plants need sunlight, water and healthy soil to grow well. People should check their plants regularly and remove any dead leaves. Growing vegetables can save money because families do not need to buy as many vegetables from shops. Home-grown food is also fresh and can taste very good. Children can learn about nature by helping in the garden. Although plants need time and care, many people find gardening relaxing and enjoyable.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/4.mp3",
+  modelAnswer: "Growing vegetables at home is a useful and enjoyable activity. People can grow simple vegetables in gardens or containers if they provide enough sunlight, water and healthy soil. Home-grown vegetables can save money and provide fresh food. Gardening also teaches children about nature and can help people relax."
 },
 {
-  id: '5',
-  title: 'Public Transport Benefits',
-  transcript: "Public transport, like buses and trains, helps reduce traffic and pollution in busy cities. It is often cheaper and easier than driving a car. Many cities are improving their transport systems to make travel faster and more comfortable. Using public transport also helps protect the environment and supports a more sustainable future.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/5.mp3",
-  modelAnswer: "Public transport is cheap and helps reduce traffic. It is good for the environment. Many cities are improving their systems."
+  id: "5",
+  title: "Using Public Transport",
+  transcript: "Public transport helps people travel around towns and cities. Buses and trains allow many people to travel together instead of using separate cars. This can reduce the number of cars on the roads and help lower air pollution. Public transport can also be cheaper than driving because people do not need to pay for petrol, parking or car repairs. However, passengers need to plan their journeys and check the travel times. Buses and trains may be crowded during busy hours, especially in the morning and evening. Some people prefer driving because it gives them more freedom. Even so, public transport is an important service that helps many people travel every day.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/5.mp3",
+  modelAnswer: "Public transport, including buses and trains, helps people travel around towns and cities. It can reduce traffic and air pollution, and it may cost less than driving a car. Passengers should check travel times and plan their journeys. Although public transport can be crowded, it remains an important service for daily travel."
 },
 {
-  id: '6',
-  title: 'The Importance of Reading',
-  transcript: "Reading helps people learn new ideas and improve their language skills. Teachers often encourage students to read every day, even for a short time. Books can also help people relax and enjoy stories from different cultures. Regular reading supports learning, builds vocabulary, and helps people grow at any age.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/6.mp3",
-  modelAnswer: "Reading helps people learn and relax. It improves language skills. Reading every day is good for everyone."
+  id: "6",
+  title: "Saving Money",
+  transcript: "Saving money is a good habit that can help people in the future. Some people save money to buy something special, while others save for emergencies. A simple way to save is to put a small amount of money aside every week. People can keep their savings in a bank account or a safe place at home. It is also helpful to make a list of things they need before shopping. This can stop them from buying things they do not really need. Children can learn to save by keeping some of their pocket money. Saving may seem difficult at first, but small amounts can grow over time. Good saving habits can make people feel more prepared and confident.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/6.mp3",
+  modelAnswer: "Saving money helps people prepare for future needs and emergencies. People can save small amounts every week in a bank account or at home. Making shopping lists can prevent unnecessary spending. Children can also learn to save their pocket money. Regular saving helps people become more financially prepared."
 },
 {
-  id: '7',
-  title: 'Workplace Teamwork',
-  transcript: "Teamwork is important in many workplaces because it helps people share ideas and solve problems together. When workers communicate well, tasks can be finished faster and with fewer mistakes. Many companies offer training to help employees improve teamwork skills. Good teamwork creates a positive work environment and helps everyone do their best.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/7.mp3",
-  modelAnswer: "Teamwork helps people work better together. Good communication makes tasks easier. It creates a positive workplace."
+  id: "7",
+  title: "Visiting the Library",
+  transcript: "Libraries are useful places where people can read, study and learn new things. Most libraries have books for children and adults, covering many different subjects. Some also provide newspapers, magazines and computers that visitors can use. People can usually borrow books and take them home for a few weeks. Libraries are often quiet places, making them suitable for studying and reading. Many libraries also organise activities for children, such as storytelling and reading clubs. These activities can help children enjoy books and improve their reading skills. Libraries are important because they give people access to information and learning materials without needing to buy them.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/7.mp3",
+  modelAnswer: "Libraries provide books and other learning materials for people of all ages. Visitors can read, study and borrow books to take home. Many libraries also offer computers and activities such as storytelling and reading clubs. They provide a quiet place to learn and give people access to information without buying books."
 },
 {
-  id: '8',
-  title: 'The Value of Exercise',
-  transcript: "Exercise is important for keeping the body healthy and strong. Activities like walking, swimming, or cycling can improve heart health and reduce stress. Even short daily exercise can make a big difference. Health experts encourage people to stay active to support long-term well-being and feel more energetic during the day.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/8.mp3",
-  modelAnswer: "Exercise keeps the body healthy. Walking or cycling helps the heart and reduces stress. Even small exercise is helpful."
+  id: "8",
+  title: "Drinking Enough Water",
+  transcript: "Drinking enough water every day is important for good health. Water helps the body control its temperature and move nutrients around the body. It also helps people stay active and feel well. When people do not drink enough water, they may feel thirsty, tired or have a headache. The amount of water a person needs can depend on the weather and how much exercise they do. People may need to drink more water on hot days or after playing sports. Carrying a water bottle can help people remember to drink regularly. Water is usually a better everyday drink than sugary drinks. Developing a good habit of drinking water can support a healthy lifestyle.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/8.mp3",
+  modelAnswer: "Drinking enough water supports good health by helping control body temperature and move nutrients around the body. Not drinking enough can cause thirst, tiredness and headaches. People may need more water during hot weather or after exercise. Carrying a water bottle can help them drink regularly and choose water instead of sugary drinks."
 },
 {
-  id: '9',
-  title: 'Learning a New Language',
-  transcript: "Learning a new language can help people travel, make friends, and understand different cultures. It also improves memory and communication skills. Many learners use apps, classes, or online videos to practise. With regular practice, people can make steady progress and feel more confident speaking another language.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/9.mp3",
-  modelAnswer: "Learning a new language helps people travel and meet others. It improves memory. Practice helps learners get better."
+  id: "9",
+  title: "Keeping the Environment Clean",
+  transcript: "Keeping the environment clean is everyone's responsibility. People can help by putting rubbish in bins instead of leaving it on the ground. Recycling paper, plastic and glass can also reduce the amount of waste. At home, families can save water by turning off taps when they are not being used. They can also save electricity by switching off lights when they leave a room. Planting trees and flowers can make neighbourhoods more beautiful and provide homes for birds and insects. Schools sometimes organise clean-up activities to teach children about protecting nature. Small actions may seem unimportant, but many people working together can make a big difference to the environment.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/9.mp3",
+  modelAnswer: "People can protect the environment by putting rubbish in bins, recycling and saving water and electricity. Planting trees and flowers can also improve neighbourhoods and support wildlife. Schools can teach children through clean-up activities. Although individual actions may seem small, people working together can make a positive difference."
 },
 {
-  id: '10',
-  title: 'Healthy Sleep Habits',
-  transcript: "Sleep is important for both physical and mental health. People who sleep well often feel more focused and energetic during the day. Experts suggest going to bed at the same time each night and avoiding screens before sleeping. Good sleep habits can improve mood, concentration, and overall well-being.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/10.mp3",
-  modelAnswer: "Good sleep helps people feel focused and happy. Going to bed at the same time is helpful. Good habits improve health."
+  id: "10",
+  title: "Buying Food at the Market",
+  transcript: "Many people visit local markets to buy fresh food for their families. Markets often sell fruit, vegetables, meat, fish and other products. Customers can look at the food before buying it and choose the items they like. Some people enjoy visiting markets because they can speak directly to the sellers. They may also find local products that are not available in large supermarkets. It is useful to prepare a shopping list before going to the market so that important items are not forgotten. People should also check that fresh food looks clean and healthy. Buying food at local markets can support small businesses and help families prepare meals at home.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/10.mp3",
+  modelAnswer: "Local markets offer fresh food such as fruit, vegetables, meat and fish. Customers can choose their products and speak directly with sellers. Preparing a shopping list helps people remember what they need. Buying from local markets can also support small businesses and provide food for family meals."
 },
 {
-  id: '11',
-  title: 'Food Waste Reduction',
-  transcript: "Food waste is a growing problem in many countries. A lot of food is thrown away every day, even though many people do not have enough to eat. Families can reduce waste by planning meals, storing food properly, and buying only what they need. Reducing food waste helps save money and protect the environment.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/11.mp3",
-  modelAnswer: "Food waste is a big problem. People can plan meals and buy only what they need. This helps save money and the environment."
+  id: "11",
+  title: "Exercise and Daily Health",
+  transcript: "Regular exercise helps people stay healthy and feel better. People do not need to visit a gym to be active. They can walk, ride a bicycle, dance or play sports with friends. Exercise makes the heart stronger and helps the body use energy. It can also improve people's mood and help them sleep well. Children should have time to play outside and take part in physical activities. Adults can choose activities that fit their daily routines. It is important to start slowly, especially for people who do not exercise often. Doing some exercise every day is better than doing nothing. Even a short activity can bring health benefits.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/11.mp3",
+  modelAnswer: "Regular exercise helps people improve their health, mood and sleep. Activities such as walking, cycling, dancing and playing sports can keep the body active without visiting a gym. People should choose suitable activities and start slowly. Even a short amount of daily exercise can provide important health benefits."
 },
 {
-  id: '12',
-  title: 'Digital Learning Tools',
-  transcript: "Digital learning tools, such as apps and online videos, help students study in new and interactive ways. These tools allow learners to review lessons at their own pace and practise skills anytime. Teachers also use digital resources to make lessons more engaging. Technology continues to change how people learn around the world.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/12.mp3",
-  modelAnswer: "Digital tools help students learn in new ways. They can study anytime and review lessons. Technology makes learning easier."
+  id: "12",
+  title: "Travelling by Train",
+  transcript: "Travelling by train is a popular way to visit different places. Trains can carry many passengers at the same time, making them useful for travel between towns and cities. Some people choose trains because they can relax, read a book or look out of the window during the journey. Train travel can also reduce the number of cars on busy roads. Before travelling, passengers should check the timetable and buy the correct ticket. They should arrive at the station early enough to find their platform. During busy periods, trains may become crowded, so booking a seat can be helpful. For many people, travelling by train is a comfortable and convenient way to reach their destination.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/12.mp3",
+  modelAnswer: "Trains provide a convenient way to travel between towns and cities while carrying many passengers. Travellers can relax during the journey, and train travel may help reduce road traffic. Passengers should check timetables, buy tickets and arrive early. Booking a seat can also be useful when trains are busy."
 },
 {
-  id: '13',
-  title: 'Community Volunteering',
-  transcript: "Volunteering allows people to help their communities by giving time and support to local projects. Volunteers may clean parks, assist at events, or help people in need. These activities build stronger neighbourhoods and create a sense of connection. Many people find volunteering enjoyable and meaningful.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/13.mp3",
-  modelAnswer: "Volunteering helps the community. People can clean parks or help others. It makes neighbourhoods stronger."
+  id: "13",
+  title: "Taking Care of Pets",
+  transcript: "Many families enjoy having pets at home. Dogs, cats, birds and fish are common household animals. Pets can provide friendship and make people feel happy. However, owning a pet also means having responsibilities. Animals need suitable food, clean water and a safe place to live. Some pets need daily exercise, while others need regular cleaning or special care. Owners should take their animals to a vet when they are sick and make sure they receive the correct vaccinations. Children can help with simple tasks, such as filling a water bowl, but adults must remain responsible for the animal. Taking good care of a pet helps it stay healthy and feel safe.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/13.mp3",
+  modelAnswer: "Pets can provide friendship and happiness, but owners must care for them properly. Animals need suitable food, clean water and a safe home. Some also require exercise, cleaning and visits to the vet. Children can help with simple tasks, although adults remain responsible for their pets' health and safety."
 },
 {
-  id: '14',
-  title: 'The Role of Museums',
-  transcript: "Museums preserve important objects and stories from history, science, and culture. They help people learn about the past and understand different ways of life. Many museums also offer workshops and activities for families and students. Visiting a museum can be both educational and enjoyable.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/14.mp3",
-  modelAnswer: "Museums help people learn about history and culture. They show important objects. Visiting a museum is fun and educational."
+  id: "14",
+  title: "Learning a New Language",
+  transcript: "Learning a new language can help people communicate with others from different countries. It may also make travelling easier and create new opportunities for work or study. At first, learners may find pronunciation and grammar difficult. However, regular practice can help them improve. Listening to songs, watching videos and reading simple stories are useful ways to learn new words. Speaking with other people is also important because it gives learners a chance to use the language. Making mistakes is a normal part of learning, so students should not feel afraid. Even practising for fifteen minutes each day can help people make progress over time.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/14.mp3",
+  modelAnswer: "Learning a new language helps people communicate internationally and can create opportunities for travel, work and study. Learners may find pronunciation and grammar difficult, but regular practice helps them improve. Listening, reading and speaking are useful activities. Students should accept mistakes and practise regularly to make progress."
 },
 {
-  id: '15',
-  title: 'Sustainable Living',
-  transcript: "Sustainable living means making choices that protect the environment and use fewer natural resources. People can save energy, reduce waste, and choose eco-friendly products. Small daily actions, like turning off lights or using reusable bags, can make a big difference. Sustainable living helps create a healthier planet for the future.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/15.mp3",
-  modelAnswer: "Sustainable living means helping the environment. People can save energy and reduce waste. Small actions make a big difference."
+  id: "15",
+  title: "Shopping Online",
+  transcript: "Online shopping allows people to buy products using a computer or mobile phone. Customers can look at many different products without visiting a shop. They can compare prices and read reviews before making a choice. Online shopping is convenient for people who are busy or live far from shopping centres. However, customers should be careful when buying things online. They should check the seller's information, read the product details and make sure the website is safe. Sometimes, the product may look different from its picture, or delivery may take longer than expected. People should also avoid spending too much money. Online shopping can be useful when customers make careful choices.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/15.mp3",
+  modelAnswer: "Online shopping allows customers to compare products and prices without visiting shops. It is convenient for busy people and those living far from shopping centres. However, customers should check sellers, product details and website safety. They should also consider delivery times and control their spending when shopping online."
 },
-
-//A2 16-30
 {
-  id: '16',
-  title: 'Online Shopping Trends',
-  transcript: "Online shopping has grown quickly in recent years because it allows people to buy products from home. Many customers enjoy comparing prices, reading reviews, and receiving fast delivery. However, some shoppers still prefer physical stores because they can see and touch items before buying. As technology improves, online shopping is expected to become even more convenient and popular around the world.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/16.mp3",
-  modelAnswer: "Online shopping is growing because it is easy and fast. People can compare prices and read reviews. Some still like stores, but online shopping is becoming more popular."
+  id: "16",
+  title: "Visiting the Doctor",
+  transcript: "Visiting a doctor is important when people feel unwell or need medical advice. Doctors can ask questions about a person's health and check for signs of illness. They may suggest medicine, rest or other treatment. Before visiting the doctor, patients should think about their symptoms and when they started. It is also useful to bring a list of medicines they are taking. People should follow the doctor's instructions carefully and ask questions if they do not understand something. Regular health checks can also help doctors find some problems early. Taking care of our health and getting medical help when needed can prevent small problems from becoming more serious.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/16.mp3",
+  modelAnswer: "Doctors help people understand health problems and choose suitable treatment. Patients should explain their symptoms and bring information about their medicines. They should follow medical instructions and ask questions when necessary. Regular health checks can help find problems early, while getting medical advice can prevent some conditions from becoming more serious."
 },
 {
-  id: '17',
-  title: 'Work–Life Balance',
-  transcript: "Many people today find it difficult to balance work and personal life. Busy schedules and long working hours can cause stress and tiredness. Experts suggest taking short breaks, planning tasks, and spending time with family or friends. These habits can help people feel more relaxed and focused. A good work–life balance is important for long‑term health and happiness.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/17.mp3",
-  modelAnswer: "Work–life balance is hard for many people. Breaks, planning, and time with family can help reduce stress. A good balance makes life healthier and happier."
+  id: "17",
+  title: "The School Day",
+  transcript: "A typical school day includes lessons, breaks and activities. Students usually study subjects such as English, mathematics, science and history. Teachers explain new ideas and give students work to help them practise. During break time, students can eat, talk with friends and play outside. Some schools also offer sports, music and art activities after lessons. Being organised can help students have a better school day. They should bring the books and materials they need and complete their homework on time. Getting enough sleep and eating a healthy breakfast can also help students concentrate in class. A good school routine helps children learn and develop useful skills.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/17.mp3",
+  modelAnswer: "A school day includes lessons, breaks and different activities that help students learn. Teachers explain subjects and give students opportunities to practise. Students can also enjoy sports, music and art. Good organisation, completing homework, enough sleep and a healthy breakfast can help children concentrate and develop useful skills."
 },
 {
-  id: '18',
-  title: 'Social Media Influence',
-  transcript: "Social media has become a powerful tool for communication and information sharing. People use it to stay connected, follow news, and learn new skills. However, spending too much time online can affect mental health and reduce face‑to‑face interaction. Experts recommend using social media carefully and taking regular breaks. Finding a healthy balance can make social media more positive and useful.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/18.mp3",
-  modelAnswer: "Social media helps people connect and learn, but too much use can be unhealthy. Taking breaks and using it carefully can make it more positive."
-},
-{
-  id: '19',
-  title: 'Urban Green Spaces',
-  transcript: "Green spaces such as parks and gardens play an important role in busy cities. They give people a place to relax, exercise, and enjoy nature. These areas also help reduce air pollution and keep cities cooler. Many governments are creating more green spaces to improve the quality of life for residents. Spending time outdoors can support both physical and mental well‑being.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/19.mp3",
-  modelAnswer: "Parks and green areas help people relax and enjoy nature. They also reduce pollution and make cities cooler. More green spaces improve life in cities."
-},
-{
-  id: '20',
-  title: 'The Future of Work',
-  transcript: "The future of work is changing as technology becomes more advanced. Many jobs now require digital skills, and some tasks are being automated. Workers are encouraged to learn new skills to stay competitive. Remote work is also becoming more common, giving people more flexibility. These changes show that learning and adapting are important for success in the modern workplace.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/20.mp3",
-  modelAnswer: "Work is changing because of technology. People need new skills and sometimes work from home. Learning and adapting help workers stay successful."
-},
-{
-  id: '21',
-  title: 'Healthy Ageing',
-  transcript: "Healthy ageing means staying active, eating well, and keeping the mind engaged as people grow older. Many older adults join exercise classes, learn new hobbies, or volunteer in their communities. These activities help maintain physical strength and social connections. With better healthcare and lifestyle choices, people can enjoy a longer and healthier life.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/21.mp3",
-  modelAnswer: "Healthy ageing means staying active and eating well. Older people can exercise, learn new things, and stay social. These habits help them live healthier lives."
-},
-{
-  id: '22',
-  title: 'Digital Payments',
-  transcript: "Digital payments are becoming more common as people use mobile apps and online banking to pay for goods and services. These methods are fast, convenient, and often more secure than carrying cash. Many businesses now accept digital payments to make transactions easier. As technology continues to develop, digital payments are expected to grow even more.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/22.mp3",
-  modelAnswer: "Digital payments are fast and easy. People use apps instead of cash. More businesses accept them, and they are becoming more common."
-},
-{
-  id: '23',
-  title: 'Travel Safety Tips',
-  transcript: "When travelling, it is important to stay safe and prepared. Travellers should keep important documents in a secure place, stay aware of their surroundings, and follow local rules. It is also helpful to research the destination before arriving. Simple steps like these can make trips more enjoyable and reduce the risk of problems.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/23.mp3",
-  modelAnswer: "Travellers should keep documents safe, follow local rules, and stay aware. These steps help make trips safer and more enjoyable."
-},
-{
-  id: '24',
-  title: 'The Importance of Creativity',
-  transcript: "Creativity helps people solve problems, express ideas, and think in new ways. It is useful in many areas, including school, work, and daily life. Activities like drawing, writing, or brainstorming can help develop creative thinking. Many teachers encourage creativity because it helps students become more confident and independent learners.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/24.mp3",
-  modelAnswer: "Creativity helps people think in new ways and solve problems. Activities like drawing or writing can build creativity. It is useful in school and life."
-},
-{
-  id: '25',
-  title: 'Healthy Relationships',
-  transcript: "Healthy relationships are built on trust, respect, and good communication. Friends, family members, and partners should listen to each other and share their feelings honestly. Spending quality time together also helps strengthen connections. When people feel supported, they are more confident and happier in their daily lives.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/25.mp3",
-  modelAnswer: "Healthy relationships need trust, respect, and good communication. People should listen and spend time together. This helps them feel happy and supported."
-},
-{
-  id: '26',
-  title: 'The Value of Hobbies',
-  transcript: "Hobbies give people a chance to relax, learn new skills, and enjoy their free time. Some people like creative activities such as painting or music, while others prefer sports or outdoor adventures. Having a hobby can reduce stress and improve mental health. It also helps people feel more balanced in their daily lives.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/26.mp3",
-  modelAnswer: "Hobbies help people relax and learn new skills. They reduce stress and make life more enjoyable. Everyone can benefit from having a hobby."
-},
-{
-  id: '27',
-  title: 'Food and Culture',
-  transcript: "Food is an important part of culture because it reflects history, traditions, and local ingredients. People around the world enjoy different flavours and cooking styles. Sharing meals can bring families and communities together. Learning about food from other cultures helps people understand and appreciate diversity.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/27.mp3",
-  modelAnswer: "Food shows culture and traditions. Different places have different flavours. Sharing meals brings people together and helps us understand others."
-},
-{
-  id: '28',
-  title: 'The Benefits of Outdoor Activities',
-  transcript: "Outdoor activities such as hiking, cycling, and picnicking help people stay active and enjoy nature. Spending time outside can reduce stress and improve mood. Many families choose outdoor activities to spend quality time together. Being outdoors also encourages people to disconnect from screens and appreciate the natural world.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/28.mp3",
-  modelAnswer: "Outdoor activities help people stay active and relax. They reduce stress and let families spend time together. Nature is good for health."
-},
-{
-  id: '29',
-  title: 'The Role of Libraries Today',
-  transcript: "Modern libraries offer more than just books. They provide computers, study spaces, and community programs for people of all ages. Many libraries also host workshops and events to support learning. These services make libraries an important part of the community, helping people access information and develop new skills.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/29.mp3",
-  modelAnswer: "Libraries offer books, computers, and programs. They help people learn and find information. Libraries are important for the community."
-},
-{
-  id: '30',
-  title: 'Healthy Digital Habits',
-  transcript: "As technology becomes a bigger part of daily life, developing healthy digital habits is important. People should take breaks from screens, avoid using devices late at night, and choose online content carefully. These habits can protect mental health and improve sleep. Using technology in a balanced way helps people stay productive and healthy.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/30.mp3",
-  modelAnswer: "Healthy digital habits include taking breaks and avoiding screens at night. Good habits help people stay healthy and use technology wisely."
-},
-  
-// B1 (31-81)
-  {
-    id: '31',
-    title: 'Technology in Education',
-    transcript: "In todays rapidly evolving digital age, technology has profoundly impacted how we communicate, work, and learn. The shift to online platforms, particularly in education, has made it easier for students to access learning materials, collaborate with peers, and receive immediate feedback from instructors. However, while these advancements offer numerous benefits, they also present challenges. Issues such as internet connectivity, digital literacy, and maintaining student engagement in virtual environments have become increasingly important. Educators and institutions must find innovative solutions to address these concerns and ensure that technology enhances the learning experience for all students. The future of education depends on a balance between embracing digital tools and overcoming the barriers that come with them.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/31.mp3",
-    modelAnswer: "Technology has transformed education by enabling easier access to materials and collaboration. However, challenges like connectivity and engagement persist. Educators must find solutions to these issues to ensure technology enhances learning. Ultimately, the future of education relies on balancing digital tools with overcoming associated barriers."
-  },
-  {
-    id: '32',
-    title: 'Daily Routines',
-    transcript: "The speaker describes their simple daily routine and explains why it helps them feel organised. They say they usually wake up early in the morning because it gives them enough time to prepare for the day. After getting out of bed, they wash their face, brush their teeth, and eat a light breakfast, usually something quick like toast or fruit. Then they leave home and go to work. During the day, they talk to colleagues, complete tasks, and try to stay focused. When work finishes, they return home feeling a little tired but satisfied. In the evening, they cook dinner, often choosing something easy to make. After eating, they like to relax by watching TV or listening to music. Before going to bed, they prepare things for the next day so they don’t feel rushed in the morning. The speaker says that following a routine helps them stay calm, manage their time, and feel more in control of their life.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/32.mp3",
-    modelAnswer: "The speaker outlines a structured daily routine that begins with waking up early to allow ample preparation time. After morning hygiene and a light breakfast, they attend work, focusing on tasks and colleagues. Evenings involve cooking simple meals, relaxing with media, and preparing for the next day. Ultimately, maintaining this routine promotes calmness, organization, and a sense of control."
-  },
-  {
-    id: '33',
-    title: 'My Favourite Food',
-    transcript: "The speaker talks about their favourite food, which is pizza, and explains why they enjoy it so much. They say pizza is easy to eat, fun to share, and comes in many different flavours, so there is always something new to try. Sometimes they choose a simple cheese pizza, while other times they like toppings such as mushrooms, chicken, or vegetables. They enjoy eating pizza with friends because it creates a relaxed and happy atmosphere. They often order it during celebrations, movie nights, or weekends when they don’t feel like cooking. The speaker also mentions that pizza reminds them of good memories from childhood, such as family dinners or birthday parties. Even though they know it is not the healthiest food, they believe it is fine to enjoy it in moderation. Overall, pizza makes them feel warm, satisfied, and connected to the people they care about.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/33.mp3",
-    modelAnswer: "The speaker describes their fondness for pizza, highlighting its convenience, variety, and communal nature. They enjoy sharing it with friends during celebrations, creating a relaxed atmosphere. Additionally, pizza evokes positive childhood memories of family gatherings. Although acknowledging it is not the healthiest option, the speaker believes moderate consumption brings satisfaction and a sense of connection to loved ones."
-  },
-  {
-    id: '34',
-    title: 'A Visit to the Park',
-    transcript: "The speaker describes a park near their home and explains why they enjoy visiting it. They say the park is not very big, but it has tall trees, green grass, and a small playground. When they walk there after work, they feel the stress of the day slowly disappear. Sometimes they sit on a bench and watch children play, while other times they walk along the path to get some gentle exercise. They enjoy listening to birds, feeling the fresh air, and watching people walk their dogs. On weekends, they sometimes bring a book or a small snack and spend an hour relaxing under a tree. The speaker believes that going to the park helps them clear their mind and feel more positive. They say that even a short visit can make a big difference to their mood, and they feel lucky to have such a peaceful place close to home.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/34.mp3",
-    modelAnswer: "The speaker enjoys visiting a local park featuring trees, grass, and a playground to relieve daily stress. They engage in activities like walking, watching children play, or relaxing on a bench with a book. These visits help clear their mind and boost positivity. Ultimately, they value having such a peaceful, restorative space near their home."
-  },
-  {
-    id: '35',
-    title: 'Learning English',
-    transcript: "The speaker explains why they are learning English and how they practise it every day. They say English is useful for travelling, working, and meeting people from different countries. They enjoy learning new words and expressions because it helps them understand movies, songs, and online content more easily. To improve their skills, they read simple articles, listen to short podcasts, and try to speak with friends who also want to learn. Sometimes they make mistakes, but they believe mistakes are a natural part of learning. They also use language apps to review vocabulary and practise pronunciation. The speaker says learning a language takes time and patience, but it can also be fun and rewarding. They feel proud when they understand something new or when someone understands their English. Their goal is to become more confident and use English in everyday situations.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/35.mp3",
-    modelAnswer: "The speaker explains their motivation for learning English, citing benefits for travel, work, and consuming media. They practice daily through reading, podcasts, language apps, and speaking with friends, accepting mistakes as part of the process. While acknowledging it requires patience, they find the journey rewarding and aim to achieve confidence in everyday communication."
-  },
-  {
-    id: '36',
-    title: 'My Pet Cat',
-    transcript: "The speaker talks about their pet cat and explains why the cat is an important part of their life. They describe the cat as small, friendly, and very playful. It enjoys sleeping in warm places, eating its favourite food, and chasing toys around the house. Sometimes it sits on the speaker’s lap, which makes them feel relaxed and happy. The speaker says that having a pet brings joy and comfort, especially after a long day. They enjoy taking care of the cat by feeding it, brushing its fur, and playing with it in the evenings. The cat also has a funny personality and often does things that make the speaker laugh, such as hiding in boxes or jumping onto soft pillows. The speaker believes that pets make life more enjoyable because they offer companionship and unconditional affection. They feel grateful to have such a loving animal at home.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/36.mp3",
-    modelAnswer: "The speaker discusses their small, playful cat, describing it as a significant source of joy and comfort. They enjoy caring for the pet through feeding and playing, appreciating its funny personality and affectionate nature. The speaker emphasizes that having a pet enhances life by providing companionship, relaxation, and unconditional love after a long day."
-  },
-  {
-    id: '37',
-    title: 'Healthy Habits',
-    transcript: "The speaker talks about the importance of developing simple healthy habits that can easily fit into everyday life. They explain that many people think staying healthy requires big changes, but small actions can make a surprising difference. For example, drinking enough water throughout the day helps the body stay energised and focused. Eating more fruits and vegetables provides vitamins that support the immune system. The speaker also mentions that walking for even twenty or thirty minutes a day can improve mood and reduce stress. They say that healthy habits are easier to maintain when people choose activities they enjoy, such as cycling, dancing, or cooking fresh meals. The speaker encourages listeners to start with one or two small goals instead of trying to change everything at once. Over time, these small steps can become part of a natural routine. They conclude by saying that healthy living is not about perfection but about making consistent choices that help people feel better physically and mentally.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/37.mp3",
-    modelAnswer: "The speaker emphasizes that developing simple healthy habits, such as drinking water and walking, can significantly improve well-being without requiring drastic changes. They suggest choosing enjoyable activities and setting small goals to ensure consistency. Ultimately, the speaker argues that maintaining health is about making steady, positive choices rather than striving for perfection."
-  },
-  {
-    id: '38',
-    title: 'A Weekend Trip',
-    transcript: "The speaker describes a short weekend trip they recently took to a nearby town. They explain that the town was only a couple of hours away, which made it easy to travel without much planning. When they arrived, they visited a local museum where they learned about the area’s history and saw interesting old photographs. After that, they walked through the town centre and tried some traditional food at a small restaurant. The speaker says the highlight of the trip was taking photos of the beautiful scenery, especially the river and the colourful buildings along the streets. In the evening, they relaxed in a quiet café and enjoyed the peaceful atmosphere. Although the trip was short, it helped them forget about work and feel refreshed. They believe that weekend trips are a great way to explore new places, learn something different, and take a break from daily routines without spending too much money or time.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/38.mp3",
-    modelAnswer: "The speaker describes a refreshing weekend trip to a nearby town, highlighting the ease of travel without extensive planning. Activities included visiting a local museum, enjoying traditional food, and photographing scenic views. They conclude that such short trips are an excellent, affordable way to explore new places and escape daily routines."
-  },
-  {
-    id: '39',
-    title: 'Online Shopping',
-    transcript: "The speaker explains why online shopping has become so popular in recent years. They say that many people enjoy the convenience of browsing products from home without needing to travel to a store. Online shops often offer a wider range of items, from clothes and electronics to groceries and household goods. The speaker also mentions that comparing prices is easier online, which helps customers find better deals. However, they warn that online shopping also has some disadvantages. For example, customers cannot touch or try products before buying them, which sometimes leads to disappointment. Delivery delays can also be frustrating, especially when people need something quickly. The speaker advises shoppers to read reviews, check seller ratings, and compare different websites before making a purchase. They conclude that online shopping is useful and efficient, but people should be careful and make informed choices to avoid problems.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/39.mp3",
-    modelAnswer: "The speaker discusses the popularity of online shopping, citing convenience, variety, and ease of price comparison as key benefits. However, they note drawbacks such as the inability to examine products physically and potential delivery delays. Consequently, the speaker advises shoppers to read reviews and research sellers to ensure a safe purchasing experience."
-  },
-  {
-    id: '40',
-    title: 'My First Job',
-    transcript: "The speaker talks about their first job, which was working in a small shop when they were a teenager. They explain that the job involved greeting customers, organising shelves, and helping people find what they needed. At first, they felt nervous because they had never worked before, but their manager was patient and taught them how to handle different situations. Over time, the speaker learned how to communicate politely, manage money at the cash register, and work as part of a team. They say the job taught them responsibility because they had to arrive on time and complete tasks carefully. Although the pay was not very high, the experience was valuable. The speaker believes that a first job is an important step in learning practical skills and understanding how workplaces function. They still remember the lessons they learned and feel grateful for the opportunity.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/40.mp3",
-    modelAnswer: "The speaker reflects on their first job in a small shop, which involved customer service and organizing stock. Although initially nervous, they learned essential skills like communication, teamwork, and money management. The speaker values this experience as it taught them responsibility and provided a practical foundation for understanding how workplaces function."
-  },
-  {
-    id: '41',
-    title: 'Weather Changes',
-    transcript: "The speaker describes how the weather changes throughout the year and how these changes affect daily life. They say that in their country, the seasons are quite different from one another. During the summer, the days are long, hot, and sunny, which encourages people to spend time outdoors. In contrast, winter brings shorter days, colder temperatures, and sometimes heavy rain. The speaker explains that they enjoy sunny weather because it makes them feel energetic, but they also appreciate rainy days because they can stay indoors, read a book, or watch a movie. They mention that weather changes can influence people’s mood and activities, such as choosing what to wear or deciding whether to walk or drive. The speaker concludes by saying that each type of weather has its own charm, and learning to adapt to different conditions helps people enjoy the year more fully.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/41.mp3",
-    modelAnswer: "The speaker describes how seasonal weather changes influence daily life and activities. While summer encourages outdoor time, winter offers opportunities for indoor relaxation. They note that weather affects mood and clothing choices but believe each season has unique charm. Ultimately, the speaker suggests that adapting to these conditions allows for year-round enjoyment."
-  },
-  {
-    id: '42',
-    title: 'The Importance of Sleep',
-    transcript: "The speaker explains that sleep plays a crucial role in maintaining good health, both physically and mentally. They say that when people sleep well, their bodies repair themselves, their memory improves, and their concentration becomes stronger. However, modern lifestyles often make it difficult to get enough rest. Many people stay up late using their phones, watching shows, or finishing work, which reduces the number of hours they sleep. The speaker suggests creating a simple bedtime routine, such as turning off screens early, drinking a warm drink, or reading a book to relax the mind. They also mention that going to bed and waking up at the same time every day helps the body develop a natural rhythm. Although everyone’s sleep needs are different, most adults require around seven to eight hours each night. The speaker concludes that prioritising sleep can improve mood, productivity, and overall well‑being.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/42.mp3",
-    modelAnswer: "The speaker emphasizes the vital role of sleep in physical and mental health, noting that modern lifestyles often hinder adequate rest. To improve sleep quality, they suggest establishing a consistent bedtime routine and avoiding screens. Since adults require around seven to eight hours nightly, prioritizing sleep is essential for enhancing mood, productivity, and overall well-being."
-  },
-  {
-    id: '43',
-    title: 'The Growth of Tourism',
-    transcript: "The speaker discusses how tourism has grown rapidly in recent years due to cheaper flights, easier travel planning, and the influence of social media. They explain that many people now share photos and videos of their trips online, inspiring others to visit the same places. This increase in tourism brings several benefits, such as creating jobs, supporting local businesses, and helping countries develop their infrastructure. However, the speaker also highlights some challenges. Popular destinations can become overcrowded, which puts pressure on the environment and local communities. For example, too many visitors can damage natural areas or make housing more expensive for residents. The speaker suggests that travellers should be more responsible by respecting local cultures, reducing waste, and choosing less crowded destinations. They conclude that tourism can be positive if managed carefully and enjoyed responsibly.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/43.mp3",
-    modelAnswer: "The speaker discusses the rapid growth of tourism driven by affordable travel and social media, highlighting benefits like job creation and infrastructure development. However, this growth causes issues such as overcrowding and environmental strain. Consequently, the speaker urges travelers to act responsibly by respecting local cultures and managing waste to ensure tourism remains positive."
-  },
-  {
-    id: '44',
-    title: 'Teamwork in the Workplace',
-    transcript: "The speaker explains that teamwork is essential in most modern workplaces because it allows people to combine their strengths and achieve better results. They say that when team members communicate clearly, share ideas, and support one another, tasks can be completed more efficiently. Teamwork also encourages creativity, as different perspectives often lead to new solutions. However, the speaker notes that teamwork can be challenging if people do not listen to each other or if responsibilities are unclear. To avoid misunderstandings, they recommend setting clear goals, dividing tasks fairly, and holding regular meetings to check progress. They also emphasise the importance of trust, respect, and a positive attitude. When a team works well together, the workplace becomes more enjoyable, and the quality of work improves. The speaker concludes that teamwork is a skill that can be developed with practice and good communication.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/44.mp3",
-    modelAnswer: "The speaker highlights teamwork as essential for combining strengths and enhancing efficiency in the workplace. While acknowledging challenges like poor communication, they recommend setting clear goals and fostering trust to avoid misunderstandings. Ultimately, effective teamwork improves both the work environment and output quality, making it a vital skill to develop through practice."
-  },
-  {
-    id: '45',
-    title: 'Digital Learning',
-    transcript: "The speaker discusses how digital learning has changed the way people study and gain new skills. They explain that online courses, educational apps, and virtual classrooms allow learners to study from anywhere, making education more flexible and accessible. This is especially helpful for people with busy schedules or those who live far from schools. However, the speaker also points out that digital learning requires strong self‑discipline. Without a teacher physically present, students must manage their own time and stay motivated. Technical problems, such as slow internet or unfamiliar software, can also create challenges. Despite these issues, the speaker believes that digital learning offers many opportunities. It allows learners to choose from a wide range of subjects, learn at their own pace, and review lessons as many times as needed. They conclude that digital learning is becoming an important part of modern education.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/45.mp3",
-    modelAnswer: "The speaker explores how digital learning has transformed education by offering flexibility and accessibility, particularly for those with busy schedules. However, it requires strong self-discipline and can face technical challenges. Despite these issues, the speaker views digital learning as a significant opportunity, allowing students to learn at their own pace and explore diverse subjects."
-  },
-  {
-    id: '46',
-    title: 'Climate Change Awareness',
-    transcript: "The speaker explains that climate change is affecting the planet in many ways, including rising temperatures, stronger storms, and changes in wildlife habitats. They say that scientists have been warning about these issues for years, and more people are now paying attention. The speaker emphasises that climate change is not only an environmental problem but also a social and economic one, as it influences food production, water supply, and human health. They encourage individuals to take small actions, such as reducing waste, using public transport, and saving energy at home. While these actions may seem small, they can make a difference when many people participate. The speaker also mentions the importance of supporting policies and technologies that protect the environment. They conclude that raising awareness is the first step toward creating a more sustainable future.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/46.mp3",
-    modelAnswer: "The speaker explains that climate change impacts not only the environment but also social and economic systems. They emphasize the importance of individual actions, such as reducing waste and saving energy, alongside supporting protective policies. The speaker concludes that raising awareness and taking collective action are essential steps toward creating a sustainable future."
-  },
-  {
-    id: '47',
-    title: 'The Value of Hobbies',
-    transcript: "The speaker talks about the importance of having hobbies and how they can improve a person’s quality of life. They explain that hobbies provide a break from daily responsibilities and help reduce stress. Whether someone enjoys painting, gardening, cooking, or playing a musical instrument, hobbies allow people to express themselves and develop new skills. The speaker also mentions that hobbies can bring people together. Joining a club or taking a class can help individuals meet others with similar interests, which can lead to new friendships. They say that hobbies don’t need to be expensive or time‑consuming; even simple activities like reading or walking can be enjoyable and relaxing. The speaker concludes that hobbies are an essential part of a balanced lifestyle because they bring joy, creativity, and personal growth.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/47.mp3",
-    modelAnswer: "The speaker discusses the value of hobbies in improving quality of life by reducing stress and fostering skill development. Hobbies also facilitate social connections through shared interests. Whether simple or complex, the speaker argues that hobbies are essential for a balanced lifestyle, providing joy, creativity, and opportunities for personal growth."
-  },
-  {
-    id: '48',
-    title: 'City vs. Countryside',
-    transcript: "The speaker compares life in the city with life in the countryside, explaining that each has its own advantages and disadvantages. They say that cities are busy and full of opportunities. People can find a wide range of jobs, entertainment options, and public services. Public transport makes it easy to move around, and there is always something happening. In contrast, the countryside offers a quieter and more peaceful environment. The speaker explains that people living in rural areas often enjoy cleaner air, more space, and a closer connection to nature. However, they may have fewer job opportunities and need to travel longer distances for shopping or healthcare. The speaker concludes that the best place to live depends on personal preferences and lifestyle. Some people enjoy the excitement of the city, while others prefer the calm of the countryside.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/48.mp3",
-    modelAnswer: "The speaker compares city and countryside living, noting that cities offer numerous jobs, services, and entertainment, while the countryside provides peace and a connection to nature. However, rural areas may lack employment opportunities and proximity to amenities. Ultimately, the speaker concludes that the ideal location depends entirely on personal lifestyle preferences."
-  },
-  {
-    id: '49',
-    title: 'The Role of Libraries',
-    transcript: "The speaker explains that libraries continue to play an important role in communities, even in the digital age. They say that libraries are not just places to borrow books; they also offer free internet access, study spaces, and educational programs for people of all ages. Many libraries host workshops, reading clubs, and events that bring the community together. The speaker highlights that libraries provide equal access to information, which is especially important for people who cannot afford books or computers. Librarians also help visitors find reliable information and develop research skills. Although technology has changed the way people read and learn, libraries remain valuable because they support education, creativity, and community connection. The speaker concludes that libraries are essential public spaces that should continue to be supported and appreciated.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/49.mp3",
-    modelAnswer: "The speaker asserts that libraries remain vital community hubs, offering not only books but also free internet, study spaces, and educational programs. They highlight the role of libraries in providing equal access to information and supporting digital literacy. Consequently, the speaker argues that libraries are essential public spaces that foster education and community connection."
-  },
-  {
-    id: '50',
-    title: 'Healthy Eating Challenges',
-    transcript: "The speaker discusses why many people find it difficult to eat healthily, even though they know it is important. They explain that busy schedules often lead people to choose fast food or ready‑made meals because they are quick and convenient. Supermarkets also offer many processed foods that are high in sugar, salt, and fat, making healthy choices harder. The speaker suggests planning meals in advance, preparing simple dishes at home, and keeping healthy snacks available. They also mention that learning basic cooking skills can make healthy eating more enjoyable. While it may take time to change habits, small steps can lead to long‑term improvements. The speaker concludes that healthy eating is not about strict rules but about making better choices whenever possible.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/50.mp3",
-    modelAnswer: "The speaker addresses the difficulty of healthy eating due to busy schedules and the convenience of processed foods. To overcome this, they suggest planning meals, cooking simple dishes, and keeping healthy snacks accessible. The speaker concludes that making consistent, small improvements is more effective than following strict rules for long-term health."
-  },
-  {
-    id: '51',
-    title: 'Volunteering',
-    transcript: "The speaker talks about the benefits of volunteering and how it can make a positive difference in both communities and individuals’ lives. They explain that volunteers help in many areas, such as supporting charities, cleaning public spaces, or assisting at events. These activities improve the community and create a sense of connection among people. The speaker also highlights the personal benefits of volunteering. It allows individuals to learn new skills, gain experience, and meet people from different backgrounds. Volunteering can also increase confidence and provide a sense of purpose. The speaker encourages everyone to try volunteering at least once, even if it is only for a few hours. They conclude that giving time to help others is rewarding and can inspire people to become more active and caring members of society.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/51.mp3",
-    modelAnswer: "The speaker outlines the dual benefits of volunteering for both communities and individuals. While it improves public spaces and supports charities, it also allows volunteers to gain skills, confidence, and a sense of purpose. The speaker encourages participation, concluding that giving time to help others is a rewarding and inspiring experience."
-  },
-  {
-    id: '52',
-    title: 'The Psychology of Motivation',
-    transcript: "The speaker explores how motivation influences human behaviour and explains that it can be divided into two main types: intrinsic and extrinsic. Intrinsic motivation comes from personal interest or enjoyment, such as learning a skill because it feels rewarding. Extrinsic motivation, on the other hand, is driven by external rewards like money, praise, or recognition. The speaker argues that while both types are useful, intrinsic motivation tends to produce longer‑lasting results because it encourages deeper engagement. They also discuss how setting clear goals and breaking tasks into smaller steps can help people stay motivated, especially when facing challenges. The speaker notes that motivation naturally rises and falls, so it is important to build habits that support progress even on low‑energy days. They conclude by saying that understanding what motivates us can improve performance, increase satisfaction, and help us achieve meaningful personal and professional goals.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/52.mp3",
-    modelAnswer: "The speaker distinguishes between intrinsic motivation, driven by personal interest, and extrinsic motivation, based on external rewards. While both are useful, intrinsic motivation fosters deeper engagement. To maintain progress, the speaker recommends setting clear goals and building habits. Ultimately, understanding these drivers enhances performance, satisfaction, and the achievement of personal and professional goals."
-  },
-  {
-    id: '53',
-    title: 'The Future of Work',
-    transcript: "The speaker examines how the world of work is changing due to technology, automation, and remote working trends. They explain that many routine tasks are now performed by machines, which allows companies to operate more efficiently but also requires workers to develop new skills. Jobs that involve creativity, problem‑solving, and emotional intelligence are becoming more valuable because they are harder to automate. The speaker also highlights the rise of remote and hybrid work, which gives employees more flexibility but demands strong communication and time‑management skills. They suggest that lifelong learning will become essential, as people may need to update their skills several times throughout their careers. Although these changes can feel uncertain, the speaker believes they also create opportunities for innovation and personal growth. They conclude that adaptability is the key to thriving in the future workplace.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/53.mp3",
-    modelAnswer: "The speaker discusses how technology and automation are transforming the workplace, making soft skills like creativity and emotional intelligence increasingly valuable. Remote work offers flexibility but requires strong communication. Consequently, lifelong learning and adaptability are essential for navigating these changes. The speaker concludes that embracing innovation and skill updates ensures success in the future workforce."
-  },
-  {
-    id: '54',
-    title: 'Cultural Diversity',
-    transcript: "The speaker discusses the benefits and challenges of cultural diversity in modern societies. They explain that when people from different backgrounds live and work together, they bring unique perspectives, traditions, and ideas. This diversity can lead to greater creativity, stronger problem‑solving, and more innovative solutions. Many successful companies actively seek diverse teams for this reason. However, the speaker also acknowledges that cultural differences can sometimes lead to misunderstandings or communication barriers. To overcome these issues, they recommend developing cultural awareness, practising active listening, and showing respect for different viewpoints. The speaker emphasises that diversity is not just about representation but about creating an environment where everyone feels valued. They conclude that embracing cultural diversity can strengthen communities and lead to more inclusive and dynamic societies.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/54.mp3",
-    modelAnswer: "The speaker highlights the benefits of cultural diversity, such as increased creativity and innovation through unique perspectives. However, they acknowledge potential communication barriers. To overcome these, the speaker advises developing cultural awareness and active listening. Ultimately, creating an inclusive environment where everyone feels valued strengthens communities and leads to more dynamic, successful societies."
-  },
-  {
-    id: '55',
-    title: 'The Influence of Advertising',
-    transcript: "The speaker explains how advertising shapes consumer behaviour, often without people realising it. They describe how companies use emotional appeals, attractive images, and persuasive language to create positive associations with their products. Repetition also plays a key role, as seeing the same message many times makes it more memorable. The speaker notes that advertising is not limited to traditional media; it now appears on social networks, search engines, and even personalised apps. This allows companies to target specific groups based on age, interests, or online behaviour. While advertising can help consumers discover useful products, the speaker warns that it can also encourage unnecessary spending or unrealistic expectations. They encourage listeners to think critically, compare information, and recognise when a message is designed to influence their choices. The speaker concludes that awareness is the best defence against persuasive marketing.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/55.mp3",
-    modelAnswer: "The speaker explains how advertising shapes consumer behavior through emotional appeals, repetition, and targeted digital strategies. While helpful for product discovery, it can encourage unnecessary spending. Therefore, the speaker urges consumers to think critically and recognize persuasive techniques. They conclude that maintaining awareness is the most effective defense against manipulation by marketing messages."
-  },
-  {
-    id: '56',
-    title: 'Mental Health Awareness',
-    transcript: "The speaker highlights the growing importance of mental health awareness in today’s fast‑paced world. They explain that stress, anxiety, and depression affect millions of people, yet many still hesitate to talk about these issues due to fear of judgement. The speaker argues that open conversations can help reduce stigma and encourage people to seek support earlier. They also mention that mental health is influenced by many factors, including work pressure, social relationships, and lifestyle habits. Simple actions such as regular exercise, good sleep, and staying connected with friends can make a significant difference. The speaker emphasises that professional help, such as counselling or therapy, is valuable and should be viewed as a sign of strength rather than weakness. They conclude that raising awareness can create more supportive communities and improve overall well‑being.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/56.mp3",
-    modelAnswer: "The speaker emphasizes the growing importance of mental health awareness, noting that stigma often prevents people from seeking help. They explain that lifestyle factors and work pressure influence well-being. Advocating for open conversations and professional support as signs of strength, the speaker concludes that raising awareness fosters more supportive and healthy communities."
-  },
-  {
-    id: '57',
-    title: 'Sustainable Living',
-    transcript: "The speaker discusses the concept of sustainable living and explains how small lifestyle changes can contribute to a healthier planet. They mention that many environmental problems, such as pollution and climate change, are linked to everyday habits like excessive energy use, waste production, and reliance on single‑use plastics. The speaker suggests practical steps individuals can take, such as using reusable bags, reducing water consumption, and choosing public transport or cycling instead of driving. They also highlight the importance of supporting companies that use eco‑friendly materials and ethical production methods. While these actions may seem minor, the speaker argues that collective effort can lead to significant improvements. They conclude that sustainable living is not about perfection but about making conscious choices that protect the environment for future generations.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/57.mp3",
-    modelAnswer: "The speaker argues that sustainable living involves making small lifestyle changes to address environmental issues like pollution. They suggest practical actions such as reducing waste and supporting ethical companies. Although individual actions seem minor, the speaker emphasizes that collective effort drives significant improvement. Ultimately, conscious choices protect the environment for future generations."
-  },
-  {
-    id: '58',
-    title: 'The Rise of E‑Sports',
-    transcript: "The speaker describes how e‑sports, or competitive video gaming, has grown into a global industry. They explain that professional players train for hours each day, developing quick reflexes, strategic thinking, and strong teamwork skills. Major tournaments attract millions of viewers online and offer large prize pools, similar to traditional sports. The speaker also discusses the debate about whether e‑sports should be considered a real sport. Supporters argue that it requires skill, discipline, and competition, while critics believe it lacks physical activity. Regardless of the debate, the speaker notes that e‑sports continues to expand, with universities offering scholarships and companies investing in teams. They conclude that e‑sports reflects how technology is reshaping entertainment and creating new career opportunities for young people.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/58.mp3",
-    modelAnswer: "The speaker describes the global rise of e-sports, highlighting the rigorous training and skills required by professional players. Despite debates regarding its classification as a real sport, the industry continues to expand through investments and scholarships. The speaker concludes that e-sports demonstrate how technology is reshaping entertainment and creating new career opportunities."
-  },
-  {
-    id: '59',
-    title: 'The Science of Happiness',
-    transcript: "The speaker explores what scientific research reveals about happiness. They explain that while genetics and life circumstances play a role, daily habits and mindset have a significant impact. Studies show that practising gratitude, building strong relationships, and engaging in meaningful activities can increase long‑term happiness. The speaker also mentions that people often chase things like money or status, believing they will bring lasting joy, but these effects are usually temporary. Instead, focusing on experiences, personal growth, and helping others tends to create deeper satisfaction. They emphasise that happiness is not a constant state but a combination of positive emotions and resilience during difficult times. The speaker concludes that understanding the science behind happiness can help people make choices that lead to a more fulfilling life.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/59.mp3",
-    modelAnswer: "The speaker explores the science of happiness, suggesting that daily habits and mindset influence well-being more than external status. Research indicates that gratitude, strong relationships, and meaningful activities foster lasting joy. Emphasizing that happiness combines positive emotions with resilience, the speaker concludes that understanding these principles helps individuals lead more fulfilling lives."
-  },
-  {
-    id: '60',
-    title: 'Urban Planning Challenges',
-    transcript: "The speaker discusses the challenges cities face as populations grow. They explain that issues such as traffic congestion, pollution, and housing shortages are becoming more common in urban areas. Poor planning can lead to overcrowded neighbourhoods, limited green spaces, and inefficient public transport systems. The speaker argues that smart urban planning is essential for improving quality of life. This includes designing walkable streets, expanding public transport, and creating parks that encourage outdoor activity. They also highlight the importance of sustainable building materials and energy‑efficient designs. While these solutions require investment and long‑term planning, the speaker believes they can create healthier, more liveable cities. They conclude that successful urban planning must balance economic growth with environmental protection and community needs.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/60.mp3",
-    modelAnswer: "The speaker discusses challenges in growing cities, such as congestion and pollution, caused by poor planning. They argue for smart urban planning that prioritizes walkable streets, public transport, and sustainability. Although requiring investment, the speaker believes these measures create healthier cities. Ultimately, successful planning must balance economic growth with environmental and community needs."
-  },
-  {
-    id: '61',
-    title: 'The Impact of Music on the Brain',
-    transcript: "The speaker explains how music affects the brain and influences emotions, memory, and concentration. They describe how listening to music can reduce stress by lowering heart rate and calming the nervous system. Certain types of music can also improve focus, making it easier to study or work. The speaker mentions that music is often used in therapy to help people recover from emotional trauma or neurological conditions. Research shows that musical training strengthens parts of the brain responsible for language and problem‑solving. The speaker also notes that music has a social function, bringing people together at concerts, celebrations, and cultural events. They conclude that music is more than entertainment; it is a powerful tool that shapes human experience and supports mental well-being.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/61.mp3",
-    modelAnswer: "The speaker explains music's profound impact on the brain, influencing emotions, memory, and concentration. They highlight its ability to reduce stress and its application in therapy for trauma recovery. Additionally, music strengthens cognitive functions and fosters social connection. The speaker concludes that music is a powerful tool that shapes human experience and supports mental well-being."
-  },
-  {
-    id: '62',
-    title: 'Globalisation and Identity',
-    transcript: "The speaker examines how globalisation has reshaped cultural identity in both positive and challenging ways. They explain that increased travel, international trade, and digital communication have connected people across borders more than ever before. As a result, individuals are exposed to new ideas, languages, and lifestyles, which can broaden perspectives and encourage cultural exchange. However, the speaker also notes that this interconnectedness raises concerns about the loss of local traditions. When global brands, media, and trends dominate, smaller cultural practices may fade or become commercialised. Some communities worry that their unique customs will be replaced by a more uniform global culture. The speaker argues that the solution is not to reject globalisation but to engage with it thoughtfully. By celebrating local heritage while remaining open to global influences, societies can maintain a sense of identity while benefiting from international cooperation. They conclude that cultural preservation and global participation can coexist when approached with awareness and respect.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/62.mp3",
-    modelAnswer: "The speaker examines globalisation's impact on cultural identity, noting that while connectivity broadens perspectives, it risks eroding local traditions. They argue against rejecting globalisation, suggesting instead that societies should thoughtfully engage with it. By celebrating heritage while remaining open to global influences, the speaker concludes that identity and international cooperation can coexist."
-  },
-  {
-    id: '63',
-    title: 'Ethical Consumerism',
-    transcript: "The speaker discusses the rise of ethical consumerism and how it reflects growing public concern about environmental and social issues. They explain that many consumers now consider factors such as fair wages, sustainable materials, and animal welfare when choosing what to buy. This shift has encouraged companies to adopt more transparent practices and highlight their ethical commitments. However, the speaker warns that the market is also filled with “greenwashing,” where companies exaggerate or misrepresent their environmental efforts to attract customers. This makes it difficult for consumers to know which products are genuinely ethical. The speaker suggests researching brands, checking independent certifications, and supporting companies with clear, verifiable policies. They emphasise that ethical consumerism is not about perfection but about making more responsible choices whenever possible. By doing so, individuals can influence industries and contribute to positive global change.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/63.mp3",
-    modelAnswer: "The speaker discusses the rise of ethical consumerism, driven by environmental and social concerns. However, they warn against \"greenwashing,\" which complicates identifying genuine products. To address this, the speaker advises researching brands and certifications. Ultimately, they emphasize that making consistent, responsible choices allows consumers to influence industries and drive positive global change."
-  },
-  {
-    id: '64',
-    title: 'The Evolution of Education',
-    transcript: "The speaker explores how education systems are shifting from traditional memorisation‑based approaches to models that emphasise critical thinking, creativity, and problem‑solving. They explain that modern workplaces require adaptable individuals who can analyse information, collaborate effectively, and apply knowledge in real‑world situations. As a result, many schools are integrating project‑based learning, digital tools, and personalised instruction. The speaker also highlights the growing importance of lifelong learning. With technology and industries evolving rapidly, people must continually update their skills to remain competitive. Online courses and flexible learning platforms make this more accessible than ever. However, the speaker notes that these changes also present challenges, such as ensuring equal access to technology and training teachers to use new methods effectively. They conclude that the evolution of education is essential for preparing future generations to navigate a complex and dynamic world.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/64.mp3",
-    modelAnswer: "The speaker explores the shift in education from memorization to critical thinking and problem-solving, necessitated by modern workplace demands. They highlight the importance of lifelong learning and digital tools but acknowledge challenges like unequal access and teacher training. Conclusively, evolving education is deemed essential for preparing future generations for a dynamic world."
-  },
-  {
-    id: '65',
-    title: 'Economic Inequality',
-    transcript: "The speaker analyses the widening gap between wealthy and low‑income groups in many countries. They explain that factors such as globalisation, automation, and unequal access to education have contributed to this growing divide. High‑skilled workers often benefit from technological advancements, while those in traditional industries may struggle to find stable employment. The speaker argues that economic inequality affects more than just income; it influences health, education, and social mobility. Communities with limited resources often face higher crime rates and fewer opportunities for advancement. To address these issues, the speaker suggests a combination of policy solutions, including investment in education, fair taxation, and support for job training programs. They emphasise that reducing inequality is not only a moral responsibility but also essential for long‑term economic stability. A more balanced society, they conclude, benefits everyone.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/65.mp3",
-    modelAnswer: "The speaker analyzes the widening economic gap caused by factors like automation and globalization. They argue that inequality negatively impacts health, education, and social mobility. To address this, the speaker suggests policy solutions such as education investment and fair taxation, concluding that reducing inequality is crucial for long-term economic stability and societal well-being."
-  },
-  {
-    id: '66',
-    title: 'The Philosophy of Time Management',
-    transcript: "The speaker explains that effective time management is not simply about being efficient but about aligning daily actions with personal values and long‑term goals. They argue that many people focus on completing tasks quickly without considering whether those tasks truly matter. Instead, the speaker encourages listeners to identify what is meaningful to them and prioritise activities that support those priorities. They discuss strategies such as setting boundaries, breaking large projects into smaller steps, and avoiding unnecessary distractions. The speaker also highlights the importance of rest, noting that productivity declines when people ignore their physical and mental limits. By approaching time management as a thoughtful, intentional practice rather than a race against the clock, individuals can create a more balanced and fulfilling life. The speaker concludes that managing time well ultimately means managing attention, energy, and purpose.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/66.mp3",
-    modelAnswer: "The speaker redefines time management not as mere efficiency, but as aligning actions with personal values. They advise prioritizing meaningful tasks, setting boundaries, and ensuring adequate rest to maintain productivity. Ultimately, the speaker concludes that effective time management involves intentional control over one's attention, energy, and purpose rather than just racing against the clock."
-  },
-  {
-    id: '67',
-    title: 'Media Literacy',
-    transcript: "The speaker emphasises the importance of media literacy in an era where information spreads rapidly across digital platforms. They explain that people are constantly exposed to news, advertisements, and social media posts, many of which may be biased, misleading, or incomplete. Without strong critical‑thinking skills, it becomes difficult to distinguish reliable information from misinformation. The speaker encourages listeners to question sources, check facts, and consider the motives behind the content they consume. They also highlight the role of algorithms, which often show users information that reinforces their existing beliefs. This can create “echo chambers” that limit exposure to diverse viewpoints. Developing media literacy, the speaker argues, is essential for making informed decisions and participating responsibly in society. They conclude that in a world filled with information, the ability to evaluate it is more important than ever.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/67.mp3",
-    modelAnswer: "The speaker emphasizes the necessity of media literacy in a digital age filled with biased or misleading information. They highlight risks like \"echo chambers\" caused by algorithms and encourage questioning sources. The speaker concludes that developing strong critical-thinking skills to evaluate information is essential for making informed decisions and responsible societal participation."
-  },
-  {
-    id: '68',
-    title: 'The Future of Healthcare',
-    transcript: "The speaker explores how technological advancements are transforming healthcare. They describe innovations such as personalised medicine, which tailors treatments to an individual’s genetic profile, and artificial intelligence systems that can analyse medical data to assist with diagnosis. Telehealth services have also expanded, allowing patients to consult doctors remotely and access care more conveniently. However, the speaker notes that these developments raise ethical concerns, particularly regarding data privacy and unequal access to technology. They argue that while advanced tools can improve healthcare outcomes, they must be implemented responsibly to avoid widening existing inequalities. The speaker believes that collaboration between governments, medical professionals, and technology companies is essential for creating a fair and effective healthcare system. They conclude that the future of healthcare holds great promise, but thoughtful regulation and inclusive policies will be key to realising its full potential.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/68.mp3",
-    modelAnswer: "The speaker explores how technology like AI and telehealth is transforming healthcare, improving diagnosis and access. However, they raise concerns regarding data privacy and inequality. Emphasizing the need for responsible implementation and collaboration, the speaker concludes that thoughtful regulation is key to realizing healthcare's potential without widening existing disparities."
-  },
-  {
-    id: '69',
-    title: 'The Psychology of Decision‑Making',
-    transcript: "The speaker explains that human decision‑making is influenced by a combination of logic, emotion, and cognitive biases. They describe how people often rely on mental shortcuts, known as heuristics, to make quick choices. While these shortcuts can be helpful, they can also lead to errors in judgement. For example, individuals may focus too heavily on recent events or be overly influenced by first impressions. The speaker also discusses the role of emotions, noting that feelings such as fear or excitement can shape decisions even when people believe they are thinking rationally. To make better choices, the speaker recommends slowing down, gathering more information, and considering alternative perspectives. They conclude that understanding the psychology behind decision‑making can help individuals recognise their biases and make more thoughtful, balanced decisions in both personal and professional contexts.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/69.mp3",
-    modelAnswer: "The speaker explains that decision-making is influenced by logic, emotions, and cognitive biases like heuristics. They note that mental shortcuts and feelings can lead to judgment errors. To improve choices, the speaker recommends slowing down and considering alternatives, concluding that understanding these psychological factors leads to more thoughtful and balanced decisions."
-  },
-  {
-    id: '70',
-    title: 'The Role of Art in Society',
-    transcript: "The speaker explores the many ways art contributes to society. They explain that art is not only a form of entertainment but also a powerful tool for expressing ideas, challenging assumptions, and preserving cultural history. Throughout time, artists have used their work to comment on social issues, inspire change, and reflect the emotions of their communities. The speaker also highlights the emotional impact of art. Whether through music, painting, theatre, or film, artistic expression can bring people together, spark conversations, and encourage empathy. In addition, art plays an important role in education by helping individuals develop creativity and critical‑thinking skills. The speaker concludes that art enriches society by offering new perspectives, connecting people across cultures, and reminding us of our shared humanity.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/70.mp3",
-    modelAnswer: "The speaker explores art's role as a tool for expressing ideas, preserving history, and challenging social assumptions. They highlight its ability to foster empathy and develop critical thinking skills. Ultimately, the speaker concludes that art enriches society by connecting people across cultures, offering new perspectives, and reflecting our shared humanity."
-  },
-  {
-    id: '71',
-    title: 'Global Migration Trends',
-    transcript: "The speaker examines global migration and the reasons people move from one country to another. They explain that some individuals migrate for economic opportunities, seeking better jobs or higher living standards. Others move to escape conflict, political instability, or environmental disasters. Migration can bring significant benefits, such as cultural exchange and economic growth, but it can also create challenges for both migrants and host communities. The speaker notes that migrants often face difficulties such as language barriers, discrimination, and adapting to new social systems. Host countries, meanwhile, must balance the need for labour with concerns about integration and public services. The speaker argues that effective migration policies should focus on fairness, support, and long‑term planning. They conclude that migration is a complex global issue that requires cooperation, understanding, and thoughtful solutions.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/71.mp3",
-    modelAnswer: "The speaker examines global migration driven by economic opportunities and conflict. While acknowledging benefits like cultural exchange, they note challenges for both migrants and host communities, such as integration hurdles. The speaker argues for fair, supportive policies and concludes that migration is a complex issue requiring global cooperation and thoughtful planning."
-  },
-  {
-    id: '72',
-    title: 'The Ethics of Artificial Intelligence',
-    transcript: "The speaker examines the complex ethical questions surrounding artificial intelligence and argues that technological progress must be matched with responsible governance. They explain that AI systems are increasingly used in areas such as healthcare, finance, and law enforcement, where decisions can significantly affect people’s lives. Because these systems learn from data, they may unintentionally reproduce existing biases, leading to unfair or discriminatory outcomes. The speaker also raises concerns about accountability. When an AI system makes a mistake, it is often unclear who should be held responsible — the developer, the organisation using it, or the algorithm itself. They argue that transparency is essential, meaning people should understand how decisions are made and what data is used. The speaker concludes that ethical AI requires collaboration between governments, researchers, and the public to ensure that innovation benefits society without compromising fairness, privacy, or human rights.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/72.mp3",
-    modelAnswer: "The speaker discusses ethical concerns surrounding artificial intelligence, noting that biased data can lead to unfair outcomes in critical sectors like healthcare and law. They highlight the challenge of accountability when errors occur and emphasize the need for transparency. Conclusively, the speaker argues that collaboration between governments, developers, and the public is essential to ensure AI benefits society while protecting human rights."
-  },
-  {
-    id: '73',
-    title: 'The Fragility of Democratic Institutions',
-    transcript: "The speaker explores why democratic institutions, despite appearing stable, can be surprisingly fragile. They explain that democracy relies not only on laws and constitutions but also on shared norms such as trust, transparency, and respect for political processes. When these norms weaken, institutions become vulnerable to manipulation, corruption, and polarisation. The speaker highlights the role of misinformation, which spreads rapidly through digital platforms and can distort public understanding of important issues. They also discuss declining civic engagement, noting that when citizens disengage from voting or public debate, democratic systems lose their foundation. The speaker argues that strengthening democracy requires active participation, independent journalism, and education that promotes critical thinking. They conclude that democracy is not self‑sustaining; it must be continually protected and renewed by informed and engaged citizens.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/73.mp3",
-    modelAnswer: "The speaker argues that democratic institutions are fragile, relying on shared norms like trust and transparency rather than just laws. Weakened norms, misinformation, and declining civic engagement threaten stability. Consequently, the speaker emphasizes that strengthening democracy requires active citizen participation and education, concluding that it must be continually protected and renewed by an informed public."
-  },
-  {
-    id: '74',
-    title: 'The Philosophy of Human Creativity',
-    transcript: "The speaker examines different theories of human creativity and argues that it is far more than a natural talent. They explain that creativity emerges from a combination of knowledge, curiosity, and the willingness to experiment. Many breakthroughs occur when individuals connect ideas from different fields, suggesting that creativity thrives on diversity of experience. The speaker also challenges the belief that constraints limit creativity. Instead, they argue that limitations — such as time, resources, or rules — can actually inspire innovative thinking by forcing people to approach problems from new angles. They highlight examples from art, science, and technology where constraints led to unexpected discoveries. The speaker concludes that creativity is a dynamic process shaped by environment, mindset, and practice, and that nurturing it requires both freedom and structure.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/74.mp3",
-    modelAnswer: "The speaker challenges the view of creativity as innate talent, defining it instead as a combination of knowledge, curiosity, and experimentation. They argue that connecting diverse ideas and embracing constraints can actually inspire innovation. The speaker concludes that creativity is a dynamic process shaped by environment and practice, requiring a balance of freedom and structure to thrive."
-  },
-  {
-    id: '75',
-    title: 'The Future of Global Energy Systems',
-    transcript: "The speaker discusses the global transition from fossil fuels to renewable energy and explains why this shift is both urgent and complex. They note that renewable sources such as solar, wind, and hydro power are becoming more affordable, but large‑scale adoption requires major changes to infrastructure and international cooperation. The speaker highlights the geopolitical implications of this transition. Countries that currently rely on oil and gas exports may face economic challenges, while nations investing in renewable technologies could gain strategic advantages. They also emphasise the importance of energy storage and smart grids, which are essential for managing fluctuating renewable supply. Although the transition presents difficulties, the speaker argues that it offers an opportunity to create cleaner, more resilient energy systems. They conclude that coordinated global action is necessary to achieve long‑term sustainability.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/75.mp3",
-    modelAnswer: "The speaker discusses the complex transition from fossil fuels to renewable energy, noting that affordability alone is insufficient without infrastructure changes. They highlight geopolitical implications and the necessity of energy storage and smart grids. Although difficult, the speaker argues this shift offers a cleaner future, concluding that coordinated global action is essential for long-term sustainability."
-  },
-  {
-    id: '76',
-    title: 'The Sociology of Digital Communities',
-    transcript: "The speaker explores how digital communities shape identity, behaviour, and social norms in the modern world. They explain that online platforms allow people to form connections based on shared interests rather than geography, creating spaces where individuals can express themselves freely. These communities can provide support, encourage creativity, and give marginalised groups a voice. However, the speaker also notes that digital communities can reinforce echo chambers, where people are exposed only to opinions similar to their own. This can intensify polarisation and reduce empathy for differing viewpoints. The speaker discusses how anonymity can lead to both positive and negative outcomes — enabling honest expression but also encouraging harmful behaviour. They conclude that digital communities are powerful social environments that require thoughtful participation and responsible platform design to maximise their benefits and minimise their risks.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/76.mp3",
-    modelAnswer: "The speaker explores how digital communities connect people based on shared interests, fostering creativity and support. However, they note risks such as echo chambers, polarization, and the dual nature of anonymity. Consequently, the speaker concludes that thoughtful participation and responsible platform design are necessary to maximize the benefits of these powerful social environments while minimizing their harms."
-  },
-  {
-    id: '77',
-    title: 'The Philosophy of Scientific Progress',
-    transcript: "The speaker examines how scientific progress is often misunderstood as a straightforward path toward truth. They argue that science advances through cycles of questioning, experimentation, and revision, where old theories are constantly challenged by new evidence. This process can be slow and uncertain, but it is precisely this uncertainty that makes science reliable. The speaker highlights the importance of peer review and replication, which help ensure that findings are accurate and unbiased. They also discuss the ethical responsibilities of scientists, particularly when research has significant social or environmental consequences. The speaker concludes that scientific progress is not simply about discovering facts but about cultivating a culture of curiosity, transparency, and intellectual humility.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/77.mp3",
-    modelAnswer: "The speaker argues that scientific progress is a cyclical process of questioning and revision rather than a straightforward path to truth. They emphasize the value of uncertainty, peer review, and ethical responsibility in ensuring accuracy. Ultimately, the speaker concludes that science relies on cultivating a culture of curiosity, transparency, and intellectual humility."
-  },
-  {
-    id: '78',
-    title: 'The Economics of Innovation',
-    transcript: "The speaker explores how innovation drives economic growth but also creates disruption. They explain that new technologies can increase productivity, open new markets, and improve living standards. However, innovation can also displace workers, challenge existing industries, and widen economic inequality if benefits are not shared fairly. The speaker argues that governments and businesses must work together to support workers affected by technological change through retraining programs and social safety nets. They also emphasise the importance of investing in research and development to maintain long‑term competitiveness. The speaker concludes that innovation is essential for progress, but its economic impact depends on how societies manage the transition it creates.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/78.mp3",
-    modelAnswer: "The speaker explains that while innovation drives economic growth and living standards, it also creates disruption and inequality by displacing workers. They argue for government and business collaboration to support retraining and social safety nets. The speaker concludes that while innovation is essential, its net economic impact depends on how societies manage the resulting transitions."
-  },
-  {
-    id: '79',
-    title: 'The Psychology of Social Influence',
-    transcript: "The speaker examines how social influence shapes human behaviour, often without conscious awareness. They explain that people tend to follow social norms because they want to fit in or avoid conflict. This can lead to positive behaviours, such as cooperation, but also negative ones, such as conformity to harmful group dynamics. The speaker discusses different forms of influence, including authority, peer pressure, and social proof. They highlight how digital platforms amplify these effects by showing users what others like, share, or support. To resist unwanted influence, the speaker recommends developing self‑awareness and questioning the motivations behind group behaviour. They conclude that understanding social influence is essential for making independent, informed decisions.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/79.mp3",
-    modelAnswer: "The speaker examines how social influence shapes behavior, noting that the desire to fit in can lead to both cooperation and harmful conformity. They highlight how digital platforms amplify peer pressure and social proof. To resist negative influence, the speaker recommends developing self-awareness and questioning group dynamics, concluding that independent thinking is essential for informed decisions."
-  },
-  {
-    id: '80',
-    title: 'The Cultural Impact of Global Media',
-    transcript: "The speaker explores how global media shapes cultural values and public opinion. They explain that films, television, and online content can introduce audiences to new ideas and perspectives, promoting cross‑cultural understanding. However, global media can also spread stereotypes or prioritise certain cultures over others, leading to cultural homogenisation. The speaker argues that media consumers must be aware of the power dynamics behind content production, as large corporations often control what becomes popular. They encourage critical viewing and support for diverse voices in media. The speaker concludes that global media has the potential to enrich cultural dialogue, but only if audiences engage with it thoughtfully.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/80.mp3",
-    modelAnswer: "The speaker explores global media's dual role in promoting cross-cultural understanding while potentially spreading stereotypes and homogenization. They note that corporate control influences content popularity and urge consumers to view media critically. The speaker concludes that global media can enrich cultural dialogue, provided that audiences engage with diverse voices thoughtfully and aware of power dynamics."
-  },
-  {
-    id: '81',
-    title: 'The Ethics of Scientific Communication',
-    transcript: "The speaker discusses the ethical challenges involved in communicating scientific information to the public. They explain that scientists must balance accuracy with clarity, avoiding oversimplification while still making complex ideas understandable. Miscommunication can lead to public confusion, mistrust, or the spread of misinformation. The speaker also highlights the responsibility of media organisations, which may exaggerate findings to attract attention. They argue that ethical communication requires transparency about uncertainty, limitations, and potential risks. The speaker concludes that responsible scientific communication is essential for informed decision‑making and for maintaining trust between experts and the public.",
-    audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/81.mp3",
-    modelAnswer: "The speaker discusses the ethical challenges of scientific communication, emphasizing the balance between accuracy and clarity to avoid public confusion. They highlight the responsibility of media to avoid exaggeration and the need for transparency regarding uncertainties. The speaker concludes that responsible communication is vital for informed decision-making and maintaining trust between experts and the public."
-  },
-
-  // B2 (82-131)
-{
-  id: '82',
-  title: 'Global Remote Work Trends',
-  transcript: "Remote work has expanded rapidly as companies adopt flexible policies that allow employees to work from different locations. This shift has improved work–life balance for many people, but it has also created challenges such as communication barriers and reduced team cohesion. Organisations are now exploring hybrid models that combine office and remote work to maintain productivity while supporting employee well‑being.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/82.mp3",
-  modelAnswer: "Remote work is growing and offers more flexibility, but it also creates communication and teamwork challenges. Many companies now use hybrid models to balance productivity and employee well‑being."
-},
-{
-  id: '83',
-  title: 'Sustainable Tourism',
-  transcript: "Sustainable tourism aims to protect natural environments while supporting local communities. Travellers are encouraged to choose eco‑friendly accommodations, respect cultural traditions, and reduce waste during their trips. Many destinations are introducing new policies to limit overcrowding and preserve fragile ecosystems. These efforts help ensure that tourism remains beneficial for both visitors and residents in the long term.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/83.mp3",
-  modelAnswer: "Sustainable tourism protects nature and supports local communities. Travellers should reduce waste and respect local culture. Many places now use policies to prevent overcrowding and protect the environment."
-},
-{
-  id: '84',
-  title: 'Digital Health Innovations',
-  transcript: "Digital health technologies, such as mobile apps and wearable devices, are transforming how people monitor their well‑being. These tools allow users to track sleep, exercise, and heart rate, giving them greater control over their health. Healthcare professionals also benefit from digital records and remote consultations. However, concerns about data privacy and accuracy continue to shape discussions about the future of digital health.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/84.mp3",
-  modelAnswer: "Digital health tools help people track their well‑being and support doctors with better information. They offer many benefits, but privacy and accuracy remain important concerns."
-},
-{
-  id: '85',
-  title: 'Urban Transport Challenges',
-  transcript: "As cities grow, transport systems face increasing pressure from rising populations and limited space. Traffic congestion, pollution, and long travel times affect daily life for millions of people. To address these issues, governments are investing in public transport, cycling lanes, and smart traffic systems. These solutions aim to create cleaner, more efficient, and more accessible urban environments.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/85.mp3",
-  modelAnswer: "Growing cities face transport problems like congestion and pollution. Governments are improving public transport and adding new solutions to make travel cleaner and more efficient."
-},
-{
-  id: '86',
-  title: 'The Future of Renewable Energy',
-  transcript: "Renewable energy sources such as solar, wind, and hydro power are becoming more affordable and widely used. Many countries are investing in clean energy to reduce carbon emissions and fight climate change. Although renewable energy is expanding quickly, challenges remain, including storage limitations and the need for updated infrastructure. Continued innovation will play a key role in meeting global energy demands.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/86.mp3",
-  modelAnswer: "Renewable energy is growing as countries try to reduce emissions. It is becoming cheaper, but storage and infrastructure challenges remain. Innovation will be important for future energy needs."
-},
-{
-  id: '87',
-  title: 'Cultural Globalisation',
-  transcript: "Renewable energy sources such as solar, wind, and hydro power are becoming more affordable and widely used. Many countries are investing in clean energy to reduce carbon emissions and fight climate change. Although renewable energy is expanding quickly, challenges remain, including storage limitations and the need for updated infrastructure. Continued innovation will play a key role in meeting global energy demands.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/87.mp3",
-  modelAnswer: "Cultural globalisation helps people share ideas and traditions, but it can also threaten local cultures. Many communities try to protect their identity while enjoying global connections."
-},
-{
-  id: '88',
-  title: 'Financial Literacy Education',
-  transcript: "Financial literacy is becoming increasingly important as people face complex decisions about saving, investing, and managing debt. Schools and organisations are offering programs to teach budgeting skills and responsible financial behaviour. These lessons help individuals make informed choices and avoid common financial mistakes. Improving financial literacy can lead to greater stability and long‑term economic well‑being.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/88.mp3",
-  modelAnswer: "Financial literacy helps people make smart decisions about money. Learning budgeting and saving skills can prevent mistakes and improve long‑term financial stability."
-},
-{
-  id: '89',
-  title: 'Artificial Intelligence in Daily Life',
-  transcript: "Artificial intelligence is now used in many everyday applications, from virtual assistants to personalised recommendations. These technologies help people save time and access information more easily. However, concerns about privacy, job displacement, and algorithmic bias continue to grow. As AI becomes more advanced, society must find ways to use it responsibly and ethically.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/89.mp3",
-  modelAnswer: "AI is becoming common in daily life and makes tasks easier. But issues like privacy and bias must be addressed to ensure AI is used responsibly."
-},
-{
-  id: '90',
-  title: 'The Importance of Critical Thinking',
-  transcript: "Critical thinking skills help individuals analyse information, question assumptions, and make informed decisions. In a world filled with online content, these skills are essential for identifying reliable sources and avoiding misinformation. Schools and workplaces are placing greater emphasis on teaching critical thinking to prepare people for complex challenges. Developing these skills leads to more confident and independent thinkers.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/90.mp3",
-  modelAnswer: "Critical thinking helps people understand information and avoid misinformation. It is important in school and work because it supports better decision‑making."
-},
-{
-  id: '91',
-  title: 'The Rise of Freelancing',
-  transcript: "Freelancing has become a popular career choice as people seek more flexibility and independence. Freelancers can choose their projects, set their schedules, and work from various locations. However, they also face challenges such as unstable income and limited job security. Many professionals are learning to manage these risks while enjoying the freedom freelancing provides.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/91.mp3",
-  modelAnswer: "Freelancing offers flexibility and independence, but it also brings challenges like unstable income. Many people choose it for the freedom it provides."
-},
-{
-  id: '92',
-  title: 'Food Sustainability',
-  transcript: "Food sustainability focuses on producing and consuming food in ways that protect the environment and support future generations. This includes reducing waste, choosing local products, and using farming methods that conserve resources. Consumers and businesses are becoming more aware of the impact of their food choices. Sustainable practices help create a healthier planet and a more secure food system.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/92.mp3",
-  modelAnswer: "Food sustainability means producing and eating food in ways that protect the environment. Reducing waste and choosing local products help support a healthier future."
-},
-{
-  id: '93',
-  title: 'The Psychology of Motivation',
-  transcript: "Motivation plays a key role in helping people achieve their goals. It can come from internal factors, such as personal satisfaction, or external rewards like recognition. Understanding what motivates individuals can improve performance in school, work, and personal life. Many experts suggest setting clear goals and celebrating small successes to maintain motivation over time.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/93.mp3",
-  modelAnswer: "Motivation helps people reach their goals. It can come from personal satisfaction or rewards. Setting goals and celebrating progress keeps motivation strong."
-},
-{
-  id: '94',
-  title: 'The Growth of E‑Learning',
-  transcript: "E‑learning has expanded as more people choose online courses to develop new skills. Digital platforms offer flexible schedules, interactive lessons, and access to global instructors. Although online learning provides many advantages, some students struggle with self‑discipline and limited social interaction. Educators are working to create more engaging and supportive online learning environments.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/94.mp3",
-  modelAnswer: "E‑learning offers flexible and interactive lessons, but some students find it hard to stay motivated. Teachers are improving online courses to support learners better."
-},
-{
-  id: '95',
-  title: 'Climate Adaptation Strategies',
-  transcript: "As climate change intensifies, communities are developing adaptation strategies to protect people and infrastructure. These include building stronger flood defences, improving water management, and redesigning cities to handle extreme weather. Governments and scientists work together to create long‑term plans that reduce risk. Adaptation is essential for helping societies cope with the changing climate.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/95.mp3",
-  modelAnswer: "Communities are creating strategies to deal with climate change, such as better flood protection and improved planning. Adaptation helps reduce risks from extreme weather."
-},
-{
-  id: '96',
-  title: 'The Value of Lifelong Learning',
-  transcript: "Lifelong learning encourages people to continue developing skills throughout their lives. With rapid technological changes, many adults return to education to stay competitive in the job market. Learning new skills also supports personal growth and confidence. Whether through formal courses or self‑study, lifelong learning helps individuals adapt to an ever‑changing world.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/96.mp3",
-  modelAnswer: "Lifelong learning helps people stay competitive and grow personally. Many adults study new skills to adapt to changes in work and life."
-},
-{
-  id: '97',
-  title: 'Media Literacy Skills',
-  transcript: "Media literacy teaches people how to evaluate information and recognise misleading content. With the rise of social media, false information spreads quickly, making critical analysis essential. Schools and organisations are introducing programs to help individuals identify trustworthy sources. Strong media literacy skills support informed decision‑making and responsible online behaviour.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/97.mp3",
-  modelAnswer: "Media literacy helps people understand which information is reliable. It is important for avoiding false content and making informed decisions."
-},
-{
-  id: '98',
-  title: 'The Impact of Global Trade',
-  transcript: "Global trade connects countries by allowing them to exchange goods, services, and resources. It supports economic growth and gives consumers access to a wider variety of products. However, trade can also create challenges, such as job displacement and environmental concerns. Governments must balance economic benefits with policies that protect workers and the environment.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/98.mp3",
-  modelAnswer: "Global trade helps economies grow and gives people more product choices. But it can also cause job and environmental issues, so governments must balance these factors."
-},
-{
-  id: '99',
-  title: 'The Role of Public Libraries',
-  transcript: "Public libraries have evolved into community hubs that offer more than books. They provide digital resources, study spaces, and educational programs for people of all ages. Libraries also support digital literacy by offering computer access and training. These services make libraries essential for learning, community engagement, and equal access to information.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/99.mp3",
-  modelAnswer: "Modern libraries offer books, digital tools, and learning programs. They help people access information and support community learning."
-},
-{
-  id: '100',
-  title: 'Workplace Diversity',
-  transcript: "Workplace diversity brings together people with different backgrounds, experiences, and perspectives. Diverse teams often generate more creative ideas and make better decisions. Companies are investing in diversity training and inclusive policies to create fair and supportive environments. Embracing diversity helps organisations grow stronger and more innovative.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/100.mp3",
-  modelAnswer: "Workplace diversity brings new ideas and better decisions. Companies use training and policies to create inclusive and supportive environments."
-},
-{
-  id: '101',
-  title: 'The Science of Sleep',
-  transcript: "Sleep plays a crucial role in memory, concentration, and overall health. Researchers have found that poor sleep can affect mood, productivity, and long‑term well‑being. Many experts recommend creating a regular sleep schedule and avoiding screens before bed. Understanding the science of sleep helps people make healthier lifestyle choices.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/101.mp3",
-  modelAnswer: "Sleep is important for memory, focus, and health. A regular schedule and fewer screens can improve sleep quality and well‑being."
-},
-{
-  id: '102',
-  title: 'The Gig Economy',
-  transcript: "The gig economy includes short‑term jobs such as delivery work, freelancing, and ride‑sharing. It offers flexibility and independence, but workers often lack benefits like healthcare and paid leave. Governments are discussing new regulations to protect gig workers while keeping the industry innovative. The gig economy continues to reshape modern employment.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/102.mp3",
-  modelAnswer: "The gig economy offers flexible work but often lacks benefits. New rules may help protect workers while keeping the industry flexible."
-},
-{
-  id: '103',
-  title: 'The Importance of Emotional Intelligence',
-  transcript: "Emotional intelligence involves recognising and managing one’s own emotions while understanding the feelings of others. It plays a key role in communication, teamwork, and leadership. People with strong emotional intelligence can handle conflict more effectively and build better relationships. Many workplaces now include emotional intelligence training to improve collaboration.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/103.mp3",
-  modelAnswer: "Emotional intelligence helps people understand emotions and communicate better. It improves teamwork and leadership, so many workplaces teach these skills."
-},
-{
-  id: '104',
-  title: 'The Future of Education',
-  transcript: "Education is changing as schools adopt digital tools, personalised learning, and project‑based activities. These methods help students develop critical thinking and problem‑solving skills. Teachers are also focusing on collaboration and creativity to prepare students for modern careers. The future of education will likely combine technology with strong human guidance.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/104.mp3",
-  modelAnswer: "Education is becoming more digital and personalised. Students learn critical thinking and teamwork skills, and teachers guide them with new methods."
-},
-{
-  id: '105',
-  title: 'The Benefits of Outdoor Learning',
-  transcript: "Outdoor learning allows students to explore nature while developing practical skills. Activities such as field studies and group projects help learners understand real‑world concepts. Research shows that outdoor learning improves motivation, teamwork, and problem‑solving abilities. Schools are increasingly using outdoor spaces to create more engaging learning experiences.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/105.mp3",
-  modelAnswer: "Outdoor learning helps students understand real‑world ideas and build teamwork skills. It increases motivation and makes learning more engaging."
-},
-{
-  id: '106',
-  title: 'The Role of Innovation in Business',
-  transcript: "Innovation drives business growth by encouraging companies to develop new products, services, and technologies. Businesses that innovate can stay competitive and respond to changing customer needs. However, innovation requires investment, creativity, and a willingness to take risks. Successful companies create environments that support experimentation and continuous improvement.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/106.mp3",
-  modelAnswer: "Innovation helps businesses stay competitive and meet customer needs. It requires creativity and risk‑taking, and strong companies support new ideas."
-},
-{
-  id: '107',
-  title: 'The Impact of Social Isolation',
-  transcript: "Social isolation can affect mental and physical health, leading to feelings of loneliness and reduced motivation. Many people experience isolation due to busy schedules, remote work, or living far from family. Experts recommend staying connected through regular communication and community activities. Building strong social networks helps improve overall well‑being.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/107.mp3",
-  modelAnswer: "Social isolation can harm mental and physical health. Staying connected through communication and community activities helps people feel better."
-},
-{
-  id: '108',
-  title: 'The Growth of Smart Cities',
-  transcript: "Smart cities use digital technology to improve transportation, energy use, and public services. Sensors and data systems help city planners make better decisions and respond quickly to problems. These innovations create safer, cleaner, and more efficient urban environments. As technology advances, smart cities will continue to shape the future of urban living.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/108.mp3",
-  modelAnswer: "Smart cities use technology to improve transport, energy, and public services. They make cities cleaner and more efficient."
-},
-{
-  id: '109',
-  title: 'The Importance of Digital Privacy',
-  transcript: "As people share more information online, digital privacy has become a major concern. Personal data can be collected by websites, apps, and companies, sometimes without users fully understanding how it is used. Experts encourage individuals to review privacy settings and use secure passwords. Protecting digital privacy helps prevent misuse of personal information.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/109.mp3",
-  modelAnswer: "Digital privacy is important because personal data can be misused. People should check privacy settings and use strong passwords to stay safe."
-},
-{
-  id: '110',
-  title: 'The Benefits of Cultural Exchange',
-  transcript: "Cultural exchange programs allow people to experience different traditions, languages, and lifestyles. These experiences help participants develop open‑mindedness and global awareness. Schools and organisations support cultural exchange to promote understanding and cooperation between countries. Such programs strengthen international relationships and encourage respect for diversity.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/110.mp3",
-  modelAnswer: "Cultural exchange helps people learn about different traditions and become more open‑minded. It builds understanding and stronger international relationships."
-},
-{
-  id: '111',
-  title: 'The Role of Nutrition in Health',
-  transcript: "Good nutrition is essential for maintaining energy, supporting the immune system, and preventing disease. A balanced diet includes fruits, vegetables, whole grains, and lean proteins. Many people struggle with unhealthy eating habits due to busy lifestyles. Learning about nutrition helps individuals make better food choices and improve long‑term health.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/111.mp3",
-  modelAnswer: "Good nutrition supports energy and health. Eating balanced meals helps prevent illness and improves long‑term well‑being."
-},
-{
-  id: '112',
-  title: 'The Future of Transportation',
-  transcript: "Transportation is evolving with the development of electric vehicles, autonomous cars, and improved public transit systems. These innovations aim to reduce pollution, increase safety, and make travel more efficient. Governments and companies are investing heavily in new technologies. The future of transportation will likely combine sustainability with advanced digital systems.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/112.mp3",
-  modelAnswer: "Transportation is changing with electric and autonomous vehicles. These technologies reduce pollution and improve safety."
-},
-{
-  id: '113',
-  title: 'The Importance of Soft Skills',
-  transcript: "Soft skills such as communication, teamwork, and adaptability are becoming increasingly valuable in modern workplaces. While technical knowledge is important, employers often look for individuals who can collaborate effectively and solve problems creatively. Soft skills also help employees manage conflict and build strong professional relationships. Developing these abilities can significantly improve career opportunities and workplace success.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/113.mp3",
-  modelAnswer: "Soft skills like communication and teamwork are essential for workplace success. They help people solve problems, work well with others, and build strong professional relationships."
-},
-{
-  id: '114',
-  title: 'The Growth of Online Communities',
-  transcript: "Online communities bring people together based on shared interests, hobbies, or goals. These digital spaces allow users to exchange ideas, ask questions, and support one another. While online communities can create meaningful connections, they also require responsible behaviour to avoid misinformation and conflict. When used positively, they help people learn, collaborate, and feel a sense of belonging.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/114.mp3",
-  modelAnswer: "Online communities connect people with similar interests and allow them to share ideas. They can be helpful, but users must behave responsibly to avoid problems."
-},
-{
-  id: '115',
-  title: 'The Role of Public Art',
-  transcript: "Public art, including murals, sculptures, and installations, plays an important role in shaping the identity of a city. It encourages creativity, beautifies public spaces, and invites people to reflect on cultural and social themes. Many cities invest in public art to strengthen community pride and make urban areas more welcoming. Public art also supports local artists by giving them a platform to share their work.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/115.mp3",
-  modelAnswer: "Public art makes cities more creative and welcoming. It reflects cultural ideas and supports local artists while building community pride."
-},
-{
-  id: '116',
-  title: 'The Science of Habit Formation',
-  transcript: "Habit formation is a psychological process in which repeated actions become automatic over time. Researchers say that creating a new habit requires consistency, motivation, and a clear goal. Small daily actions, such as exercising for a few minutes or reading regularly, can eventually become long‑term habits. Understanding how habits form helps people make positive lifestyle changes more effectively.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/116.mp3",
-  modelAnswer: "Habits form through repeated actions and clear goals. Small daily steps can become long‑term habits, helping people make positive lifestyle changes."
-},
-{
-  id: '117',
-  title: 'The Future of Space Exploration',
-  transcript: "Space exploration is entering a new era as private companies and governments work together on ambitious missions. Plans include returning humans to the Moon, exploring Mars, and developing new technologies for deep‑space travel. These missions aim to expand scientific knowledge and inspire future generations. However, they also require significant funding and international cooperation to succeed.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/117.mp3",
-  modelAnswer: "Space exploration is growing with new missions to the Moon and Mars. It expands scientific knowledge but needs strong cooperation and funding."
-},
-{
-  id: '118',
-  title: 'The Impact of Music on Learning',
-  transcript: "Studies suggest that music can improve concentration, memory, and creativity in learning environments. Some students find that listening to calm music helps them stay focused during study sessions. Teachers also use music to create a positive classroom atmosphere. While music may not work for everyone, it can be a useful tool for supporting different learning styles.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/118.mp3",
-  modelAnswer: "Music can help students focus and remember information. It creates a positive learning environment, although it does not work for everyone."
-},
-{
-  id: '119',
-  title: 'The Rise of Eco‑Friendly Products',
-  transcript: "Eco‑friendly products are becoming more popular as consumers look for ways to reduce their environmental impact. Companies are creating items made from recycled materials, natural ingredients, and sustainable packaging. Although these products can be more expensive, many people believe the long‑term benefits are worth the cost. Increased demand is encouraging businesses to adopt greener practices.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/119.mp3",
-  modelAnswer: "Eco‑friendly products are growing in popularity as people try to protect the environment. They may cost more, but many consumers value their long‑term benefits."
-},
-{
-  id: '120',
-  title: 'The Importance of Digital Skills',
-  transcript: "Digital skills are essential in today’s technology‑driven world. Many jobs require knowledge of software, online communication, and data management. People who develop strong digital skills can work more efficiently and adapt to new tools quickly. Schools and training programs are helping learners build these abilities to prepare for future careers.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/120.mp3",
-  modelAnswer: "Digital skills are important for modern jobs. They help people work efficiently and adapt to new technology, so many schools teach them."
-},
-{
-  id: '121',
-  title: 'The Benefits of Mindfulness',
-  transcript: "Mindfulness involves paying attention to the present moment without judgment. It has become a popular technique for reducing stress and improving mental clarity. Many people practise mindfulness through meditation, breathing exercises, or simple daily routines. Research shows that regular mindfulness can improve emotional well‑being and help people manage difficult situations more calmly.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/121.mp3",
-  modelAnswer: "Mindfulness helps people reduce stress and stay calm. It improves emotional well‑being and can be practised through meditation or breathing exercises."
-},
-{
-  id: '122',
-  title: 'The Evolution of Television',
-  transcript: "Television has changed dramatically over the past few decades. Viewers now have access to streaming platforms, on‑demand content, and personalised recommendations. These changes allow people to watch shows anytime and on multiple devices. However, the rise of digital entertainment has also increased competition among media companies. The future of television will likely continue to blend traditional and digital formats.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/122.mp3",
-  modelAnswer: "Television has evolved with streaming and on‑demand content. People can watch anytime, and media companies now face more competition."
-},
-{
-  id: '123',
-  title: 'The Role of Sports in Society',
-  transcript: "Sports play an important role in bringing communities together and promoting healthy lifestyles. They teach teamwork, discipline, and perseverance. Major sporting events also create excitement and national pride. However, professional sports can face issues such as high costs and intense pressure on athletes. Despite these challenges, sports remain a powerful influence in society.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/123.mp3",
-  modelAnswer: "Sports bring people together and encourage healthy habits. They teach teamwork and discipline, even though professional sports have some challenges."
-},
-{
-  id: '124',
-  title: 'The Growth of Digital Nomadism',
-  transcript: "Digital nomadism is becoming more common as remote work allows people to live and travel while maintaining their careers. Many digital nomads choose affordable destinations with reliable internet and vibrant communities. Although the lifestyle offers freedom, it also requires careful planning and financial stability. As remote work expands, more people are exploring this flexible way of living.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/124.mp3",
-  modelAnswer: "Digital nomadism lets people work while travelling. It offers freedom but requires planning and stability. More people are choosing this lifestyle as remote work grows."
-},
-{
-  id: '125',
-  title: 'The Importance of Water Conservation',
-  transcript: "Water conservation is essential as many regions face shortages due to climate change and population growth. Simple actions like fixing leaks, reducing shower time, and using efficient appliances can save large amounts of water. Governments also promote conservation through public campaigns and improved infrastructure. Protecting water resources ensures a sustainable future for communities.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/125.mp3",
-  modelAnswer: "Water conservation is important because many areas face shortages. Small actions can save water and help protect resources for the future."
-},
-{
-  id: '126',
-  title: 'The Psychology of Decision‑Making',
-  transcript: "Decision‑making is influenced by emotions, past experiences, and the amount of information available. People often rely on mental shortcuts to make quick choices, but these shortcuts can sometimes lead to mistakes. Understanding how decisions are made helps individuals think more critically and avoid common errors. Better decision‑making leads to improved outcomes in both personal and professional life.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/126.mp3",
-  modelAnswer: "Decision‑making is shaped by emotions and experience. Understanding this helps people avoid mistakes and make better choices."
-},
-{
-  id: '127',
-  title: 'The Future of Robotics',
-  transcript: "Robotics is advancing rapidly, with robots now used in manufacturing, healthcare, and even home environments. These machines can perform repetitive tasks, assist with surgeries, and support people with disabilities. As technology improves, robots will become more intelligent and capable. However, society must consider ethical issues such as job displacement and safety.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/127.mp3",
-  modelAnswer: "Robots are becoming more advanced and useful in many fields. They help with tasks and healthcare, but ethical issues like job loss must be considered."
-},
-{
-  id: '128',
-  title: 'The Value of Public Speaking Skills',
-  transcript: "Public speaking is an important skill that helps people communicate ideas clearly and confidently. It is useful in school, work, and community settings. Many people fear public speaking, but practice and preparation can reduce anxiety. Learning to speak effectively improves leadership abilities and strengthens professional opportunities.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/128.mp3",
-  modelAnswer: "Public speaking helps people share ideas confidently. With practice, it becomes easier and can improve leadership and career opportunities."
-},
-{
-  id: '129',
-  title: 'The Impact of Fast Fashion',
-  transcript: "Fast fashion offers inexpensive clothing that follows the latest trends, but it has significant environmental and ethical costs. The industry produces large amounts of waste and often relies on low‑wage labour. Consumers are encouraged to buy fewer, higher‑quality items and support sustainable brands. Making responsible choices can reduce the negative impact of fast fashion.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/129.mp3",
-  modelAnswer: "Fast fashion is cheap but harms the environment and workers. Buying better‑quality clothes and choosing sustainable brands can reduce these problems."
-},
-{
-  id: '130',
-  title: 'The Benefits of Learning a Second Language',
-  transcript: "Learning a second language improves communication skills, memory, and cultural understanding. It also creates new opportunities for travel, work, and social connections. Many people study languages through apps, classes, or immersion programs. Although it requires time and practice, becoming bilingual offers long‑term personal and professional advantages.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/130.mp3",
-  modelAnswer: "Learning another language improves memory and communication. It opens opportunities for travel and work, even though it takes time and practice."
-},
-{
-  id: '131',
-  title: 'The Role of Technology in Healthcare',
-  transcript: "Technology is transforming healthcare by improving diagnosis, treatment, and patient monitoring. Tools such as electronic records, telemedicine, and advanced imaging help doctors make faster and more accurate decisions. These innovations also make healthcare more accessible, especially for people in remote areas. As technology continues to evolve, it will play an even greater role in supporting patient care.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/131.mp3",
-  modelAnswer: "Technology improves healthcare by helping doctors diagnose and treat patients more effectively. It also makes medical services more accessible through tools like telemedicine."
-},
-
-//C1 (132-141)
-{
-  id: '132',
-  title: 'Global Water Scarcity',
-  transcript: "Water scarcity is becoming a critical global issue as climate change, population growth, and poor resource management place increasing pressure on freshwater supplies. Many regions now face severe droughts that affect agriculture, industry, and daily life. Governments and scientists are working on long‑term solutions, including desalination, improved irrigation systems, and stricter conservation policies. Addressing water scarcity requires international cooperation and sustainable planning.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/132.mp3",
-  modelAnswer: "Water scarcity is worsening due to climate change and population growth. Many regions face droughts that affect daily life and agriculture. Long‑term solutions require innovation, conservation, and global cooperation."
-},
-{
-  id: '133',
-  title: 'The Changing Nature of Journalism',
-  transcript: "Modern journalism is undergoing rapid transformation as digital platforms reshape how news is produced and consumed. Traditional newspapers face declining readership, while online outlets compete for attention in a fast‑moving information environment. Although digital media allows for immediate updates, it also increases the risk of misinformation. Journalists must balance speed with accuracy to maintain public trust in an increasingly complex media landscape.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/133.mp3",
-  modelAnswer: "Journalism is changing as digital platforms replace traditional news sources. While online media offers speed, it also increases misinformation risks. Journalists must balance accuracy and immediacy to maintain trust."
-},
-{
-  id: '134',
-  title: 'The Ethics of Genetic Engineering',
-  transcript: "Genetic engineering offers powerful tools for treating diseases, improving crops, and advancing scientific research. However, these technologies raise ethical concerns about safety, fairness, and long‑term consequences. Critics worry about unequal access and the possibility of unintended genetic changes. Supporters argue that responsible regulation can ensure safe and beneficial use. The debate highlights the need for careful oversight and public discussion.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/134.mp3",
-  modelAnswer: "Genetic engineering has great potential but raises ethical concerns about safety and fairness. Supporters call for responsible regulation, while critics warn about long‑term risks. Careful oversight is essential."
-},
-{
-  id: '135',
-  title: 'The Future of Higher Education',
-  transcript: "Higher education is evolving as universities adopt digital tools, flexible learning models, and industry partnerships. Students increasingly expect personalised learning experiences and practical skills that prepare them for a competitive job market. Institutions are responding by offering hybrid courses, micro‑credentials, and collaborative projects. These changes suggest that future education will blend academic knowledge with real‑world application.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/135.mp3",
-  modelAnswer: "Higher education is shifting toward flexible, skills‑focused learning. Universities now use digital tools, hybrid courses, and industry partnerships to prepare students for modern careers."
-},
-{
-  id: '136',
-  title: 'The Psychology of Consumer Behaviour',
-  transcript: "Consumer behaviour is influenced by emotional, social, and psychological factors that shape how people make purchasing decisions. Companies use targeted advertising, product design, and branding to appeal to these motivations. Understanding consumer behaviour helps businesses predict trends and create more effective marketing strategies. As digital data becomes more accessible, companies can analyse customer preferences with increasing precision.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/136.mp3",
-  modelAnswer: "Consumer behaviour is shaped by emotional and social factors. Businesses use this knowledge to design products and marketing strategies, supported by detailed digital data."
-},
-{
-  id: '137',
-  title: 'The Rise of Automation',
-  transcript: "Automation is transforming industries by replacing repetitive tasks with advanced machines and software. While automation increases efficiency and reduces costs, it also raises concerns about job displacement and the need for new skills. Many experts argue that workers must adapt by developing technical and problem‑solving abilities. Governments and companies are exploring ways to support workers during this transition.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/137.mp3",
-  modelAnswer: "Automation improves efficiency but creates challenges for workers. Many jobs are changing, so people need new technical and problem‑solving skills. Support systems are essential during this transition."
-},
-{
-  id: '138',
-  title: 'The Impact of Global Migration',
-  transcript: "Global migration has increased as people move across borders for economic opportunities, safety, and education. While migration enriches societies by bringing diverse skills and cultures, it also creates political and social challenges. Countries must balance humanitarian responsibilities with economic and security concerns. Effective migration policies require cooperation, planning, and respect for human rights.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/138.mp3",
-  modelAnswer: "Global migration brings cultural and economic benefits but also creates political challenges. Countries must balance humanitarian needs with security and develop fair, cooperative policies."
-},
-{
-  id: '139',
-  title: 'The Growth of Renewable Technologies',
-  transcript: "Renewable technologies such as solar panels, wind turbines, and energy‑storage systems are becoming more efficient and affordable. These innovations help reduce carbon emissions and support global sustainability goals. However, large‑scale adoption requires investment in infrastructure and long‑term planning. As technology improves, renewable energy is expected to play a central role in future energy systems.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/139.mp3",
-  modelAnswer: "Renewable technologies are becoming more efficient and affordable, helping reduce emissions. Widespread adoption requires strong infrastructure and long‑term planning."
-},
-{
-  id: '140',
-  title: 'The Influence of Social Movements',
-  transcript: "Social movements play a significant role in shaping public policy and cultural attitudes. Through protests, campaigns, and online activism, groups can raise awareness about issues such as equality, climate change, and human rights. Although movements vary in size and impact, they often encourage governments and institutions to reconsider existing policies. Their influence demonstrates the power of collective action.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/140.mp3",
-  modelAnswer: "Social movements raise awareness and push for policy change. They use protests and online activism to influence governments and shape public attitudes."
-},
-{
-  id: '141',
-  title: 'The Economics of Globalisation',
-  transcript: "Globalisation has connected economies through trade, investment, and technology. While it has created new opportunities for growth, it has also increased competition and widened economic inequality in some regions. Businesses benefit from larger markets, but workers may face pressure from cheaper labour abroad. Policymakers must balance economic integration with protections for vulnerable communities.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/141.mp3",
-  modelAnswer: "Globalisation expands markets and supports growth, but it also increases inequality and competition. Governments must balance economic benefits with protections for workers."
-},
-
-//C2 (142-150)
-{
-  id: '142',
-  title: 'The Ethics of Autonomous Decision‑Making',
-  transcript: "As autonomous systems become more integrated into daily life, questions arise about how these technologies should make decisions in complex or high‑risk situations. Researchers argue that algorithms must be transparent and accountable, especially when they influence public safety or legal outcomes. Ethical frameworks are being developed to guide responsible deployment, but achieving global standards remains challenging due to cultural and political differences.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/142.mp3",
-  modelAnswer: "Autonomous systems require transparent and accountable decision‑making, especially in high‑risk contexts. Ethical frameworks are emerging, but global agreement is difficult because of cultural and political differences."
-},
-{
-  id: '143',
-  title: 'The Future of Global Governance',
-  transcript: "Global governance is becoming increasingly complex as nations confront interconnected challenges such as climate change, migration, and digital security. Traditional institutions struggle to respond quickly, prompting calls for more flexible and inclusive decision‑making structures. Experts suggest that future governance will rely on networks of governments, private organisations, and civil society working collaboratively to address shared problems.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/143.mp3",
-  modelAnswer: "Global governance must evolve to address interconnected challenges. Future systems will likely depend on flexible cooperation between governments, private organisations, and civil society."
-},
-{
-  id: '144',
-  title: 'The Philosophy of Technological Progress',
-  transcript: "Debates about technological progress often focus on whether innovation genuinely improves human well‑being or simply accelerates existing inequalities. Philosophers argue that progress should be evaluated not only by efficiency but also by its social and moral consequences. This perspective encourages a more critical approach to adopting new technologies, emphasising responsibility and long‑term impact.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/144.mp3",
-  modelAnswer: "Technological progress must be judged by its social and moral consequences, not just efficiency. A critical, responsible approach is needed to ensure innovation benefits society."
-},
-{
-  id: '145',
-  title: 'The Dynamics of Knowledge Production',
-  transcript: "Knowledge production is no longer limited to academic institutions; it now includes industry, online communities, and independent researchers. This diversification has accelerated innovation but also raised concerns about quality control and misinformation. Ensuring reliable knowledge requires transparent methods, peer review, and collaboration across sectors. The challenge lies in balancing openness with rigorous standards.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/145.mp3",
-  modelAnswer: "Knowledge is produced across many sectors today, increasing innovation but also risks. Maintaining quality requires transparency, peer review, and strong cross‑sector collaboration."
-},
-{
-  id: '146',
-  title: 'The Economics of Climate Adaptation',
-  transcript: "Climate adaptation involves investing in infrastructure, technology, and social systems that can withstand extreme weather and long‑term environmental change. Economists argue that early investment reduces future costs by preventing large‑scale damage. However, adaptation funding is unevenly distributed, leaving vulnerable regions at greater risk. Effective adaptation requires coordinated global financing and long‑term planning.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/146.mp3",
-  modelAnswer: "Climate adaptation demands early investment to reduce future damage. Unequal funding leaves vulnerable regions exposed, making coordinated global planning essential."
-},
-{
-  id: '147',
-  title: 'The Psychology of Collective Behaviour',
-  transcript: "Collective behaviour emerges when individuals act as part of a group, often responding to shared emotions, social cues, or perceived threats. Psychologists study how crowds form, how information spreads, and why people behave differently in groups than alone. Understanding these dynamics helps explain social movements, public reactions to crises, and the spread of misinformation.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/147.mp3",
-  modelAnswer: "Collective behaviour arises from shared emotions and social cues. Studying it helps explain crowd actions, social movements, and how misinformation spreads."
-},
-{
-  id: '148',
-  title: 'The Role of Art in Social Change',
-  transcript: "Art has long been a catalyst for social change, offering a powerful medium for expressing political ideas, challenging norms, and inspiring public dialogue. Artists use visual imagery, performance, and storytelling to highlight injustice and imagine alternative futures. While art alone cannot transform society, it can influence public opinion and motivate collective action.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/148.mp3",
-  modelAnswer: "Art can challenge norms, highlight injustice, and inspire public dialogue. Although it cannot create change alone, it powerfully shapes opinion and motivates action."
-},
-{
-  id: '149',
-  title: 'The Evolution of Scientific Paradigms',
-  transcript: "Scientific paradigms shift when new evidence challenges established theories, forcing researchers to rethink foundational assumptions. These shifts often occur gradually but can also happen rapidly during periods of intense discovery. Paradigm changes expand scientific understanding but may face resistance from institutions invested in traditional models. Such transitions illustrate the dynamic nature of scientific progress.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/149.mp3",
-  modelAnswer: "Scientific paradigms change when new evidence challenges old theories. These shifts expand understanding but often face institutional resistance, showing how dynamic science truly is."
-},
-{
-  id: '150',
-  title: 'The Ethics of Human Enhancement',
-  transcript: "Human enhancement technologies, including genetic modification, cognitive boosters, and advanced prosthetics, raise complex ethical questions about fairness, identity, and access. Supporters argue that enhancement can reduce suffering and expand human potential, while critics warn about inequality and unintended consequences. Policymakers must balance innovation with ethical safeguards to ensure responsible development.",
-  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text/150.mp3",
-  modelAnswer: "Human enhancement offers major benefits but raises concerns about fairness, identity, and long‑term risks. Responsible policy must balance innovation with strong ethical safeguards."
+  id: "18",
+  title: "Protecting Animals",
+  transcript: "Many animals live in forests, oceans and other natural places. However, some animals are in danger because their homes are being destroyed. Cutting down trees can remove places where animals find food and shelter. Pollution in rivers and oceans can also make animals sick. People can help protect wildlife by keeping natural areas clean and reducing waste. Some organisations look after animals and protect important habitats. National parks give many wild animals a safe place to live. Children can learn about wildlife by visiting nature centres and reading books about animals. Protecting animals is important because every species has a role in the natural world.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/18.mp3",
+  modelAnswer: "Wild animals face dangers such as habitat destruction and pollution. Cutting down trees removes their food and shelter, while dirty water can make them sick. People and organisations can help by reducing waste, cleaning natural areas and protecting habitats. National parks also provide safe places for animals to live."
+},
+{
+  id: "19",
+  title: "Preparing for a Holiday",
+  transcript: "Planning a holiday can make travelling easier and more enjoyable. People should first decide where they want to go and how long they will stay. They should check travel costs and choose a place to stay. Booking flights and hotels early may help them find better prices. Before leaving home, travellers should check their passports, tickets and other important documents. It is also useful to prepare suitable clothes for the weather at their destination. Making a list can help people remember everything they need to pack. Good planning reduces stress and allows travellers to enjoy their holiday without worrying about forgotten items.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/19.mp3",
+  modelAnswer: "Planning a holiday helps people organise their travel and enjoy their trip. Travellers should choose a destination, check costs and arrange accommodation and transport. Booking early may provide better prices. Checking important documents, preparing suitable clothes and making a packing list can reduce stress before leaving home."
+},
+{
+  id: "20",
+  title: "Working in a Team",
+  transcript: "Working in a team means sharing tasks with other people to achieve a common goal. Team members need to communicate clearly and listen to each other's ideas. Everyone should understand their responsibilities and complete their work on time. Sometimes people have different opinions, but they should discuss problems calmly and respect one another. Helping other team members can make the work easier and create a friendly environment. Teams are common in schools, workplaces and sports. When people cooperate, they can share their skills and solve problems together. Good teamwork helps people achieve better results than working alone in some situations.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/20.mp3",
+  modelAnswer: "Teamwork involves sharing tasks and working together towards a common goal. Team members should communicate clearly, listen to ideas and complete their responsibilities. They should respect different opinions and solve problems calmly. Cooperation allows people to share their skills, help one another and achieve better results."
+},
+{
+  id: "21",
+  title: "The Weather",
+  transcript: "Weather can change from day to day. Some days are sunny and warm, while others are cold, rainy or windy. People often check the weather forecast before leaving home. This helps them decide what clothes to wear and whether to take an umbrella. Farmers also use weather information to plan their work and protect their crops. Heavy rain can cause floods, while very hot weather can make it difficult to work outside. Weather affects many daily activities, including travel, sports and farming. Understanding the weather helps people prepare for different conditions and make better plans.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/21.mp3",
+  modelAnswer: "Weather changes daily and can affect people's activities. Checking the forecast helps people choose suitable clothes and prepare for rain or heat. Farmers also use weather information to protect crops and plan their work. Understanding possible weather conditions helps people prepare for travel, outdoor activities and other daily tasks."
+},
+{
+  id: "22",
+  title: "Eating Breakfast",
+  transcript: "Breakfast is the first meal of the day and gives people energy after sleeping. Many people eat bread, eggs, fruit or cereal in the morning. A healthy breakfast can help children concentrate at school and adults work better. People who skip breakfast may feel hungry or tired before lunchtime. Preparing breakfast does not need to take a long time. Simple foods such as yoghurt, bananas and toast are easy to prepare. It is also important to drink water in the morning. Choosing different healthy foods can help people get the nutrients they need. Eating breakfast is a useful habit for starting the day well.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/22.mp3",
+  modelAnswer: "Breakfast provides energy after a night's sleep and can help people concentrate and work better. Healthy choices include fruit, eggs, cereal and bread. Simple meals can be prepared quickly, making breakfast easier to fit into a busy morning. Drinking water and choosing different nutritious foods also support good health."
+},
+{
+  id: "23",
+  title: "Keeping a House Clean",
+  transcript: "Keeping a house clean makes it a more comfortable place to live. People can clean different rooms by sweeping floors, washing dishes and wiping tables. Regular cleaning helps remove dust and dirt and can prevent insects from coming into the home. Families can share cleaning jobs so that one person does not have to do everything. Children can help by putting away toys and keeping their rooms tidy. It is useful to make a simple cleaning plan and do small jobs every day. This can stop dirt from building up and make cleaning easier at the weekend. A clean home can help people feel relaxed and organised.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/23.mp3",
+  modelAnswer: "A clean house is more comfortable and helps remove dust, dirt and insects. Families can share jobs such as sweeping, washing dishes and tidying rooms. Children can also help by putting away their toys. Doing small cleaning tasks regularly makes housework easier and helps people feel more organised."
+},
+{
+  id: "24",
+  title: "The Benefits of Reading",
+  transcript: "Reading is a useful activity for people of all ages. Books can teach us about different places, people and subjects. Reading also helps children learn new words and improve their language skills. Some people enjoy stories because they are entertaining, while others prefer books about science, history or nature. Reading regularly can improve concentration and help people understand information. Children who read with their parents may develop a stronger interest in books. People do not need to read for many hours each day. Even fifteen minutes of reading can be helpful. Visiting a library is one way to find interesting books without spending much money.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/24.mp3",
+  modelAnswer: "Reading helps people learn about different subjects and improve their language skills. It can develop vocabulary, concentration and understanding. Children may become more interested in books when they read with their parents. Reading for a short time each day is useful, and libraries provide access to many books at little cost."
+},
+{
+  id: "25",
+  title: "Healthy Daily Habits",
+  transcript: "Healthy daily habits can help people feel better and enjoy life. Eating different types of healthy food gives the body important nutrients. Drinking enough water and getting regular exercise are also important. People should try to sleep well each night so that they have energy for the next day. Keeping good personal hygiene, such as washing hands and brushing teeth, helps prevent illness. Spending time with family and friends can support emotional health. It is not necessary to change everything at once. People can begin with one small habit and slowly add more healthy activities to their routine. Simple daily choices can make a positive difference over time.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/25.mp3",
+  modelAnswer: "Healthy habits include eating nutritious food, drinking enough water, exercising and getting sufficient sleep. Good personal hygiene can also help prevent illness, while spending time with others supports emotional health. People can begin with small changes and gradually build a healthy daily routine.\n\n\n\n\n\n**A2 — Summarize Spoken Text Questions 26 – 50**"
+},
+{
+  id: "26",
+  title: "The Importance of Public Parks",
+  transcript: "Public parks are important spaces in towns and cities because they give people a place to relax and enjoy nature. Many parks have walking paths, playgrounds and open areas where families can spend time together. People can exercise, meet friends or simply sit outside and enjoy the fresh air. Trees and plants also help improve the environment by providing shade and supporting birds and other wildlife. In busy cities, parks can offer a peaceful break from traffic and noise. Local councils need to maintain these spaces by keeping them clean, repairing equipment and caring for plants. When parks are safe and well maintained, more people are encouraged to use them regularly.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/26.mp3",
+  modelAnswer: "Public parks provide important spaces for exercise, relaxation and social activities. They offer playgrounds, walking paths and natural areas that support wildlife and improve the environment. Well-maintained parks also give city residents a peaceful place away from traffic and noise, encouraging people to spend more time outdoors."
+},
+{
+  id: "27",
+  title: "How Technology Helps Education",
+  transcript: "Technology has changed the way students learn in schools and at home. Computers, tablets and online learning platforms allow students to access information quickly and study different subjects. Teachers can use videos, presentations and interactive activities to explain difficult ideas. Students can also complete exercises and receive feedback through educational websites. Another advantage is that people can study from different locations, which is useful for those who cannot attend classes in person. However, technology should be used carefully. Spending too much time looking at screens can affect concentration and reduce time spent on other activities. Students also need to check that information found online is reliable. When used properly, technology can make learning more flexible and interesting.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/27.mp3",
+  modelAnswer: "Technology supports education by giving students quick access to information and providing interactive learning activities. Online platforms also allow people to study from different locations and receive feedback. However, students should limit unnecessary screen time and check online information carefully. Used responsibly, technology can make education more flexible and engaging."
+},
+{
+  id: "28",
+  title: "The Growth of Online Banking",
+  transcript: "Online banking has made it easier for people to manage their money without visiting a bank branch. Customers can use mobile applications or websites to check account balances, transfer money and pay bills. Some banks also allow users to apply for services and receive information about their spending. These features save time, especially for people with busy schedules. However, online banking requires users to protect their personal information. They should create strong passwords, avoid sharing security codes and never open suspicious messages that ask for bank details. It is also important to use trusted devices and secure internet connections. Although online banking is convenient, customers should contact their bank if they notice unusual activity in their accounts.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/28.mp3",
+  modelAnswer: "Online banking allows customers to check balances, transfer money and pay bills without visiting a bank. Mobile applications save time and make money management more convenient. However, users must protect their personal information by using strong passwords, avoiding suspicious messages and reporting unusual account activity."
+},
+{
+  id: "29",
+  title: "The Value of Learning from Mistakes",
+  transcript: "Making mistakes is a normal part of learning, whether someone is studying a language, playing a sport or developing a new skill. Although mistakes can sometimes feel disappointing, they help people understand what they need to improve. For example, a student who answers a question incorrectly can review the topic and learn the correct information. In sports, players often improve by practising movements that they initially find difficult. It is important to think about why a mistake happened instead of simply feeling unhappy about it. Teachers, coaches and friends can also provide helpful advice. People who accept mistakes and continue practising often become more confident and capable over time.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/29.mp3",
+  modelAnswer: "Mistakes are a natural part of learning and can show people where they need to improve. Students and athletes can use mistakes to identify problems, practise difficult skills and understand correct methods. Reflecting on errors and accepting advice helps people develop confidence and make progress over time."
+},
+{
+  id: "30",
+  title: "Why Local Businesses Matter",
+  transcript: "Local businesses play an important role in the communities where people live. Small shops, cafés, restaurants and service providers offer products and services that residents need. They also create employment opportunities and help money remain within the local area. Many small business owners build strong relationships with their customers and understand the needs of the community. Local businesses may also support nearby schools, sports clubs and community events. However, they can face challenges when competing with large companies that have more resources and lower prices. Customers can support local businesses by choosing to shop nearby when possible. This helps small businesses continue operating and contributes to a stronger local economy.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/30.mp3",
+  modelAnswer: "Local businesses provide useful products and services, create jobs and support the community. Small business owners often understand local needs and contribute to schools and community activities. Although competition from large companies can be difficult, customers who shop locally help small businesses survive and strengthen the local economy."
+},
+{
+  id: "31",
+  title: "The Benefits of Volunteering",
+  transcript: "Volunteering gives people an opportunity to help others without receiving payment. Volunteers may work with charities, schools, hospitals or environmental organisations. Some help by preparing food for people in need, while others organise activities for children or older adults. Volunteering can also benefit the volunteers themselves. They may develop useful skills, meet new people and gain experience that could help them in future employment. Young people can learn about responsibility and teamwork through community projects. Although volunteering requires time and effort, many people find it rewarding because they can see the positive results of their work. Even a few hours each month can make a difference to a local community.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/31.mp3",
+  modelAnswer: "Volunteering allows people to support charities and local communities without receiving payment. Activities include helping people in need, organising events and protecting the environment. Volunteers can also develop skills, gain experience and meet others. Although it requires time, volunteering can be rewarding and make a positive difference."
+},
+{
+  id: "32",
+  title: "Reducing Food Waste",
+  transcript: "Food waste is a growing problem in many countries. Large amounts of food are thrown away by households, restaurants and supermarkets every day. This wastes not only food but also the water, energy and resources used to produce and transport it. Families can reduce food waste by planning meals, checking what they already have and buying only what they need. Storing food correctly can also help it remain fresh for longer. Some foods can be frozen if they cannot be eaten immediately. Restaurants and shops can donate suitable extra food to organisations that support people in need. Reducing food waste saves money and helps protect the environment.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/32.mp3",
+  modelAnswer: "Food waste wastes valuable resources, including water and energy used to produce food. Families can reduce waste by planning meals, checking supplies and buying only necessary items. Correct storage and freezing can keep food fresh for longer. Shops and restaurants can also donate suitable extra food, helping people and protecting the environment."
+},
+{
+  id: "33",
+  title: "Working from Home",
+  transcript: "Working from home has become more common because of improvements in internet technology and changes in workplace arrangements. Employees can complete many tasks using computers and online communication tools without travelling to an office. This can save time and reduce transport costs. It may also give workers more flexibility to organise their daily schedules. However, working from home can create challenges. Some people find it difficult to separate work from personal life, while others miss meeting colleagues face to face. Having a suitable workspace and following a regular timetable can help. Employers should also make sure that workers have the equipment and support they need. With good planning, working from home can be an effective way to complete many types of work.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/33.mp3",
+  modelAnswer: "Working from home allows employees to complete tasks online, saving travel time and providing greater flexibility. However, it can be difficult to separate work from personal life, and some workers miss direct contact with colleagues. A suitable workspace, regular timetable and proper employer support can make remote working more effective."
+},
+{
+  id: "34",
+  title: "The Importance of Road Safety",
+  transcript: "Road safety is important because accidents can cause serious injuries and damage. Drivers should follow speed limits, obey traffic lights and pay attention to other road users. Using a mobile phone while driving can be dangerous because it takes attention away from the road. Passengers should wear seat belts, even when travelling short distances. Pedestrians can improve their safety by using crossings and checking traffic before crossing a road. Cyclists should wear helmets and make themselves visible to drivers, especially at night. Schools and local authorities can teach people about safe road behaviour. When everyone follows road rules and acts carefully, the risk of accidents can be reduced.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/34.mp3",
+  modelAnswer: "Road safety depends on careful behaviour from drivers, passengers, pedestrians and cyclists. Drivers should obey traffic rules and avoid using phones, while passengers should wear seat belts. Pedestrians should use crossings, and cyclists should wear helmets and remain visible. Education and responsible behaviour can help reduce accidents."
+},
+{
+  id: "35",
+  title: "Tourism and Local Communities",
+  transcript: "Tourism can bring many benefits to towns and cities. Visitors spend money on hotels, restaurants, transport and local attractions. This creates jobs and provides income for businesses. Tourism can also encourage people to protect historical buildings, museums and cultural traditions because these places attract visitors. However, a large number of tourists can create problems. Popular areas may become crowded, traffic can increase and natural places may be damaged. Local residents may also experience higher prices in busy tourist areas. Communities need to plan tourism carefully so that visitors can enjoy their trips without causing too much pressure on local people and the environment.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/35.mp3",
+  modelAnswer: "Tourism supports local economies by creating jobs and bringing customers to businesses such as hotels, restaurants and attractions. It can also encourage the protection of cultural and historical sites. However, too many visitors may cause overcrowding, traffic and environmental damage, so communities need to manage tourism responsibly."
+},
+{
+  id: "36",
+  title: "The Importance of Sleep for Students",
+  transcript: "Getting enough sleep is especially important for students because it supports learning and concentration. During sleep, the brain processes information and stores memories from the day. Students who regularly sleep too little may find it difficult to pay attention in lessons or remember what they have studied. Their mood can also be affected, making them feel tired or impatient. A regular bedtime can help students develop healthy sleeping habits. It is also useful to avoid drinking drinks with caffeine late in the evening and to reduce screen time before going to bed. Good sleep, together with healthy food and regular exercise, can help students perform better at school.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/36.mp3",
+  modelAnswer: "Sleep supports students' learning by helping the brain process information and store memories. Insufficient sleep can affect concentration, memory and mood. Students can improve their sleeping habits by following a regular bedtime and reducing caffeine and screen use in the evening. Enough sleep, healthy food and exercise support better school performance."
+},
+{
+  id: "37",
+  title: "Choosing a Career",
+  transcript: "Choosing a career is an important decision that can influence a person's future. Some people know what job they want from a young age, while others need more time to explore different possibilities. It is helpful to think about personal interests, strengths and skills when considering a career. Students can also speak to teachers, family members or people who already work in a particular industry. Work experience and internships provide opportunities to understand what different jobs involve. Salary is important, but people should also consider working conditions and opportunities for development. Taking time to research different careers can help individuals make a more informed decision and choose work that suits their abilities and goals.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/37.mp3",
+  modelAnswer: "Choosing a career requires people to consider their interests, strengths and future goals. Speaking with experienced workers and gaining practical experience can help them understand different jobs. Salary, working conditions and opportunities for development should also be considered. Researching career options carefully can lead to a more suitable decision."
+},
+{
+  id: "38",
+  title: "Protecting Water Resources",
+  transcript: "Clean water is essential for people, animals and plants, but many communities face problems with water shortages. Growing populations and changes in weather can increase demand for water. Pollution from factories, farms and households can also damage rivers and other water sources. People can help conserve water by repairing leaking taps, taking shorter showers and using washing machines only when they are full. Farmers can use more efficient irrigation systems to reduce the amount of water needed for crops. Governments and local organisations also have an important role in protecting rivers and improving water supplies. Saving water today helps ensure that future generations have access to this important resource.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/38.mp3",
+  modelAnswer: "Water is essential for life, but shortages and pollution threaten many water resources. Individuals can save water by repairing leaks and reducing unnecessary use, while farmers can improve irrigation methods. Governments and local organisations must also protect rivers and supplies. Conserving water helps secure access for future generations."
+},
+{
+  id: "39",
+  title: "The Benefits of Museums",
+  transcript: "Museums help people understand history, science, art and different cultures. They display objects, photographs and other materials that provide information about the past and present. Visitors can learn about important events, famous people and scientific discoveries. Many museums organise educational activities for school groups, including guided tours and practical workshops. These activities can make learning more interesting because visitors can see real objects instead of only reading about them in books. Some museums also use digital displays and interactive technology to explain difficult subjects. Museums preserve important collections so that future generations can continue learning from them. They are valuable places for both education and entertainment.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/39.mp3",
+  modelAnswer: "Museums preserve objects and information that help people learn about history, science, art and culture. They offer exhibitions, guided tours and workshops that make learning more interesting. Some also use interactive technology to explain difficult subjects. By protecting important collections, museums support education for present and future generations."
+},
+{
+  id: "40",
+  title: "Managing Time Effectively",
+  transcript: "Managing time effectively helps people complete their responsibilities and reduce stress. Students, for example, often need to balance lessons, homework, exercise and free time. Making a daily or weekly plan can help them decide which tasks are most important. Large tasks can be divided into smaller steps, making them easier to complete. It is also useful to avoid distractions, such as checking a mobile phone too often while studying. However, a good timetable should include breaks because people need time to rest. Plans may sometimes need to change when unexpected events happen. Learning to organise time can help people become more responsible and achieve their personal and educational goals.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/40.mp3",
+  modelAnswer: "Effective time management helps people organise responsibilities and reduce stress. Planning tasks, setting priorities and dividing large activities into smaller steps can improve productivity. Avoiding distractions and taking regular breaks are also important. Flexible planning helps people manage unexpected events and work towards their goals."
+},
+{
+  id: "41",
+  title: "The Importance of Public Libraries",
+  transcript: "Public libraries continue to play an important role in modern communities, even though many people now use the internet to find information. Libraries provide access to books, newspapers, computers and other learning resources. They also offer quiet spaces where students can study and adults can read or work. Many libraries organise activities such as reading groups, computer lessons and storytelling sessions for children. These services help people develop new skills and connect with others. Libraries are particularly valuable for people who cannot afford to buy many books or own a computer. By providing free or low-cost access to information, public libraries support education and lifelong learning.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/41.mp3",
+  modelAnswer: "Public libraries remain important because they provide books, computers and learning spaces for the community. They also organise activities that help people develop skills and connect with others. Their free or low-cost services are especially useful for people with limited resources, supporting education and lifelong learning."
+},
+{
+  id: "42",
+  title: "The Effects of Climate Change",
+  transcript: "Climate change is affecting the environment in many parts of the world. Rising temperatures can cause longer periods of hot weather and increase the risk of droughts. In some areas, heavy rainfall and storms are also becoming more damaging. These changes can affect farming, water supplies and natural habitats. Some plants and animals may struggle to survive when their environments change too quickly. People can help reduce the causes of climate change by using energy more efficiently, choosing public transport and producing less waste. Governments and businesses also need to support cleaner energy and protect natural areas. Although these actions cannot solve every problem immediately, working together can help reduce future environmental damage.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/42.mp3",
+  modelAnswer: "Climate change affects temperatures, rainfall, farming, water supplies and natural habitats. Rising heat and extreme weather can make life difficult for people, plants and animals. Individuals can reduce their impact through energy saving and public transport, while governments and businesses should support cleaner energy and environmental protection."
+},
+{
+  id: "43",
+  title: "Learning Through Travel",
+  transcript: "Travelling to different places can be an important learning experience. Visitors have opportunities to see new environments, taste different foods and learn about local traditions. Speaking with people from other cultures can also improve communication skills and help travellers understand different ways of life. Students who travel may discover historical places and learn about events they have studied in school. However, travelling requires preparation. People should research their destination, understand local customs and plan their spending. They should also respect local communities and follow rules at important cultural sites. Travel can be enjoyable, but it can also develop independence, confidence and a wider understanding of the world.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/43.mp3",
+  modelAnswer: "Travel provides opportunities to learn about different cultures, traditions and historical places. Meeting local people can improve communication skills and broaden understanding. However, travellers should research destinations, plan their spending and respect local customs. These experiences can develop independence, confidence and knowledge of the wider world."
+},
+{
+  id: "44",
+  title: "The Importance of Customer Service",
+  transcript: "Good customer service is important for businesses because it influences how customers feel about their experience. Employees who listen carefully and respond politely can help customers solve problems and find suitable products or services. Clear communication is especially important when customers have questions or complaints. Businesses should train their staff to understand products, explain information accurately and remain patient in difficult situations. Customers who receive helpful service are more likely to return and recommend the business to others. Poor service, on the other hand, can damage a company's reputation. Although product quality and price matter, the way customers are treated can also make a business successful.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/44.mp3",
+  modelAnswer: "Good customer service helps businesses create positive customer experiences and build loyalty. Employees should listen carefully, communicate clearly and respond politely to questions and complaints. Staff training can improve service quality, while poor treatment may damage a company's reputation. Helpful service encourages customers to return and recommend the business."
+},
+{
+  id: "45",
+  title: "The Role of Sports in Education",
+  transcript: "Sports are an important part of education because they help students develop physical and social skills. Taking part in activities such as football, basketball and swimming improves fitness and encourages healthy habits. Team sports also teach students how to communicate, cooperate and respect others. Students learn that success often requires practice and effort, while losing a game can teach them how to respond to disappointment. Schools should provide different sporting opportunities so that students with different interests and abilities can participate. Physical activity can also help students relax and return to their lessons with better concentration. Sports therefore support both personal development and learning.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/45.mp3",
+  modelAnswer: "Sports support education by improving students' fitness and teaching valuable social skills. Team activities develop communication, cooperation and respect, while practice builds effort and discipline. Sporting experiences can also teach students to handle disappointment. Schools should provide varied activities because exercise can support concentration and personal development."
+},
+{
+  id: "46",
+  title: "The Benefits of Cycling",
+  transcript: "Cycling is a useful form of transport and exercise. Many people ride bicycles to work, school or nearby shops instead of using cars. This can reduce traffic and air pollution, particularly in busy towns and cities. Cycling also provides regular physical activity, which helps improve fitness and strengthen the heart and leg muscles. However, cyclists need to take safety seriously. Wearing a helmet, using lights at night and following road rules can reduce the risk of accidents. Cities can encourage more people to cycle by building safe bicycle lanes and providing secure places to park bicycles. With suitable facilities and careful riding, cycling can benefit both individuals and the environment.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/46.mp3",
+  modelAnswer: "Cycling provides transport and exercise while helping reduce traffic and air pollution. Regular riding improves fitness and strengthens the heart and muscles. Cyclists should wear helmets, use lights and follow road rules. Safe bicycle lanes and parking facilities can encourage more people to choose cycling."
+},
+{
+  id: "47",
+  title: "Managing Personal Finances",
+  transcript: "Managing personal finances means making sensible decisions about earning, spending and saving money. People who understand their income and expenses can plan their spending more effectively. Creating a monthly budget is one useful way to manage money. It allows people to identify necessary costs, such as food, housing and transport, before spending on less important items. Saving a small amount regularly can also help people prepare for unexpected expenses. Credit cards and loans can be useful, but they must be used carefully because borrowing too much can create financial difficulties. Developing good financial habits at a young age can help people make better decisions and become more independent in the future.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/47.mp3",
+  modelAnswer: "Managing personal finances involves planning income, spending and savings. A monthly budget helps people cover necessary expenses before buying less important items. Regular saving provides support for unexpected costs, while careful borrowing prevents financial difficulties. Developing responsible money habits can improve independence and future financial security."
+},
+{
+  id: "48",
+  title: "The Importance of Cultural Traditions",
+  transcript: "Cultural traditions help communities maintain a connection with their history and identity. These traditions may include festivals, traditional clothing, music, dance and special foods. Families often pass customs from one generation to the next, allowing younger people to understand their background. Community celebrations also bring people together and create opportunities to share experiences. However, traditions can change as societies develop and people move to different countries. Some younger generations may be less familiar with traditional practices because of modern lifestyles. Schools, museums and cultural organisations can help preserve important customs through education and special events. Respecting different traditions also helps people understand and appreciate cultures other than their own.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/48.mp3",
+  modelAnswer: "Cultural traditions connect communities with their history and identity through festivals, clothing, music and food. Families and community events help pass customs to younger generations. Although traditions may change with modern lifestyles, schools and cultural organisations can help preserve them and encourage respect for different cultures."
+},
+{
+  id: "49",
+  title: "The Role of Technology in Communication",
+  transcript: "Modern technology has made communication faster and easier than in the past. People can send messages, make video calls and share information with others around the world. Families living in different countries can stay in contact more regularly, while businesses can communicate with customers and employees quickly. Social media also allows people to share news and personal experiences. However, online communication has some disadvantages. Messages can sometimes be misunderstood because people cannot always see facial expressions or hear a person's voice. Spending too much time communicating online may also reduce face-to-face contact. Using technology in a balanced way allows people to enjoy its benefits while maintaining strong personal relationships.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/49.mp3",
+  modelAnswer: "Technology allows people to communicate quickly through messages, video calls and social media. It helps families stay connected across countries and supports communication in business. However, online messages can be misunderstood, and excessive use may reduce personal contact. Balancing digital communication with face-to-face interaction is important."
+},
+{
+  id: "50",
+  title: "Preparing for a Job Interview",
+  transcript: "Preparing well for a job interview can improve a person's confidence and chances of success. Before the interview, applicants should learn about the company and understand the main responsibilities of the position. They should also think about questions they may be asked and prepare examples from their previous experience. Choosing suitable clothes and planning how to travel to the interview can help avoid unnecessary stress. During the interview, applicants should listen carefully, speak clearly and answer questions honestly. It is also useful to prepare a few questions about the job or company. After the interview, sending a short thank-you message can show interest and professionalism. Good preparation helps applicants present themselves more effectively.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/50.mp3",
+  modelAnswer: "Preparing for a job interview involves researching the company, understanding the position and practising possible answers. Applicants should choose suitable clothes and plan their journey to avoid stress. During the interview, they should listen carefully and answer honestly. Asking relevant questions and sending a thank-you message can also create a positive impression.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n**B1 — Questions 51–90**\n\n\n\nAt B1, we will introduce more detailed explanations, comparisons, causes and consequences. The listening passages will require students to identify the main argument and select relevant supporting information."
+},
+{
+  id: "51",
+  title: "The Impact of Remote Work on Cities",
+  transcript: "The growth of remote work has changed the way many people use cities. Employees who work from home no longer need to travel to an office every day, which can reduce traffic during busy periods. However, this change also affects businesses that depend on office workers, including cafés, restaurants and public transport services. Some city centres have experienced lower demand for office space, while residential neighbourhoods have become busier during working hours. Remote work can improve employees' flexibility, but it may also reduce opportunities for direct communication with colleagues. Cities and businesses therefore need to adapt by creating more flexible workplaces and improving services in residential areas.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/51.mp3",
+  modelAnswer: "Remote work is changing how people use cities by reducing daily commuting and increasing activity in residential areas. However, businesses that depend on office workers may lose customers, and employees can experience less direct communication. Cities need to adapt their workplaces and local services to these changing patterns."
+},
+{
+  id: "52",
+  title: "Why Biodiversity Matters",
+  transcript: "Biodiversity refers to the variety of plants, animals and other living organisms found in an environment. It is important because different species depend on one another to maintain healthy ecosystems. For example, insects pollinate many crops, while forests provide habitats and help regulate the climate. However, biodiversity is declining in many parts of the world because of habitat destruction, pollution, climate change and overfishing. The loss of species can affect food production and reduce the ability of natural environments to recover from environmental changes. Protecting biodiversity requires cooperation between governments, businesses and local communities. Measures such as restoring habitats, reducing pollution and using natural resources responsibly can help protect ecosystems.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/52.mp3",
+  modelAnswer: "Biodiversity maintains healthy ecosystems because plants and animals depend on one another. Species provide important benefits, including crop pollination and natural climate regulation. However, habitat destruction, pollution and climate change threaten biodiversity. Protecting habitats and using resources responsibly can help preserve ecosystems and support food production."
+},
+{
+  id: "53",
+  title: "The Changing Nature of Consumer Behaviour",
+  transcript: "Consumer behaviour has changed significantly as online shopping and digital advertising have become more common. Customers can now compare products, read reviews and check prices before making purchasing decisions. This gives buyers more information and allows them to find products that match their needs. Businesses have also gained new ways to understand customer preferences through online activity and purchasing patterns. However, digital advertising can encourage unnecessary spending, particularly when consumers are repeatedly shown products based on their interests. Online reviews may also be unreliable or misleading. Consumers therefore need to evaluate information carefully and consider whether a purchase is necessary. Businesses must balance effective marketing with honest communication and responsible advertising.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/53.mp3",
+  modelAnswer: "Digital technology has changed consumer behaviour by allowing customers to compare prices, read reviews and research products more easily. Businesses can use online information to understand customer preferences, but advertising may encourage unnecessary spending and reviews can be misleading. Responsible purchasing and honest marketing are therefore important."
+},
+{
+  id: "54",
+  title: "The Importance of Workplace Training",
+  transcript: "Workplace training helps employees develop the knowledge and skills required to perform their jobs effectively. As technology and business practices change, workers may need to learn new systems and methods. Training can improve productivity, reduce mistakes and increase confidence. It can also help employees prepare for more senior positions within an organisation. However, training programmes require time and financial investment, and not every course provides practical benefits. Employers should identify the skills their staff need before selecting suitable training activities. Employees should also be encouraged to apply what they learn in their daily work. When training is relevant and properly organised, it benefits both individual workers and the wider organisation.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/54.mp3",
+  modelAnswer: "Workplace training develops employees' skills and helps them adapt to changing technology and business practices. It can improve productivity, reduce mistakes and prepare workers for promotion. Although training requires investment, employers should select relevant programmes and encourage employees to apply their new knowledge."
+},
+{
+  id: "55",
+  title: "How Urban Green Spaces Improve Quality of Life",
+  transcript: "Urban green spaces, such as public gardens, parks and tree-lined streets, can improve the quality of life in cities. They provide places where residents can exercise, relax and spend time with other people. Trees also provide shade and can help reduce temperatures during hot weather. Plants may improve air quality and create habitats for birds and insects. Research has also suggested that access to natural spaces can support mental well-being by reducing stress. However, green spaces are not always distributed equally across cities. Some neighbourhoods have large parks, while others have very limited access to nature. Urban planners need to consider this inequality when designing new developments and improving existing neighbourhoods.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/55.mp3",
+  modelAnswer: "Urban green spaces improve city life by providing areas for exercise, relaxation and social activities. Trees offer shade, support wildlife and may improve air quality, while access to nature can reduce stress. However, green spaces are unevenly distributed, so urban planners should improve access across all neighbourhoods."
+},
+{
+  id: "56",
+  title: "The Future of Electric Vehicles",
+  transcript: "Electric vehicles are becoming increasingly popular as governments and consumers look for ways to reduce transport emissions. Unlike petrol and diesel cars, electric vehicles do not produce exhaust gases while being driven. This can improve air quality, particularly in crowded urban areas. Improvements in battery technology have also increased driving ranges and reduced charging times. However, several challenges remain. Electric vehicles can be expensive to purchase, and charging stations are not equally available in every region. The production of batteries also requires minerals that must be extracted and processed. Governments and manufacturers are investing in charging networks, battery research and recycling programmes. These developments will influence how quickly electric vehicles become a practical option for more people.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/56.mp3",
+  modelAnswer: "Electric vehicles can reduce transport emissions and improve urban air quality, while advances in battery technology are making them more practical. However, high purchase prices, limited charging facilities and battery production challenges remain. Investment in charging networks, research and recycling will be important for wider adoption."
+},
+{
+  id: "57",
+  title: "Why Financial Literacy Should Be Taught in Schools",
+  transcript: "Financial literacy is the ability to understand and manage money effectively. Teaching these skills in schools can prepare young people for important decisions they will face as adults. Students can learn how to create budgets, understand bank accounts, compare prices and manage savings. They can also develop an understanding of interest, borrowing and the risks of debt. Without this knowledge, young adults may find it difficult to manage their finances or recognise unsuitable financial products. Some schools already include practical financial activities in their lessons, although the amount of teaching varies. Supporters believe that financial education should be available to all students because money management is a necessary life skill, regardless of their future careers.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/57.mp3",
+  modelAnswer: "Financial literacy prepares students to manage money and make responsible financial decisions. School lessons can cover budgeting, saving, banking, interest and borrowing. Without these skills, young adults may struggle financially or choose unsuitable products. Making financial education available to all students can develop useful skills for adult life."
+},
+{
+  id: "58",
+  title: "The Effects of Social Media on Communication",
+  transcript: "Social media has changed how people communicate by allowing them to share information and interact instantly across long distances. Friends and family members can remain connected even when they live in different countries. Businesses and organisations also use social platforms to communicate with customers and share updates. However, online communication can sometimes create misunderstandings because written messages do not always show a person's tone or feelings. The constant availability of social media may also encourage people to spend less time having direct conversations. Another concern is the rapid spread of inaccurate information. Users should therefore think carefully about what they share and check information before accepting it as true. Social media is a useful communication tool, but it needs to be used responsibly.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/58.mp3",
+  modelAnswer: "Social media allows people, businesses and organisations to communicate quickly across long distances. However, written messages can cause misunderstandings, excessive use may reduce direct interaction, and inaccurate information can spread rapidly. Responsible users should check information carefully and maintain a balance between online and face-to-face communication."
+},
+{
+  id: "59",
+  title: "Sustainable Tourism and Environmental Protection",
+  transcript: "Tourism provides income and employment for many communities, but large numbers of visitors can place pressure on natural environments. Popular beaches, forests and wildlife areas may suffer from pollution, overcrowding and damage to habitats. Sustainable tourism aims to reduce these negative effects while allowing local communities to benefit economically. Tour operators can encourage visitors to follow environmental guidelines, reduce waste and choose transport with lower emissions. Local authorities can limit visitor numbers in sensitive areas and invest in conservation projects. Tourists also have a responsibility to respect local customs and avoid activities that harm wildlife. A successful approach requires cooperation between businesses, governments, residents and visitors to protect destinations for the future.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/59.mp3",
+  modelAnswer: "Tourism creates jobs and income but can damage natural environments through pollution, overcrowding and habitat destruction. Sustainable tourism seeks to reduce these effects through responsible travel, waste reduction and conservation. Cooperation between businesses, authorities, residents and visitors is necessary to protect destinations while supporting local economies."
+},
+{
+  id: "60",
+  title: "The Importance of Employee Well-being",
+  transcript: "Employee well-being has become an important issue for organisations because workers' health can affect both performance and job satisfaction. Long working hours, excessive pressure and poor communication may contribute to stress and reduce productivity. Employers can support their staff by providing reasonable workloads, clear expectations and opportunities to discuss problems. Flexible working arrangements may also help employees balance professional and personal responsibilities. Physical well-being is important too, so workplaces should provide safe conditions and encourage healthy habits. Some organisations offer counselling services or programmes that support mental health. Investing in employee well-being may require resources, but it can reduce staff turnover and create a more positive working environment.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/60.mp3",
+  modelAnswer: "Employee well-being influences health, job satisfaction and workplace performance. Excessive pressure and poor communication can increase stress, while reasonable workloads, flexible arrangements and mental health support can improve working conditions. Although well-being programmes require investment, they may reduce staff turnover and create a more productive environment."
+},
+{
+  id: "61",
+  title: "The Role of Renewable Energy",
+  transcript: "Renewable energy is becoming an important part of efforts to reduce dependence on fossil fuels. Sources such as solar, wind and hydropower produce electricity without using coal, oil or natural gas. These technologies can reduce greenhouse gas emissions and help countries improve their energy security. However, renewable energy production can depend on weather conditions. Solar panels generate less electricity during cloudy periods, while wind turbines require suitable wind conditions. Energy storage systems and improved electricity networks can help manage these changes in supply. Governments are also supporting renewable energy projects through investment and policies. Although changing an energy system requires significant planning and funding, renewable sources can contribute to a cleaner and more sustainable future.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/61.mp3",
+  modelAnswer: "Renewable energy from solar, wind and water can reduce dependence on fossil fuels, lower emissions and improve energy security. However, production depends partly on weather conditions. Energy storage, improved networks and government investment can address these challenges and support a more sustainable energy system."
+},
+{
+  id: "62",
+  title: "How Urbanisation Changes Communities",
+  transcript: "Urbanisation occurs when increasing numbers of people move from rural areas to towns and cities. This process can create economic opportunities because cities often provide more jobs, educational institutions and healthcare services. Businesses may also benefit from having access to larger markets and a wider workforce. However, rapid population growth can place pressure on housing, transport and public services. When development is not properly planned, traffic congestion and pollution may increase, while affordable housing becomes harder to find. Local authorities need to plan new infrastructure and ensure that services can meet the needs of growing populations. Successful urban development should create opportunities while maintaining a good quality of life for residents.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/62.mp3",
+  modelAnswer: "Urbanisation creates opportunities through employment, education, healthcare and larger business markets. However, rapid population growth can increase pressure on housing, transport and public services. Careful planning and investment in infrastructure are necessary to manage urban growth and maintain residents' quality of life."
+},
+{
+  id: "63",
+  title: "The Value of Lifelong Learning",
+  transcript: "Lifelong learning refers to the continuous development of knowledge and skills throughout a person's life. It is increasingly important because technology, workplaces and social conditions change over time. Adults may need to learn new skills to remain effective in their jobs or prepare for different career opportunities. Learning can take place through formal education, professional training, online courses, reading or practical experience. It can also provide personal benefits by developing confidence and encouraging people to explore new interests. However, adults may find it difficult to study while managing work and family responsibilities. Flexible learning programmes can help by allowing people to study at suitable times and at their own pace.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/63.mp3",
+  modelAnswer: "Lifelong learning helps people maintain and develop skills as technology and working conditions change. Adults can learn through courses, training, reading and practical experience, gaining both career and personal benefits. Flexible programmes are important because they allow people to study while managing employment and family responsibilities."
+},
+{
+  id: "64",
+  title: "The Effects of Plastic Pollution",
+  transcript: "Plastic pollution is a serious environmental problem because plastic materials can remain in the natural environment for many years. Large amounts of plastic waste enter rivers and oceans, where animals may become trapped in it or mistake it for food. Over time, some plastics break into very small particles that can spread through water and soil. Reducing this pollution requires action from individuals, businesses and governments. Consumers can use reusable bags and containers instead of disposable products. Businesses can reduce unnecessary packaging and develop alternative materials. Governments can improve waste collection and introduce policies that encourage recycling. Although plastic is useful in many industries, better production and disposal practices are needed to reduce its environmental impact.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/64.mp3",
+  modelAnswer: "Plastic pollution harms natural environments because waste can remain for many years and damage wildlife. Small plastic particles can also spread through water and soil. Consumers, businesses and governments can reduce the problem through reusable products, less packaging, improved waste collection and effective recycling policies."
+},
+{
+  id: "65",
+  title: "Why Effective Leadership Matters",
+  transcript: "Effective leadership plays an important role in helping organisations achieve their goals. Good leaders provide direction, communicate expectations and help employees understand their responsibilities. They also need to listen to different opinions and make decisions when problems arise. A leader who encourages cooperation can create a workplace where employees feel respected and motivated. However, leadership is not simply about giving instructions. Leaders must also accept responsibility for their decisions and be willing to learn from mistakes. Different situations may require different leadership styles, depending on the experience of the team and the nature of the task. Strong leadership can improve teamwork, support innovation and help organisations respond to change.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/65.mp3",
+  modelAnswer: "Effective leadership helps organisations achieve goals through clear direction, communication and responsible decision-making. Good leaders listen to employees, encourage cooperation and accept responsibility for mistakes. By adapting their leadership style to different situations, they can improve teamwork, motivate staff and support organisational development."
+},
+{
+  id: "66",
+  title: "The Importance of Digital Privacy",
+  transcript: "Digital privacy has become increasingly important as people share more personal information online. Websites, mobile applications and social media platforms may collect information about users' interests, locations and activities. This information can help companies provide personalised services, but it may also create risks if it is not protected properly. Criminals may attempt to steal personal details for financial fraud or identity theft. Individuals can improve their privacy by using strong passwords, checking application permissions and avoiding suspicious links. Organisations also have a responsibility to explain how they collect and use personal information. Clear privacy policies and effective security measures can help people feel more confident when using digital services.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/66.mp3",
+  modelAnswer: "Digital privacy matters because online services collect personal information that could be misused if it is not protected. Although this information supports personalised services, it can create risks such as fraud and identity theft. Individuals and organisations must use strong security measures and handle personal data responsibly."
+},
+{
+  id: "67",
+  title: "How Public Transport Supports Economic Development",
+  transcript: "Reliable public transport can contribute to economic development by connecting people with workplaces, schools and commercial areas. When buses and trains operate efficiently, employees can reach their jobs more easily and businesses can attract workers and customers. Public transport can also reduce traffic congestion, which may lower the time and money spent travelling. However, transport systems require significant investment in vehicles, stations, maintenance and infrastructure. Poor planning can result in unreliable services or routes that do not meet community needs. Governments therefore need to study travel patterns and consult residents when developing transport networks. Well-designed public transport can improve access to opportunities and support the long-term development of cities.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/67.mp3",
+  modelAnswer: "Reliable public transport connects people with employment, education and business opportunities while reducing traffic congestion. However, developing effective systems requires investment and careful planning. Governments should consider community needs and travel patterns when designing routes. Well-organised transport networks can improve accessibility and support economic development."
+},
+{
+  id: "68",
+  title: "The Importance of Scientific Research",
+  transcript: "Scientific research helps societies understand the world and develop solutions to practical problems. Researchers investigate questions through observation, experiments and the analysis of evidence. Their work has contributed to improvements in medicine, agriculture, communication and environmental protection. Scientific discoveries do not always produce immediate benefits, as some research takes many years before it leads to useful applications. Funding is therefore important because it allows researchers to continue investigating difficult questions. Cooperation between universities, businesses and governments can also help turn discoveries into practical technologies. Although research involves uncertainty, reliable scientific evidence supports better decision-making and encourages further innovation.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/68.mp3",
+  modelAnswer: "Scientific research develops knowledge and provides evidence that can support improvements in medicine, agriculture, technology and environmental protection. Although discoveries may take years to produce practical benefits, continued funding and cooperation help researchers develop useful solutions. Scientific evidence also supports informed decisions and future innovation."
+},
+{
+  id: "69",
+  title: "The Challenges of Ageing Populations",
+  transcript: "Many countries are experiencing an increase in the proportion of older people within their populations. This change is partly due to longer life expectancy and lower birth rates. An ageing population can place additional pressure on healthcare services, pension systems and social care facilities. Governments may need to increase spending on medical services and develop suitable housing and transport for older residents. However, older people also make valuable contributions through employment, volunteering and family support. Some continue working beyond traditional retirement ages, while others share their knowledge and experience with younger generations. Planning for an ageing population should therefore focus not only on costs but also on helping older people remain active, independent and included in society.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/69.mp3",
+  modelAnswer: "Ageing populations result from longer life expectancy and lower birth rates, creating greater demand for healthcare, pensions and social care. However, older people contribute through work, volunteering and family support. Governments should plan services that help them remain independent, active and involved in their communities."
+},
+{
+  id: "70",
+  title: "Why Businesses Need Innovation",
+  transcript: "Innovation allows businesses to develop new products, improve services and find more efficient ways of working. Companies that respond to changing customer needs may gain an advantage over competitors. Innovation can involve advanced technology, but it can also include simpler improvements to production methods or customer service. Employees often provide useful ideas because they understand the daily challenges of their work. Businesses therefore benefit from creating an environment where staff can suggest improvements and test new approaches. However, innovation involves some risk because new ideas may not always succeed. Organisations need to evaluate potential costs and benefits before making major investments. A willingness to learn and adapt can help businesses remain competitive over time.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/70.mp3",
+  modelAnswer: "Innovation helps businesses improve products, services and working methods while responding to changing customer needs. Employees can contribute valuable ideas, although new approaches involve financial and practical risks. By evaluating opportunities carefully and encouraging staff creativity, businesses can adapt to competition and remain successful."
+},
+{
+  id: "71",
+  title: "The Growth of Online Education",
+  transcript: "Online education has expanded rapidly because digital technology allows students to access courses from almost anywhere. Universities, training organisations and independent teachers now offer lessons through websites and learning platforms. Students can often study at their own pace and choose schedules that fit their personal responsibilities. This flexibility is particularly useful for adults who need to combine education with employment or family commitments. However, online learning requires self-discipline because students may receive less direct supervision than they would in a traditional classroom. Technical problems and limited internet access can also affect participation. Successful online education therefore depends on reliable technology, well-designed learning materials and regular communication between teachers and students.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/71.mp3",
+  modelAnswer: "Online education provides flexible access to courses and allows students to study around work and family responsibilities. However, it requires self-discipline and reliable internet access, while technical difficulties can interrupt learning. Effective online programmes need suitable materials, dependable technology and regular communication between teachers and students."
+},
+{
+  id: "72",
+  title: "The Importance of Protecting Historical Buildings",
+  transcript: "Historical buildings provide valuable evidence of how communities developed over time. They reflect the architecture, materials and cultural values of earlier generations. Protecting these buildings allows future generations to understand their history and maintain a connection with their cultural identity. Historic sites can also attract visitors, supporting tourism and local businesses. However, preserving older structures can be expensive because repairs may require specialist skills and traditional materials. Some buildings also need modern facilities to remain useful and safe. Governments, property owners and local communities must work together to decide which buildings should be protected and how they can be maintained. Careful restoration can preserve historical value while allowing buildings to continue serving a purpose.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/72.mp3",
+  modelAnswer: "Historical buildings preserve evidence of earlier societies and help communities maintain cultural identity. They can also attract tourists and support local businesses. However, restoration is often expensive and requires specialist knowledge. Cooperation between governments, owners and communities is necessary to protect these buildings while keeping them safe and useful."
+},
+{
+  id: "73",
+  title: "How Advertising Influences Consumer Decisions",
+  transcript: "Advertising plays an important role in influencing what consumers buy and how they view different brands. Businesses use television, websites, social media and outdoor displays to introduce products and persuade customers to choose them. Effective advertising can provide useful information about product features, prices and special offers. It can also help new businesses reach potential customers. However, some advertisements use emotional messages or exaggerated claims to encourage people to purchase products they may not need. Online advertising can be particularly influential because it is often based on users' interests and browsing activities. Consumers should compare information from different sources and consider their actual needs before making purchasing decisions.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/73.mp3",
+  modelAnswer: "Advertising influences consumer decisions by promoting products through traditional and digital media. It can provide useful information and help businesses reach customers, but exaggerated claims and targeted messages may encourage unnecessary purchases. Consumers should compare information and consider their needs before deciding what to buy."
+},
+{
+  id: "74",
+  title: "The Benefits and Challenges of International Trade",
+  transcript: "International trade allows countries to exchange goods and services with one another. It gives consumers access to products that may not be available locally and allows businesses to reach larger markets. Countries can also concentrate on producing goods and services in which they have particular advantages. This exchange can create employment and support economic growth. However, international trade can expose local businesses to strong competition from overseas companies. Changes in global prices, transport costs and political relationships may also affect supply chains. Some countries become dependent on imported products, which can create difficulties when international deliveries are interrupted. Governments and businesses need to balance the benefits of international trade with the need for reliable local industries and supply networks.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/74.mp3",
+  modelAnswer: "International trade provides access to wider markets, more products and opportunities for economic growth. However, it can increase competition for local businesses and create dependence on international supply chains. Changes in prices, transport and political relationships may disrupt trade, so countries should balance global opportunities with local economic stability."
+},
+{
+  id: "75",
+  title: "The Role of Libraries in the Digital Age",
+  transcript: "Libraries have changed considerably as digital technology has become more widely available. In addition to printed books, many libraries now provide electronic books, online databases and computer facilities. These services allow visitors to access information in different formats and develop digital skills. Libraries also continue to provide quiet study areas and spaces for community activities. Some organise workshops that teach people how to use computers, search for reliable information and access online services. This support is particularly valuable for people who have limited experience with technology. Although the way people use libraries is changing, their main purpose remains similar: to provide access to knowledge and support learning within the community.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/75.mp3",
+  modelAnswer: "Modern libraries combine traditional books with digital resources, computers and online databases. They also provide study spaces and workshops that develop digital skills, particularly for people with limited technological experience. Although their services have changed, libraries continue to support learning and provide access to knowledge."
+},
+{
+  id: "76",
+  title: "The Importance of Workplace Communication",
+  transcript: "Effective communication is essential in modern workplaces because employees need to share information, coordinate tasks and solve problems. Clear instructions help workers understand their responsibilities and reduce mistakes. Regular meetings can allow team members to discuss progress and identify difficulties before they become serious. However, communication is not only about speaking. Listening carefully and asking questions are equally important, particularly when employees have different opinions. Digital tools such as email and messaging platforms make it easier to communicate across different locations, but they can sometimes create misunderstandings. Organisations should encourage respectful conversations and provide clear guidelines for communication. Good workplace communication can improve teamwork, strengthen relationships and help businesses operate more efficiently.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/76.mp3",
+  modelAnswer: "Effective workplace communication helps employees share information, understand responsibilities and solve problems. Clear instructions and regular discussions can reduce mistakes and improve teamwork. Although digital tools support communication across locations, they may cause misunderstandings. Respectful conversations and careful listening help organisations work more efficiently."
+},
+{
+  id: "77",
+  title: "How Population Growth Affects Natural Resources",
+  transcript: "Population growth increases demand for natural resources such as water, food, energy and land. As communities expand, more agricultural production and housing may be required. This can place pressure on forests, rivers and other natural environments. In some regions, excessive water use has reduced supplies for households and farming. Increased energy demand can also lead to greater pollution when fossil fuels remain the main source of electricity. Governments need to consider how resources are used and encourage more sustainable practices. Improving water management, reducing waste and developing renewable energy can help meet future needs. Long-term planning is necessary to ensure that growing populations can access essential resources without causing unnecessary environmental damage.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/77.mp3",
+  modelAnswer: "Population growth increases demand for water, food, energy and land, placing pressure on natural environments. Excessive resource use can reduce supplies and increase pollution. Governments can respond through better water management, waste reduction and renewable energy. Long-term planning helps protect resources while meeting future needs."
+},
+{
+  id: "78",
+  title: "The Value of Cultural Exchange",
+  transcript: "Cultural exchange allows people from different backgrounds to share their traditions, experiences and ideas. It can take place through international travel, educational programmes, cultural festivals and cooperation between communities. These activities help people understand different ways of life and challenge inaccurate assumptions about other cultures. Students who participate in exchange programmes may improve their language skills and develop greater independence. Businesses can also benefit when employees understand international customs and communication styles. However, cultural exchange requires respect and openness. People should avoid judging unfamiliar practices too quickly and should be willing to learn from others. Positive cultural exchange can strengthen relationships and encourage cooperation between communities and countries.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/78.mp3",
+  modelAnswer: "Cultural exchange helps people share traditions and understand different ways of life through travel, education and community activities. It can improve language skills, independence and international cooperation. However, successful exchange requires respect and openness towards unfamiliar practices. These experiences can strengthen relationships between communities and countries."
+},
+{
+  id: "79",
+  title: "The Challenges of Managing Water in Cities",
+  transcript: "Managing water supplies in large cities is becoming increasingly difficult as populations grow and weather patterns change. Urban areas need reliable supplies for households, businesses, industry and public services. However, ageing pipes can cause water losses, while pollution may reduce the amount of clean water available. During periods of heavy rainfall, drainage systems may also struggle to prevent flooding. City authorities can improve water management by repairing infrastructure, protecting water sources and investing in treatment facilities. Public education is important because residents can reduce demand by avoiding unnecessary water use. Effective planning must consider both everyday needs and emergencies so that cities can maintain reliable supplies in the future.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/79.mp3",
+  modelAnswer: "Growing urban populations and changing weather patterns make water management more difficult. Ageing pipes, pollution and flooding can affect reliable supplies. City authorities should repair infrastructure, protect water sources and improve treatment facilities. Public awareness and careful planning can help cities meet daily needs and prepare for emergencies."
+},
+{
+  id: "80",
+  title: "The Importance of Research in Business Decisions",
+  transcript: "Businesses often need to make decisions about new products, services and investments. Research can reduce uncertainty by providing information about customers, competitors and market conditions. Companies may collect information through surveys, interviews, sales records and industry reports. This evidence can help managers understand customer preferences and identify possible opportunities. However, research findings need to be interpreted carefully because information may be incomplete or influenced by changing conditions. Businesses should also consider costs and potential risks before making major decisions. Combining reliable research with practical experience can help managers choose suitable strategies. Although research cannot guarantee success, it can reduce the likelihood of decisions based only on assumptions.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/80.mp3",
+  modelAnswer: "Business research provides information about customers, competitors and market conditions, helping managers make informed decisions. Surveys, interviews and sales records can identify opportunities, although findings may be incomplete or change over time. Combining reliable evidence with practical experience can reduce uncertainty and support better business strategies."
+},
+{
+  id: "81",
+  title: "The Impact of Fast Fashion",
+  transcript: "Fast fashion refers to the rapid production of inexpensive clothing that follows changing fashion trends. It allows consumers to buy new styles frequently, but this business model can create serious environmental and social problems. Large amounts of water and energy are used to produce clothing, while unwanted garments often end up in landfills. Some factories also face criticism over low wages and poor working conditions. Consumers can reduce these effects by buying fewer items, choosing better-quality clothing and repairing garments instead of replacing them. Businesses can contribute by improving production methods and providing more information about where their products come from. More responsible clothing choices can reduce waste and encourage better industry practices.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/81.mp3",
+  modelAnswer: "Fast fashion provides inexpensive clothing but creates environmental and social problems through resource consumption, waste and poor working conditions. Consumers can help by buying fewer items, choosing quality products and repairing clothes. Businesses should improve production practices and provide greater transparency about their supply chains."
+},
+{
+  id: "82",
+  title: "Why Coastal Areas Need Protection",
+  transcript: "Coastal areas provide important habitats for wildlife and support communities through fishing, tourism and transport. However, these environments face increasing pressure from pollution, construction and rising sea levels. Natural features such as mangrove forests, coral reefs and sand dunes help protect coastlines by reducing the force of waves and providing habitats for marine species. When these areas are damaged, coastal communities may become more vulnerable to flooding and erosion. Protecting coastal environments requires careful development, effective waste management and the restoration of damaged habitats. Local communities can also contribute by supporting conservation projects and reducing pollution. Long-term coastal protection benefits both the natural environment and the people who depend on it.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/82.mp3",
+  modelAnswer: "Coastal areas support wildlife and local economies but face threats from pollution, construction and rising sea levels. Natural features such as mangroves and coral reefs protect shorelines and provide habitats. Conservation, responsible development and community involvement are important for reducing erosion and protecting coastal communities."
+},
+{
+  id: "83",
+  title: "The Importance of Critical Thinking",
+  transcript: "Critical thinking is the ability to examine information carefully before accepting an idea or making a decision. It involves asking questions, checking evidence and considering different explanations. These skills are particularly important because people receive large amounts of information through websites, social media and other sources. Not all information is accurate, and some sources may present opinions as facts. In education, critical thinking helps students understand complex topics rather than simply memorising information. In the workplace, it allows employees to identify problems and compare possible solutions. Developing these skills takes practice, but it can improve decision-making and help people respond more effectively to difficult situations.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/83.mp3",
+  modelAnswer: "Critical thinking helps people evaluate information, question claims and consider different explanations before making decisions. It is important because online information may be inaccurate or misleading. In education and employment, these skills support deeper understanding, problem-solving and more reliable decision-making."
+},
+{
+  id: "84",
+  title: "How Small Businesses Adapt to Competition",
+  transcript: "Small businesses often face strong competition from larger companies that have greater financial resources and wider advertising networks. To remain successful, smaller organisations may focus on personal customer service, specialised products or a strong connection with their local communities. Digital platforms also provide opportunities to reach customers without maintaining expensive physical stores. However, adopting new technology can require investment and training. Small business owners need to understand their customers and identify what makes their products or services different. Building customer loyalty and managing costs carefully are also important. Although competition can be difficult, businesses that understand their strengths and respond to changing customer needs may continue to grow.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/84.mp3",
+  modelAnswer: "Small businesses compete with larger companies by offering personal service, specialised products and strong community relationships. Digital platforms can help them reach customers, although technology requires investment and training. Understanding customer needs, controlling costs and building loyalty can help smaller businesses remain competitive."
+},
+{
+  id: "85",
+  title: "The Role of Museums in Preserving Cultural Heritage",
+  transcript: "Museums help preserve cultural heritage by collecting and protecting objects that represent a community's history and identity. These collections may include traditional clothing, tools, artwork, photographs and historical documents. Museums make these objects available to the public through exhibitions and educational programmes. They also provide opportunities for researchers to study earlier societies and understand how cultural practices have changed. However, preserving collections requires specialist knowledge, suitable storage conditions and financial support. Museums must also consider how to present cultural materials respectfully, particularly when objects have special meaning for the communities from which they came. By combining preservation with public education, museums help ensure that important cultural knowledge remains available to future generations.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/85.mp3",
+  modelAnswer: "Museums preserve cultural heritage by protecting objects, artwork and documents that represent community history and identity. Exhibitions and educational programmes allow the public and researchers to learn from these collections. However, preservation requires specialist care, funding and respectful treatment of culturally significant materials."
+},
+{
+  id: "86",
+  title: "The Challenges of Food Security",
+  transcript: "Food security means ensuring that everyone has reliable access to enough safe and nutritious food. However, many communities face difficulties because of poverty, climate change and disruptions to food supplies. Extreme weather can damage crops, while rising production and transport costs can make food more expensive. Conflict and political instability may also prevent farmers from producing or distributing food. Improving food security requires action at different levels. Farmers can adopt methods that protect soil and use water more efficiently, while governments can invest in agricultural research and transport infrastructure. Reducing food waste and supporting local food production can also improve the availability of food. Long-term solutions need to address both the production and distribution of essential resources.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/86.mp3",
+  modelAnswer: "Food security requires reliable access to sufficient and nutritious food, but poverty, extreme weather and supply disruptions create challenges. Farmers can improve production methods, while governments can invest in research and infrastructure. Reducing waste and supporting local production can also strengthen food availability."
+},
+{
+  id: "87",
+  title: "The Importance of Data in Modern Healthcare",
+  transcript: "Data is playing an increasingly important role in modern healthcare. Hospitals and medical professionals collect information about patients, treatments and health conditions to support diagnosis and improve medical services. When information is organised effectively, doctors can identify patterns and make better decisions about patient care. Health data can also help researchers understand diseases and evaluate whether treatments are successful. However, collecting personal medical information creates responsibilities. Healthcare organisations must protect patient privacy and prevent unauthorised access. Information also needs to be accurate because incorrect records may lead to unsuitable treatment. The successful use of healthcare data therefore depends on reliable systems, trained professionals and strong privacy protections.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/87.mp3",
+  modelAnswer: "Healthcare data helps medical professionals improve diagnosis, treatment and research by identifying patterns and evaluating results. However, inaccurate information can affect patient care, while personal records require strong privacy protection. Reliable systems and trained staff are essential for using health information safely and effectively."
+},
+{
+  id: "88",
+  title: "How Transportation Affects Tourism",
+  transcript: "Transportation has a major influence on tourism because it determines how easily visitors can reach destinations. Improvements in airports, railways and road networks have made many places more accessible. Affordable transport can encourage people to travel more frequently and allow smaller destinations to attract visitors. However, increased travel can also create environmental problems, including air pollution, noise and pressure on local infrastructure. Some destinations experience heavy traffic during busy holiday periods, which can affect residents as well as tourists. Governments and tourism organisations can respond by improving public transport and encouraging visitors to travel during less crowded periods. A balanced transport system can support tourism while reducing its negative effects on local communities and the environment.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/88.mp3",
+  modelAnswer: "Transportation improvements make destinations more accessible and encourage tourism by reducing travel difficulties and costs. However, increased travel can cause pollution, congestion and pressure on local infrastructure. Better public transport and spreading visitors across different periods can help support tourism while protecting communities and the environment."
+},
+{
+  id: "89",
+  title: "The Relationship Between Education and Employment",
+  transcript: "Education and employment are closely connected because the knowledge and skills people develop can influence their career opportunities. Schools and universities provide academic foundations, while vocational programmes offer practical training for specific occupations. Employers increasingly value communication, teamwork and problem-solving skills alongside technical knowledge. However, qualifications alone do not always guarantee employment, particularly when industries change quickly. Workers may need additional training to remain suitable for new roles. Cooperation between educational institutions and businesses can help ensure that courses reflect real workplace requirements. Work placements and practical projects also allow students to gain experience before entering employment. A strong connection between education and industry can improve opportunities for individuals and help businesses find appropriately skilled workers.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/89.mp3",
+  modelAnswer: "Education develops academic, technical and practical skills that influence employment opportunities. Employers also value communication, teamwork and problem-solving abilities. Since industries change, workers may need further training beyond their original qualifications. Cooperation between schools, businesses and practical training programmes can better prepare people for employment."
+},
+{
+  id: "90",
+  title: "The Importance of Sustainable Agriculture",
+  transcript: "Sustainable agriculture aims to produce enough food while protecting the natural resources needed for future farming. Traditional farming methods that use excessive water, fertilisers or chemicals can damage soil and affect nearby rivers. Sustainable approaches include crop rotation, efficient irrigation and methods that improve soil quality. Farmers may also use technology to monitor crops and apply resources more accurately. These practices can reduce waste and limit environmental damage, although some methods require additional training or initial investment. Governments and agricultural organisations can support farmers by providing information, financial assistance and access to improved equipment. Sustainable agriculture is important because food production must meet growing demand without reducing the ability of future generations to grow their own food.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/90.mp3",
+  modelAnswer: "Sustainable agriculture produces food while protecting soil, water and other resources for future generations. Practices such as crop rotation, efficient irrigation and improved technology can reduce waste and environmental damage. Although some methods require investment and training, support from governments and agricultural organisations can help farmers adopt them.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n**B1+ — Questions 91–130**\n\nAt B1+, we will increase the complexity of the arguments, introduce more nuanced vocabulary and require students to distinguish central arguments from supporting evidence."
+},
+{
+  id: "91",
+  title: "Artificial Intelligence and the Future of Employment",
+  transcript: "Artificial intelligence is transforming employment by automating tasks that previously required human involvement. In manufacturing, automated systems can improve production speed and accuracy, while businesses increasingly use AI to analyse information and support customer services. These developments may increase productivity, but they also raise concerns about job displacement. Workers whose responsibilities involve repetitive tasks may face greater uncertainty, particularly if they lack opportunities to develop new skills. At the same time, technological change can create demand for specialists in software development, data analysis and system maintenance. Governments, employers and educational institutions therefore need to cooperate on retraining programmes and lifelong learning opportunities. The central challenge is not simply to prevent automation, but to ensure that workers can adapt and benefit from economic changes.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/91.mp3",
+  modelAnswer: "Artificial intelligence is improving productivity by automating tasks across industries, but it may also displace workers in repetitive occupations. Although new technical roles are emerging, workers need opportunities to develop relevant skills. Cooperation between employers, governments and educational institutions is essential to support retraining and adaptation."
+},
+{
+  id: "92",
+  title: "The Economic Value of Protecting Natural Ecosystems",
+  transcript: "Natural ecosystems provide economic benefits that are often overlooked because many of their services do not have direct market prices. Forests absorb carbon dioxide, wetlands reduce flooding and healthy soils support agricultural production. These functions contribute to economic stability by reducing environmental risks and supporting industries that depend on natural resources. When ecosystems are damaged, communities may face higher costs associated with flooding, soil erosion, water treatment and declining agricultural productivity. Conservation is sometimes viewed as an expense that competes with economic development. However, this ignores the long-term financial consequences of environmental destruction. Governments and businesses should therefore include ecosystem value in development decisions and consider the costs of losing natural services when evaluating new projects.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/92.mp3",
+  modelAnswer: "Natural ecosystems provide valuable economic services, including carbon absorption, flood protection and support for agriculture. Their destruction can increase costs through environmental damage and reduced productivity. Although conservation requires investment, including ecosystem value in development decisions can prevent greater long-term economic losses."
+},
+{
+  id: "93",
+  title: "The Challenges of Regulating Digital Platforms",
+  transcript: "Digital platforms have become powerful intermediaries in communication, commerce and the distribution of information. Their ability to connect millions of users creates economic opportunities, but it also raises questions about responsibility and regulation. Platforms may influence public debate through content recommendation systems, while their collection of personal data creates concerns about privacy. Regulators face difficulties because digital services operate across national borders and technological developments can outpace existing laws. Excessive regulation could restrict innovation, whereas insufficient oversight may allow harmful practices to continue. Effective policies therefore need to balance consumer protection, freedom of expression and fair competition. Achieving this balance requires cooperation between governments, technology companies and independent organisations.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/93.mp3",
+  modelAnswer: "Digital platforms create economic and communication opportunities but raise concerns about privacy, content influence and accountability. Regulation is difficult because services operate internationally and technology changes rapidly. Effective policies must balance consumer protection, freedom of expression and innovation through cooperation between governments, businesses and independent organisations."
+},
+{
+  id: "94",
+  title: "Why Urban Planning Must Consider Future Generations",
+  transcript: "Urban planning decisions can influence communities for decades, making long-term thinking essential. Transport networks, housing developments and public facilities are expensive to change once they have been established. Cities that focus only on immediate population growth may create problems such as congestion, inadequate public services and unequal access to housing. Climate change adds another challenge because infrastructure must withstand changing weather conditions and environmental pressures. Planners should therefore consider population forecasts, environmental risks and the needs of different social groups. Public consultation can also help identify problems that technical assessments may overlook. By combining reliable research with community involvement, cities can develop infrastructure that remains useful, affordable and resilient for future generations.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/94.mp3",
+  modelAnswer: "Urban planning requires long-term thinking because infrastructure decisions can affect communities for decades. Short-term development may create congestion, unequal housing access and inadequate services, while climate change introduces additional risks. Research, environmental planning and public consultation can help cities build affordable and resilient communities for future generations."
+},
+{
+  id: "95",
+  title: "The Relationship Between Innovation and Ethical Responsibility",
+  transcript: "Innovation can improve living standards by introducing technologies that make communication, healthcare and production more efficient. However, new developments may create ethical problems that are not immediately recognised. For example, automated decision-making systems can produce unfair outcomes if they are trained using biased information. Advances in biotechnology may also raise questions about privacy, consent and the limits of scientific intervention. Businesses and researchers should consider the wider effects of their work rather than focusing exclusively on technical performance or commercial success. Ethical review processes, transparent decision-making and public discussion can help identify potential risks before technologies become widely used. Responsible innovation aims to ensure that progress benefits society while respecting individual rights and social values.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/95.mp3",
+  modelAnswer: "Innovation can improve society, but technologies may create ethical risks involving fairness, privacy and individual rights. Researchers and businesses should assess wider consequences rather than concentrating only on performance or profit. Ethical reviews, transparency and public discussion can help ensure that technological progress benefits society responsibly."
+},
+{
+  id: "96",
+  title: "The Future of Sustainable Cities",
+  transcript: "The development of sustainable cities requires more than introducing environmentally friendly technologies. Urban authorities must consider how housing, transport, energy and public services work together. Compact neighbourhoods can reduce the distance people need to travel, while reliable public transport may decrease dependence on private cars. Energy-efficient buildings can also reduce electricity consumption and operating costs. However, sustainable development must remain socially inclusive. If environmental improvements increase housing prices, lower-income residents may be forced to move away from areas with better facilities. Urban planners therefore need to balance environmental objectives with affordability and accessibility. Successful sustainable cities combine efficient infrastructure, responsible resource management and policies that allow different groups of residents to benefit from improvements.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/96.mp3",
+  modelAnswer: "Sustainable cities require coordinated planning across housing, transport, energy and public services. Compact neighbourhoods and efficient buildings can reduce resource consumption, while public transport limits car dependence. However, development must remain affordable and inclusive so that environmental improvements benefit all residents rather than increasing inequality."
+},
+{
+  id: "97",
+  title: "How Global Supply Chains Manage Risk",
+  transcript: "Global supply chains allow businesses to obtain materials and products from different countries, often reducing costs and increasing access to specialised suppliers. However, international networks can be vulnerable to disruptions caused by extreme weather, political instability, transport problems or sudden changes in demand. When a major supplier cannot deliver essential materials, production may slow down across several industries. Businesses have traditionally focused on efficiency by reducing storage costs and relying on a limited number of suppliers. Recent disruptions have encouraged many organisations to reconsider this approach. Strategies such as diversifying suppliers, maintaining emergency stock and improving information sharing can increase resilience. Although these measures may raise operating costs, they can reduce the financial impact of unexpected interruptions.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/97.mp3",
+  modelAnswer: "Global supply chains improve efficiency and access to international suppliers but remain vulnerable to political, environmental and transport disruptions. Greater resilience can be achieved through supplier diversification, emergency stock and better information sharing. Although these strategies may increase costs, they reduce the risks associated with unexpected interruptions."
+},
+{
+  id: "98",
+  title: "The Influence of Behavioural Science on Public Policy",
+  transcript: "Behavioural science examines how people make decisions and why their actions do not always follow purely logical calculations. Governments have increasingly used these insights to design public policies that encourage beneficial behaviour. For example, changing the way information is presented can influence whether people save money, choose healthier food or reduce energy consumption. These approaches, sometimes called behavioural nudges, can produce results without forcing individuals to make particular choices. However, their use raises ethical questions. Critics argue that people should understand when their decisions are being influenced and should remain free to choose alternatives. Policymakers therefore need to ensure that behavioural interventions are transparent, proportionate and designed to support the public interest.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/98.mp3",
+  modelAnswer: "Behavioural science helps governments understand decision-making and design policies that encourage beneficial choices. Behavioural nudges can influence saving, health and energy use without removing personal freedom. However, ethical concerns require interventions to remain transparent, proportionate and consistent with the public interest."
+},
+{
+  id: "99",
+  title: "The Economic Consequences of an Ageing Workforce",
+  transcript: "An ageing workforce presents both challenges and opportunities for national economies. As people live longer, many countries are experiencing a larger proportion of older employees and fewer younger workers entering the labour market. This can create pressure on pension systems and reduce the availability of workers in certain industries. However, experienced employees often possess valuable knowledge, professional relationships and practical skills. Organisations can benefit from retaining older workers through flexible arrangements, appropriate training and improvements to workplace design. Governments may also need to reconsider retirement policies and encourage lifelong learning. Rather than treating an ageing workforce only as a financial problem, societies can recognise the economic value of experience and create working environments that support people at different stages of their careers.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/99.mp3",
+  modelAnswer: "An ageing workforce can increase pressure on pensions and reduce labour supply, but experienced employees offer valuable knowledge and skills. Flexible working, suitable training and revised employment policies can help retain older workers. Recognising their contribution allows economies to benefit from experience while adapting to demographic changes."
+},
+{
+  id: "100",
+  title: "Measuring Success in Education",
+  transcript: "Educational success is often measured through examination results, graduation rates and standardised assessments. These indicators provide useful information, but they do not always reflect the full range of abilities that students develop. Communication, creativity, collaboration and independent thinking are also important for future employment and participation in society. Some students may demonstrate strong practical skills but perform less effectively in traditional examinations. Teachers therefore need different methods of assessing progress, including projects, presentations and ongoing classroom activities. However, expanding assessment methods can make evaluation more complex and time-consuming. Education systems must find a balance between reliable academic standards and a broader understanding of student development. A more complete approach can provide a clearer picture of what learners know and can do.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/100.mp3",
+  modelAnswer: "Examination results and graduation rates provide useful measures of educational performance but cannot capture every student ability. Communication, creativity and practical skills also matter. Projects, presentations and ongoing assessment can provide a broader view of progress, although education systems must balance these methods with reliable academic standards."
+},
+{
+  id: "101",
+  title: "The Role of Renewable Energy in Economic Development",
+  transcript: "The transition towards renewable energy is influencing economic development in many countries. Investment in solar farms, wind power and energy storage creates employment opportunities and encourages technological innovation. It can also reduce dependence on imported fossil fuels, improving national energy security. However, the transition requires substantial investment in electricity networks, storage facilities and workforce training. Regions that depend heavily on traditional energy industries may also experience job losses as older facilities close. Governments need to support affected communities through retraining programmes and economic diversification. Renewable energy can provide long-term economic and environmental benefits, but these benefits depend on careful planning and policies that ensure the transition is fair and affordable.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/101.mp3",
+  modelAnswer: "Renewable energy investment can create jobs, encourage innovation and improve energy security by reducing dependence on fossil fuels. However, infrastructure costs and employment changes create challenges. Governments should support affected workers through retraining and economic diversification to ensure an affordable and fair transition."
+},
+{
+  id: "102",
+  title: "The Challenges of Managing Artificial Intelligence in Healthcare",
+  transcript: "Artificial intelligence is increasingly being used in healthcare to analyse medical images, identify patterns and support clinical decisions. These applications may help professionals detect certain conditions earlier and manage large amounts of patient information more efficiently. However, the reliability of AI systems depends on the quality and diversity of the data used to train them. If training data does not represent different patient groups, the system may produce less accurate results for some individuals. Healthcare professionals must also understand the limitations of automated recommendations rather than accepting them without question. Protecting patient information is another important concern. Successful implementation requires careful testing, professional oversight and clear rules governing responsibility when automated systems contribute to medical decisions.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/102.mp3",
+  modelAnswer: "AI can support healthcare through image analysis, pattern recognition and more efficient information management. However, biased training data may produce unequal results, and automated recommendations require professional oversight. Reliable implementation also depends on patient privacy, careful testing and clear responsibility for clinical decisions."
+},
+{
+  id: "103",
+  title: "Why Financial Markets Respond to Uncertainty",
+  transcript: "Financial markets respond to uncertainty because investors make decisions based on expectations about future economic conditions. Changes in interest rates, inflation, government policies or international events can influence expectations and affect the prices of shares, currencies and other assets. When investors become less confident, they may move their money towards investments considered safer, causing other markets to become more volatile. However, market reactions are not always predictable because investors may interpret the same information differently. Businesses can also be affected when uncertainty makes borrowing more expensive or delays investment decisions. Understanding market behaviour therefore requires considering both economic information and investor confidence. Although uncertainty cannot be removed completely, transparent policies and reliable communication can help reduce unnecessary instability.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/103.mp3",
+  modelAnswer: "Financial markets react to uncertainty because expectations about economic conditions influence investment decisions and asset prices. Changes in policy, inflation and international events may increase volatility and affect business investment. Although reactions are difficult to predict, transparent policies and reliable communication can help maintain confidence."
+},
+{
+  id: "104",
+  title: "The Importance of Ethical Supply Chain Management",
+  transcript: "Businesses are increasingly expected to consider the social and environmental effects of their supply chains. A company may sell products under its own brand while depending on suppliers located in several different countries. If those suppliers use unsafe working conditions, unfair wages or environmentally damaging production methods, the company may face reputational and legal consequences. Ethical supply chain management involves checking suppliers, establishing clear standards and monitoring whether those standards are followed. However, monitoring international suppliers can be difficult because production networks are complex and information may not always be reliable. Companies can improve transparency by working closely with suppliers and using independent assessments. Responsible supply chain practices can protect workers, reduce environmental harm and strengthen customer trust.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/104.mp3",
+  modelAnswer: "Ethical supply chain management requires businesses to consider working conditions and environmental practices throughout their supplier networks. Poor standards can create reputational and legal risks. Supplier monitoring, clear requirements, independent assessments and greater transparency can help protect workers, reduce environmental harm and build customer confidence."
+},
+{
+  id: "105",
+  title: "How Demographic Change Influences Housing Markets",
+  transcript: "Demographic changes can significantly influence housing demand and the types of homes communities need. Population growth may increase demand for housing, particularly in cities where employment opportunities are concentrated. At the same time, smaller households and ageing populations can create demand for different property sizes and accessible living arrangements. Migration can also change demand in particular neighbourhoods, sometimes placing pressure on rental prices and available accommodation. Housing supply does not always respond quickly because construction requires land, investment and planning approval. Governments therefore need to consider demographic forecasts when developing housing policies. A balanced approach should increase suitable housing supply while maintaining affordability and ensuring that transport, schools and other public services can support growing communities.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/105.mp3",
+  modelAnswer: "Demographic changes influence housing demand through population growth, smaller households, ageing and migration. These trends can affect property types, rental prices and housing availability. Because construction responds slowly, governments should use population forecasts to plan affordable housing alongside transport, schools and other essential services."
+},
+{
+  id: "106",
+  title: "The Impact of Automation on Small Businesses",
+  transcript: "Automation is changing how small businesses manage their daily operations. Digital payment systems, inventory software and automated customer services can reduce administrative work and improve efficiency. These tools may allow smaller companies to compete more effectively with larger organisations by reducing operating costs and providing faster services. However, introducing automation can require financial investment, technical knowledge and employee training. Some business owners may also become dependent on systems that are difficult to maintain or replace. Successful adoption therefore requires careful assessment of business needs and the long-term costs of technology. Small businesses should identify tasks where automation provides genuine benefits while ensuring that human judgement and customer relationships remain important parts of their operations.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/106.mp3",
+  modelAnswer: "Automation can help small businesses reduce administrative work, improve efficiency and compete with larger companies. However, technology requires investment, training and ongoing maintenance. Businesses should evaluate long-term costs and automate suitable tasks while preserving human judgement and strong customer relationships."
+},
+{
+  id: "107",
+  title: "Why Environmental Policies Require Public Cooperation",
+  transcript: "Environmental policies are more effective when individuals, businesses and governments work towards shared objectives. Governments can introduce regulations to reduce pollution, protect natural areas and encourage cleaner energy. However, these policies may achieve limited results if businesses do not follow the rules or individuals continue environmentally harmful habits. Public cooperation can be encouraged through education, financial incentives and opportunities for communities to participate in environmental projects. Policies also need to consider their economic and social effects. For example, higher energy costs may affect lower-income households more severely than wealthier groups. Governments should therefore design environmental measures that are practical, fair and clearly explained. Public trust and cooperation are essential for achieving lasting environmental improvements.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/107.mp3",
+  modelAnswer: "Environmental policies require cooperation between governments, businesses and individuals to achieve lasting results. Regulations can reduce pollution, but education, incentives and public participation encourage wider support. Policymakers must also consider economic fairness because environmental measures can affect households differently. Public trust is essential for successful implementation."
+},
+{
+  id: "108",
+  title: "The Role of Universities in Supporting Innovation",
+  transcript: "Universities contribute to innovation by conducting research, developing new technologies and training skilled professionals. Their researchers often work with businesses and government organisations to turn scientific discoveries into practical applications. These partnerships can support advances in medicine, engineering, agriculture and other industries. Universities also encourage innovation by giving students opportunities to investigate problems and develop independent ideas. However, research can be expensive and its results may take many years to become commercially useful. Some discoveries also require additional testing before they can be introduced safely. Effective cooperation between universities, industry and public institutions can help provide funding, technical expertise and access to practical facilities. This relationship allows research findings to contribute more directly to economic and social development.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/108.mp3",
+  modelAnswer: "Universities support innovation through research, professional training and cooperation with businesses and governments. Their work contributes to technological and scientific development, although discoveries may require significant funding and lengthy testing. Strong partnerships can help transform research into practical applications that support economic and social progress."
+},
+{
+  id: "109",
+  title: "The Challenges of Maintaining Public Trust in the Media",
+  transcript: "Public trust in the media is important because news organisations influence how people understand current events and make decisions. However, the rapid spread of information through digital platforms has made it harder for audiences to distinguish reliable reporting from inaccurate or misleading content. Some news organisations face pressure to publish stories quickly, which can increase the risk of mistakes. Others may be criticised for political bias or presenting information without sufficient context. Media organisations can strengthen public trust by checking facts, correcting errors openly and explaining their sources. Audiences also have a responsibility to compare information and question claims before sharing them. Reliable journalism depends on both professional standards and an informed public.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/109.mp3",
+  modelAnswer: "Public trust in the media is threatened by inaccurate information, political bias and pressure to publish quickly. News organisations can improve confidence through fact-checking, transparent sources and open corrections. Audiences should also evaluate information carefully. Reliable journalism requires professional responsibility and informed public participation."
+},
+{
+  id: "110",
+  title: "How Infrastructure Investment Supports Regional Development",
+  transcript: "Investment in infrastructure can help reduce economic differences between major cities and less developed regions. Improved roads, railways and communication networks allow businesses in smaller communities to reach customers and suppliers more easily. Reliable electricity and water services can also encourage companies to establish operations outside major urban centres. Better infrastructure may create employment and improve access to schools, hospitals and other public services. However, large projects require substantial funding and may take many years to complete. Governments must therefore assess which investments provide the greatest long-term benefits. Regional development strategies should also consider environmental effects and the needs of local communities. Well-planned infrastructure can support economic opportunities while improving quality of life.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/110.mp3",
+  modelAnswer: "Infrastructure investment supports regional development by improving transport, communication and essential services. These improvements can attract businesses, create jobs and increase access to education and healthcare. Although major projects require significant funding and time, careful planning can deliver long-term economic and social benefits."
+},
+{
+  id: "111",
+  title: "The Economic Impact of Climate Change",
+  transcript: "Climate change presents economic risks that extend beyond environmental damage. Rising temperatures and extreme weather events can disrupt agriculture, damage infrastructure and interrupt international supply chains. Coastal communities may face increasing costs as flooding and erosion threaten homes, businesses and transport networks. Insurance companies may also experience higher claims, making some forms of coverage more expensive or difficult to obtain. Developing countries can be particularly vulnerable because they may have fewer financial resources to prepare for disasters and recover afterwards. Governments and businesses need to consider climate risks when making investment decisions. Spending on adaptation, resilient infrastructure and early warning systems may reduce future losses, although the required investment can be substantial.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/111.mp3",
+  modelAnswer: "Climate change creates economic risks through agricultural disruption, infrastructure damage and supply chain interruptions. Coastal communities and developing countries may face particularly high costs. Investment in climate adaptation, resilient infrastructure and early warning systems can reduce future losses, although substantial funding is required."
+},
+{
+  id: "112",
+  title: "The Importance of Transparency in Government",
+  transcript: "Government transparency allows citizens to understand how public decisions are made and how public money is spent. When authorities publish reliable information about budgets, policies and public projects, people can examine whether resources are being used appropriately. Transparency can also reduce opportunities for corruption and strengthen confidence in public institutions. However, making information available does not automatically guarantee accountability. Documents must be understandable, accurate and accessible, and independent organisations need the ability to investigate possible problems. Governments must also balance openness with legitimate concerns involving personal privacy and national security. Effective transparency therefore requires more than publishing large amounts of information; it depends on clear communication, independent oversight and meaningful opportunities for public participation.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/112.mp3",
+  modelAnswer: "Government transparency helps citizens examine public spending and understand policy decisions, potentially reducing corruption and strengthening trust. However, information must be accurate, accessible and supported by independent oversight. Authorities must also protect legitimate privacy and security interests while providing meaningful opportunities for public participation."
+},
+{
+  id: "113",
+  title: "How Digital Technology Is Changing Scientific Research",
+  transcript: "Digital technology is changing scientific research by allowing researchers to collect, process and share information more efficiently. Advanced computing systems can analyse large datasets, helping scientists identify patterns that would be difficult to recognise through traditional methods. Digital equipment also allows researchers in different countries to collaborate and share findings more quickly. In medicine, for example, computer models can help investigate diseases and evaluate possible treatments. However, the growing use of digital tools creates challenges involving data quality, cybersecurity and the reproducibility of research results. Researchers must ensure that their methods are reliable and that other scientists can examine their findings. Technology can accelerate scientific progress, but its value ultimately depends on careful research methods and responsible interpretation of evidence.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/113.mp3",
+  modelAnswer: "Digital technology improves scientific research by enabling faster data analysis, international collaboration and advanced computer modelling. However, researchers must address concerns involving data quality, cybersecurity and reproducibility. Technology can accelerate discoveries, but reliable methods and careful interpretation remain essential."
+},
+{
+  id: "114",
+  title: "The Relationship Between Economic Growth and Inequality",
+  transcript: "Economic growth can improve living standards by increasing employment, production and national income. However, the benefits of growth are not always distributed equally across society. Workers with specialised skills may receive higher wages, while people in lower-paid occupations experience smaller improvements in their incomes. Differences in education, access to housing and ownership of assets can also influence how much individuals benefit from economic development. High levels of inequality may reduce social mobility and create tension between different groups. Governments can address these issues through education, employment policies and social support programmes. The challenge is to encourage productive economic activity while ensuring that opportunities and benefits are shared more widely across the population.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/114.mp3",
+  modelAnswer: "Economic growth can increase employment and national income, but its benefits may be distributed unevenly. Differences in skills, wages, education and asset ownership can increase inequality and limit social mobility. Governments can promote fairer outcomes through education, employment policies and appropriate social support."
+},
+{
+  id: "115",
+  title: "Why Organisations Need Effective Risk Management",
+  transcript: "Risk management helps organisations identify events that could prevent them from achieving their objectives. These risks may involve financial losses, operational failures, cybersecurity threats or changes in regulations. Effective risk management begins with identifying possible problems and assessing how likely they are to occur and how serious their consequences could be. Organisations can then introduce measures to reduce their exposure, such as improving security systems, developing emergency procedures or diversifying suppliers. However, not every risk can be eliminated, and excessive caution may prevent organisations from taking valuable opportunities. Managers must therefore balance protection with the need to innovate and develop. Regular reviews are also necessary because risks can change as organisations and external conditions develop.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/115.mp3",
+  modelAnswer: "Risk management helps organisations identify and assess potential financial, operational and external threats. Preventive measures such as stronger security, emergency planning and supplier diversification can reduce exposure. However, eliminating every risk is impossible, so managers must balance protection with innovation and regularly review changing conditions."
+},
+{
+  id: "116",
+  title: "The Challenges of Implementing Renewable Energy Policies",
+  transcript: "Governments introducing renewable energy policies must consider the technical, economic and social challenges involved in changing established energy systems. Although solar and wind power can reduce dependence on fossil fuels, their production varies according to weather conditions. Electricity networks therefore need improved storage capacity and more flexible distribution systems. The transition may also affect workers and communities that depend on traditional energy industries. Without suitable support, these groups may experience unemployment and economic decline. Governments can address these issues through infrastructure investment, retraining programmes and financial assistance for affected regions. Clear communication is equally important because public support may weaken when people face higher costs or uncertainty. Successful energy policies require long-term planning that balances environmental targets with economic stability and social fairness.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/116.mp3",
+  modelAnswer: "Renewable energy policies face technical challenges involving variable production and electricity storage, as well as economic and social effects on traditional energy industries. Infrastructure investment, worker retraining and regional support can ease the transition. Long-term planning and clear communication are necessary to balance environmental goals with economic stability and fairness."
+},
+{
+  id: "117",
+  title: "The Role of Corporate Social Responsibility",
+  transcript: "Corporate social responsibility refers to the ways businesses consider their effects on society and the environment. Companies may introduce policies covering employee welfare, environmental protection, ethical sourcing and community support. These activities can improve relationships with customers, employees and other stakeholders. However, corporate responsibility should involve more than advertising positive achievements. Organisations need to demonstrate that their policies influence actual business decisions and measurable outcomes. Some companies publish sustainability reports to explain their progress, although the quality and accuracy of these reports can vary. Independent assessment and transparent reporting can help establish credibility. When corporate responsibility is integrated into business strategy rather than treated as a separate promotional activity, it can support long-term trust and sustainable performance.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/117.mp3",
+  modelAnswer: "Corporate social responsibility encourages businesses to consider their social and environmental effects through employee welfare, ethical sourcing and community support. However, genuine responsibility requires measurable action rather than promotional claims. Transparent reporting and independent assessment can strengthen credibility and integrate responsible practices into long-term business strategy."
+},
+{
+  id: "118",
+  title: "How Migration Influences Economic Development",
+  transcript: "Migration can influence economic development by changing the size, skills and age structure of a country's workforce. Migrants may fill labour shortages in industries such as healthcare, construction and technology. They can also establish businesses, introduce new skills and contribute to tax revenues. However, rapid population changes may place pressure on housing, education and healthcare services, particularly in areas where infrastructure is already limited. The effects of migration depend on labour market conditions, public policies and the ability of newcomers to participate in society. Governments can improve outcomes through language education, skills recognition and access to employment. Effective migration policies should consider both the economic contributions of migrants and the needs of existing communities.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/118.mp3",
+  modelAnswer: "Migration influences economic development by supplying workers, introducing skills and supporting business activity and tax revenues. However, rapid population growth can place pressure on housing and public services. Language education, skills recognition and suitable employment policies can help migrants contribute while supporting existing communities."
+},
+{
+  id: "119",
+  title: "The Importance of Independent Scientific Evaluation",
+  transcript: "Scientific claims can influence public health decisions, environmental policies and technological development. For this reason, independent evaluation is important when assessing research findings. Scientific studies need to be examined for the quality of their methods, the reliability of their data and the strength of their conclusions. Independent researchers may identify weaknesses that the original research team overlooked. Repeating experiments can also help establish whether results are consistent. However, scientific evaluation takes time and requires access to information, specialist knowledge and appropriate funding. Public understanding is another challenge because complex findings may be presented inaccurately in news reports or online discussions. Independent review and clear communication help distinguish well-supported conclusions from claims that require further investigation.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/119.mp3",
+  modelAnswer: "Independent scientific evaluation examines research methods, data and conclusions to establish whether findings are reliable. External review and repeated experiments can identify weaknesses and confirm results. Although evaluation requires time and expertise, it helps distinguish strong scientific evidence from uncertain claims and supports informed public decisions."
+},
+{
+  id: "120",
+  title: "The Economic Importance of Skills Development",
+  transcript: "Skills development is essential for economies that need to adapt to technological change and shifting patterns of employment. As industries introduce new equipment and digital systems, workers may need additional technical and communication skills to remain effective. Businesses that invest in employee development can improve productivity and respond more successfully to new market conditions. However, training opportunities are not always equally available. Smaller companies may lack the financial resources to provide extensive programmes, while some workers may find it difficult to study alongside full-time employment. Governments, educational institutions and employers can cooperate to provide accessible training and recognised qualifications. Continuous skills development helps individuals maintain career opportunities while supporting wider economic competitiveness.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/120.mp3",
+  modelAnswer: "Skills development helps workers and businesses adapt to technological change and new employment requirements. Training can improve productivity and economic competitiveness, but access may be limited by financial and time constraints. Cooperation between governments, employers and educational institutions can provide more accessible learning opportunities and recognised qualifications."
+},
+{
+  id: "121",
+  title: "The Challenges of Managing Global Water Resources",
+  transcript: "Water management is becoming increasingly complex as population growth, industrial development and climate change place pressure on available supplies. Rivers and underground water sources often cross national boundaries, meaning that decisions made in one country can affect communities elsewhere. Agriculture remains a major user of freshwater, while growing cities and industries create additional demand. Poor management can lead to pollution, declining water levels and conflict between competing users. International cooperation is therefore important when countries share rivers and other water resources. Governments can improve efficiency through modern irrigation, wastewater treatment and investment in infrastructure. Long-term water security depends not only on increasing supply but also on reducing waste and ensuring that resources are distributed fairly.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/121.mp3",
+  modelAnswer: "Water management faces growing pressure from population growth, industry and climate change. Shared water resources also require cooperation between countries to prevent conflict and environmental damage. Efficient irrigation, wastewater treatment and improved infrastructure can strengthen water security, while reducing waste and ensuring fair distribution remain essential."
+},
+{
+  id: "122",
+  title: "The Influence of Artificial Intelligence on Scientific Discovery",
+  transcript: "Artificial intelligence is changing scientific research by helping researchers analyse complex information and identify patterns more quickly. In medicine, AI systems can examine medical images and support the investigation of diseases. In environmental science, they can process large datasets to improve climate predictions and monitor changes in ecosystems. These applications may accelerate discoveries, but they also introduce important limitations. AI results depend on the quality of the information used, and errors or bias in training data can affect conclusions. Researchers must also be able to explain how important results were produced and verify them through independent investigation. Artificial intelligence is therefore most effective when it supports scientific expertise rather than replacing careful experimentation and critical judgement.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/122.mp3",
+  modelAnswer: "Artificial intelligence can accelerate scientific discovery by analysing complex data in medicine and environmental research. However, inaccurate or biased training information may affect results, and findings require independent verification. AI is most valuable when combined with scientific expertise, experimentation and critical judgement."
+},
+{
+  id: "123",
+  title: "Why Economic Resilience Matters During Global Crises",
+  transcript: "Economic resilience refers to the ability of countries and businesses to withstand unexpected disruptions and recover from their effects. Global crises, including financial instability, pandemics and international conflicts, can interrupt trade, reduce employment and place pressure on public finances. Economies that depend heavily on a small number of industries or suppliers may be particularly vulnerable. Governments can improve resilience by diversifying economic activity, maintaining effective public services and investing in essential infrastructure. Businesses can reduce their exposure by developing alternative suppliers and preparing emergency plans. However, resilience does not mean avoiding all risks or preventing change. It involves building the capacity to respond effectively when conditions become uncertain. Planning ahead can reduce the long-term consequences of future crises.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/123.mp3",
+  modelAnswer: "Economic resilience enables countries and businesses to withstand disruptions such as financial crises, pandemics and conflicts. Dependence on limited industries or suppliers increases vulnerability. Diversification, reliable public services, infrastructure investment and business contingency planning can improve recovery capacity and reduce the long-term effects of future crises."
+},
+{
+  id: "124",
+  title: "The Importance of Accountability in Scientific Research",
+  transcript: "Accountability is essential in scientific research because discoveries can influence public decisions, medical treatment and technological development. Researchers are expected to report their methods accurately, present evidence honestly and disclose potential conflicts of interest. Problems arise when results are exaggerated, data is manipulated or important limitations are hidden. Such behaviour can damage public confidence and lead other researchers to build further studies on unreliable findings. Universities and research organisations can strengthen accountability through ethical review, data management standards and independent investigation of misconduct. Publishing research methods and making suitable data available also allows other scientists to examine and reproduce results. Maintaining public trust requires scientific progress to be supported by honesty, transparency and professional responsibility.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/124.mp3",
+  modelAnswer: "Scientific accountability requires researchers to report methods honestly, disclose conflicts of interest and acknowledge limitations. Misleading results or manipulated data can damage public trust and undermine future research. Ethical reviews, transparent reporting and independent investigation help maintain reliable scientific standards and professional responsibility."
+},
+{
+  id: "125",
+  title: "How Changing Consumer Expectations Influence Business Strategy",
+  transcript: "Consumer expectations are changing as people gain access to more information about products, business practices and environmental performance. Customers increasingly compare not only prices and quality but also convenience, reliability and the social responsibility of companies. Digital platforms allow consumers to share experiences publicly, which can influence a brand's reputation quickly. Businesses must therefore pay attention to customer feedback and respond to changing preferences. Some organisations are investing in sustainable packaging, improved delivery services and more transparent communication about their products. However, responding to every new expectation can increase costs and make business planning more difficult. Companies need to identify which changes matter most to their customers and develop strategies that remain financially sustainable.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/125.mp3",
+  modelAnswer: "Changing consumer expectations require businesses to consider price, quality, convenience and social responsibility. Digital platforms make customer opinions more influential, encouraging companies to improve products and communication. However, responding to every demand can increase costs, so businesses must prioritise changes that provide lasting value."
+},
+{
+  id: "126",
+  title: "The Impact of Globalisation on Local Industries",
+  transcript: "Globalisation has increased connections between national economies, allowing businesses to access international markets and consumers to purchase products from around the world. Local industries can benefit by exporting goods, attracting investment and gaining access to new technologies. However, international competition may place pressure on smaller businesses that cannot match the production costs of larger companies. Some industries may also become dependent on overseas suppliers, creating risks when international trade is disrupted. Governments can support local businesses through skills development, infrastructure investment and policies that encourage innovation. The challenge is to benefit from international economic opportunities while maintaining competitive domestic industries and protecting workers affected by structural changes.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/126.mp3",
+  modelAnswer: "Globalisation provides local industries with export opportunities, investment and access to technology, but international competition can threaten smaller businesses. Dependence on overseas suppliers also creates risks. Governments can support domestic competitiveness through training, infrastructure and innovation while helping workers adapt to economic changes."
+},
+{
+  id: "127",
+  title: "The Importance of Evidence-Based Public Policy",
+  transcript: "Evidence-based public policy uses reliable research and information to guide government decisions. Instead of relying entirely on political opinions or assumptions, policymakers examine data about social conditions, economic performance and the likely effects of proposed measures. This approach can help governments identify effective programmes and avoid spending public money on policies that produce limited results. However, evidence does not always provide a single clear answer. Research may contain limitations, and different groups may interpret the same findings in different ways. Policymakers must therefore consider the quality of available information alongside practical experience and public priorities. Regular evaluation is also necessary because policies may need adjustment as circumstances change. Evidence-based decision-making can improve accountability and make public services more effective.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/127.mp3",
+  modelAnswer: "Evidence-based public policy uses reliable research to guide government decisions, improve programmes and reduce ineffective spending. However, research may have limitations and different interpretations. Policymakers should combine evidence with practical experience, public priorities and regular evaluation to improve accountability and policy effectiveness."
+},
+{
+  id: "128",
+  title: "The Challenges of Protecting Personal Data in a Connected World",
+  transcript: "The increasing use of connected devices has created new challenges for protecting personal data. Smartphones, smart home systems and wearable technology collect information about users' activities, preferences and locations. This information can improve services, but it may also expose individuals to privacy risks if it is stored insecurely or shared without proper permission. Organisations responsible for collecting data must explain their practices and introduce suitable security measures. Users also need to understand application permissions and make informed choices about the information they provide. However, privacy protection can be difficult because data may pass between several companies and countries. Effective protection requires clear regulations, responsible business practices and greater awareness among consumers.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/128.mp3",
+  modelAnswer: "Connected devices collect personal information that can improve services but also create privacy and security risks. Organisations must explain data practices and protect stored information, while users should understand permissions. Because information crosses companies and national borders, effective protection requires regulation, responsible businesses and informed consumers."
+},
+{
+  id: "129",
+  title: "Why Long-Term Investment in Education Matters",
+  transcript: "Investment in education can produce benefits that extend beyond individual students and contribute to national development. A well-educated population is generally better prepared to adapt to technological change, participate in the workforce and contribute to innovation. Education can also improve social mobility by giving people opportunities to develop skills regardless of their family background. However, the benefits of educational investment may take many years to become visible. Governments must also consider differences in teaching quality, access to facilities and the needs of disadvantaged communities. Increasing education budgets alone does not guarantee better outcomes. Effective investment requires suitable teaching methods, trained educators and regular evaluation of learning progress. Long-term commitment is essential because educational improvements depend on sustained effort.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/129.mp3",
+  modelAnswer: "Education investment supports workforce development, innovation and social mobility by giving people opportunities to develop skills. However, benefits take time, and increased funding alone does not guarantee improvement. Effective long-term investment requires trained teachers, suitable resources, equal access and regular evaluation of educational outcomes."
+},
+{
+  id: "130",
+  title: "Balancing Economic Development with Environmental Protection",
+  transcript: "Economic development can improve employment, infrastructure and living standards, but it may also increase pressure on natural resources. Industrial expansion, construction and transport can contribute to pollution and habitat destruction when environmental effects are not properly managed. Governments therefore face the challenge of supporting economic growth while protecting ecosystems and public health. Environmental regulations can encourage cleaner production, although poorly designed rules may create additional costs for businesses. Investment in renewable energy, efficient transport and sustainable construction can help reduce environmental damage while supporting new industries. Businesses also need to consider the long-term effects of their activities rather than focusing only on immediate profits. Sustainable development requires cooperation between governments, companies and communities to balance economic opportunities with environmental responsibility.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/130.mp3",
+  modelAnswer: "Economic development creates jobs and improves living standards but can increase pollution and damage natural resources. Environmental regulations and investment in cleaner technologies can reduce these effects while supporting new industries. Sustainable development requires governments, businesses and communities to balance economic growth with long-term environmental protection.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n**C1 — Questions 131–140**\n\nAt C1, the passages will contain more sophisticated arguments, abstract concepts, competing considerations and stronger connections between ideas. Students will need to distinguish central claims from supporting evidence."
+},
+{
+  id: "131",
+  title: "The Economic Consequences of Technological Disruption",
+  transcript: "Technological disruption rarely affects all sectors of an economy equally. While automation can eliminate certain occupations, it can simultaneously increase demand for specialised expertise and create entirely new industries. The overall economic impact therefore depends not only on the technology itself but also on the ability of workers, businesses and institutions to adapt. A major concern is that the benefits of technological progress may accumulate among individuals and organisations that already possess significant financial and educational advantages. Without appropriate investment in retraining and accessible education, existing inequalities could become more pronounced. Policymakers must consequently look beyond productivity gains and consider how the economic benefits of innovation are distributed. Successful adaptation requires coordinated action to ensure that technological progress creates opportunities across different sections of society.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/131.mp3",
+  modelAnswer: "Technological disruption can eliminate occupations while creating new industries and specialised employment opportunities. However, its benefits may favour already advantaged groups, increasing inequality. Investment in accessible education and retraining is therefore essential, alongside policies that distribute the economic gains of innovation more broadly."
+},
+{
+  id: "132",
+  title: "The Limitations of Measuring National Economic Progress",
+  transcript: "Gross domestic product is widely used to measure economic activity, but its usefulness as an indicator of national progress is increasingly debated. GDP measures the monetary value of goods and services produced within a country, providing a valuable indication of economic output. However, it does not directly measure income distribution, environmental damage, unpaid work or overall quality of life. An economy may experience rising GDP while significant sections of its population remain financially insecure or environmental resources deteriorate. Alternative indicators attempt to include factors such as health, education and environmental sustainability. Nevertheless, replacing GDP entirely presents difficulties because different indicators may involve subjective judgements and inconsistent measurement. A more comprehensive assessment would retain economic output as an important measure while examining it alongside broader social and environmental outcomes.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/132.mp3",
+  modelAnswer: "GDP measures economic output but does not adequately represent inequality, environmental damage, unpaid work or quality of life. Alternative indicators provide broader perspectives, although they introduce measurement difficulties. A more complete assessment should combine GDP with social and environmental measures to evaluate national progress."
+},
+{
+  id: "133",
+  title: "The Ethical Implications of Predictive Artificial Intelligence",
+  transcript: "Predictive artificial intelligence is increasingly used to estimate future outcomes in areas such as recruitment, healthcare, insurance and criminal justice. By analysing large datasets, these systems can identify patterns that may assist decision-making. However, predictions are not necessarily objective simply because they are generated mathematically. If historical data reflects discrimination or unequal treatment, an algorithm may reproduce those patterns and present them as apparently neutral conclusions. Another difficulty concerns accountability when automated recommendations contribute to decisions that negatively affect individuals. Organisations may struggle to explain how a complex model reached a particular result. Responsible implementation therefore requires transparent evaluation, opportunities for human review and clear procedures for challenging decisions. Predictive technology should support informed judgement rather than replace accountability or individual rights.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/133.mp3",
+  modelAnswer: "Predictive AI can support decisions by identifying patterns in large datasets, but biased historical information may reproduce discrimination. Complex models also create accountability problems when their decisions cannot be explained. Transparent evaluation, human review and effective appeal procedures are essential to protect individual rights."
+},
+{
+  id: "134",
+  title: "The Relationship Between Environmental Conservation and Economic Development",
+  transcript: "Environmental conservation and economic development are frequently presented as competing priorities, although this distinction can be misleading. Healthy ecosystems provide essential services that support economic activity, including water regulation, soil fertility, pollination and protection against natural disasters. When development destroys these systems, the immediate financial benefits may be outweighed by long-term costs. However, conservation policies can also create difficulties for communities whose livelihoods depend on activities such as farming, fishing or resource extraction. Effective environmental management must therefore consider both ecological limits and social consequences. Policies that provide alternative employment, support sustainable industries and involve local communities are more likely to achieve lasting results. The challenge is not simply to restrict economic activity, but to organise development in ways that preserve the natural systems on which future prosperity depends.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/134.mp3",
+  modelAnswer: "Environmental conservation supports economic activity through ecosystem services such as pollination, water regulation and disaster protection. Although development may threaten these systems, conservation restrictions can also affect local livelihoods. Sustainable policies should combine ecological protection with alternative employment, community participation and responsible economic development."
+},
+{
+  id: "135",
+  title: "The Importance of Institutional Trust During Public Crises",
+  transcript: "Public institutions depend partly on trust to implement policies effectively, particularly during periods of crisis. When citizens believe that authorities communicate honestly and make decisions using reliable evidence, they are generally more willing to cooperate with public measures. Conversely, inconsistent messages, unexplained policy changes and perceived conflicts of interest can weaken confidence. This problem becomes especially serious when governments must respond quickly to uncertain situations, because information may change as new evidence becomes available. Institutions should therefore explain not only the decisions they make but also the reasoning and limitations behind them. Acknowledging uncertainty does not necessarily demonstrate weakness; it can strengthen credibility when accompanied by transparency and accountability. Maintaining public trust requires consistent communication, responsible leadership and meaningful opportunities for scrutiny.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/135.mp3",
+  modelAnswer: "Public trust helps institutions implement crisis measures, while inconsistent communication and perceived conflicts of interest weaken cooperation. Because evidence can change, authorities should explain their decisions, reasoning and uncertainties openly. Transparency, accountability and responsible leadership are essential for maintaining institutional credibility."
+},
+{
+  id: "136",
+  title: "The Challenges of Governing Artificial Intelligence",
+  transcript: "The rapid development of artificial intelligence has created significant challenges for governments attempting to establish appropriate regulatory frameworks. AI systems can influence employment, financial decisions, healthcare and access to information, yet their development often moves faster than traditional legislative processes. Excessively restrictive regulation may discourage innovation and place domestic companies at a disadvantage, whereas insufficient oversight can expose individuals to discrimination, privacy violations and other forms of harm. An additional difficulty is that AI technologies operate across international boundaries, making consistent regulation difficult to achieve. Governments must therefore consider cooperation between countries, independent technical assessments and clear accountability requirements. Effective governance should remain flexible enough to accommodate technological change while establishing safeguards that protect fundamental rights and public interests.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/136.mp3",
+  modelAnswer: "AI development challenges governments because technology advances faster than traditional regulation and operates across national boundaries. Excessive restrictions may discourage innovation, while inadequate oversight creates risks involving discrimination and privacy. Flexible regulation, international cooperation and clear accountability are necessary to protect public interests."
+},
+{
+  id: "137",
+  title: "The Economic Value of Scientific Research and Development",
+  transcript: "Investment in scientific research and development is an important contributor to long-term economic competitiveness. Research can generate new technologies, improve industrial processes and create products that lead to entirely new markets. However, the relationship between scientific investment and commercial success is rarely immediate. Many research projects involve uncertainty, substantial costs and lengthy periods before practical applications become available. Private companies may therefore be reluctant to invest in projects with uncertain financial returns, particularly when the benefits could be shared by competitors. Public research funding can help address this problem by supporting fundamental investigation and encouraging cooperation between universities and industry. A successful research environment requires sustained investment, skilled professionals and institutions capable of translating scientific knowledge into practical economic and social benefits.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/137.mp3",
+  modelAnswer: "Scientific research supports economic competitiveness through technological development, improved production and new markets, although commercial benefits may take considerable time to emerge. Public funding can support uncertain projects that private companies avoid. Sustained investment and cooperation between universities and industry help translate research into wider benefits."
+},
+{
+  id: "138",
+  title: "The Consequences of Information Inequality",
+  transcript: "Information inequality refers to differences in people's ability to access, understand and use information effectively. Although digital technology has made information more widely available, access alone does not guarantee equal opportunities. Individuals may lack reliable internet connections, suitable devices or the skills needed to evaluate online content. These differences can influence educational achievement, employment prospects and participation in public life. People who cannot access reliable information may also become more vulnerable to misleading claims and financial exploitation. Addressing information inequality therefore requires more than expanding internet coverage. Educational programmes must develop digital and critical thinking skills, while public institutions should provide accessible information through different channels. Reducing these inequalities is important for ensuring that technological progress benefits society more broadly.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/138.mp3",
+  modelAnswer: "Information inequality persists despite wider digital access because people differ in connectivity, equipment and the ability to evaluate information. These differences affect education, employment and public participation. Addressing the problem requires digital education, critical thinking skills and accessible information services through multiple channels."
+},
+{
+  id: "139",
+  title: "The Relationship Between Corporate Governance and Long-Term Performance",
+  transcript: "Corporate governance refers to the systems through which companies are directed, monitored and held accountable. Effective governance helps ensure that business decisions consider the interests of shareholders, employees, customers and other stakeholders. Clear responsibilities, independent oversight and transparent reporting can reduce opportunities for misconduct and improve the quality of strategic decisions. However, governance structures that are excessively complicated may slow decision-making and discourage necessary risk-taking. Companies therefore need arrangements that provide meaningful accountability without creating unnecessary administrative barriers. Strong governance is particularly important during periods of financial difficulty or organisational change, when management decisions may have significant consequences. Although good governance cannot guarantee commercial success, it can strengthen organisational resilience, protect stakeholder confidence and support sustainable long-term performance.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/139.mp3",
+  modelAnswer: "Effective corporate governance promotes accountability through clear responsibilities, independent oversight and transparent reporting. These arrangements can improve decisions and protect stakeholder confidence, although excessive controls may slow business activity. Balanced governance supports organisational resilience and sustainable long-term performance without guaranteeing commercial success."
+},
+{
+  id: "140",
+  title: "The Difficulty of Balancing Individual Freedom and Collective Responsibility",
+  transcript: "Modern societies frequently face situations in which individual freedom must be balanced against the interests of the wider community. Personal choices involving public health, environmental behaviour and the use of shared resources can have consequences for other people. Governments may introduce restrictions to reduce these risks, but such measures can raise concerns about personal rights and excessive state intervention. Determining an appropriate balance is difficult because the potential benefits and harms may not be distributed equally. Effective public policy should therefore be based on clear evidence, proportional responses and transparent decision-making. Public consultation can also help identify different perspectives and build acceptance of necessary measures. The central challenge is to protect individual freedoms while recognising that responsible societies sometimes require cooperation and reasonable limits on personal behaviour.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/140.mp3",
+  modelAnswer: "Societies must balance individual freedom with collective responsibility when personal choices affect others. Government restrictions may reduce public risks but can threaten individual rights if they are excessive. Evidence-based, proportionate policies, transparent decisions and public consultation can help protect freedoms while encouraging cooperation.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n**C1 — Questions 141–150**"
+},
+{
+  id: "141",
+  title: "The Limits of Economic Growth as a Measure of Human Progress",
+  transcript: "The assumption that continuous economic growth necessarily improves human welfare has become increasingly difficult to defend without qualification. Economic expansion can increase employment, household incomes and public revenue, yet these outcomes do not automatically translate into improvements in social well-being. The distribution of additional wealth, the quality of public institutions and the environmental consequences of production all influence whether growth produces meaningful benefits. Furthermore, economic indicators frequently fail to account for unpaid care, social cohesion and the depletion of natural resources. Critics argue that societies should therefore reconsider the objectives against which economic performance is evaluated. This does not require abandoning growth as a policy goal, but rather placing it within a broader framework that recognises ecological constraints, distributive justice and the long-term quality of human life.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/141.mp3",
+  modelAnswer: "Economic growth can improve employment, incomes and public revenue, but does not automatically enhance human welfare. Its benefits depend on wealth distribution, institutional quality and environmental consequences. Conventional indicators overlook important social and ecological factors, suggesting that economic performance should be assessed within a broader framework of sustainability and social well-being."
+},
+{
+  id: "142",
+  title: "The Epistemological Challenges of Artificial Intelligence",
+  transcript: "The growing use of artificial intelligence in knowledge production raises fundamental questions about the nature and reliability of understanding. Machine learning systems can identify statistical relationships and generate convincing explanations, but their outputs do not necessarily demonstrate genuine comprehension of the concepts involved. This distinction becomes particularly important when automated systems are used to support scientific research, legal interpretation or public decision-making. Their apparent authority may encourage users to accept conclusions without examining the evidence, assumptions or limitations underlying them. Moreover, the complexity of certain models makes it difficult to trace how individual outputs have been produced. Rather than treating computational results as independent sources of truth, researchers and institutions must maintain rigorous standards of verification. AI can extend human analytical capabilities, but its contribution to knowledge depends on critical evaluation and clearly established accountability.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/142.mp3",
+  modelAnswer: "AI can identify patterns and generate explanations, but convincing outputs do not necessarily demonstrate genuine understanding. Its use in important decisions creates risks of uncritical acceptance and limited transparency. Rigorous verification, critical evaluation and accountability are essential to ensure that AI strengthens rather than undermines reliable knowledge."
+},
+{
+  id: "143",
+  title: "The Paradox of Efficiency in Modern Organisations",
+  transcript: "Modern organisations frequently pursue efficiency through standardisation, automation and increasingly precise performance measurement. Although these approaches can reduce costs and improve consistency, excessive optimisation may weaken the very capabilities required for long-term success. Employees working under narrowly defined performance targets may prioritise measurable outputs at the expense of experimentation, collaboration and professional judgement. Similarly, organisations that eliminate operational reserves in pursuit of maximum efficiency can become unusually vulnerable to unexpected disruptions. This tension became particularly evident during periods of supply chain instability, when businesses with limited flexibility struggled to respond to changing conditions. Organisational effectiveness should therefore not be understood simply as the elimination of waste. It also requires maintaining sufficient adaptability, institutional knowledge and capacity for innovation. The most resilient organisations balance operational discipline with the flexibility necessary to respond to uncertainty.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/143.mp3",
+  modelAnswer: "Efficiency measures such as standardisation and automation can reduce costs, but excessive optimisation may discourage innovation and weaken resilience. Narrow performance targets can undermine professional judgement, while minimal reserves increase vulnerability to disruption. Successful organisations balance efficiency with adaptability, institutional knowledge and flexibility."
+},
+{
+  id: "144",
+  title: "The Political Economy of Global Environmental Agreements",
+  transcript: "International environmental agreements are often based on the recognition that ecological problems extend beyond national borders. However, achieving meaningful cooperation is complicated by differences in economic development, historical responsibility and national priorities. Wealthier countries may possess greater financial and technological capacity to reduce emissions, while developing economies argue that strict environmental requirements could restrict their industrial growth. Disagreements also arise over how the costs of adaptation and environmental damage should be distributed. Even when governments formally accept shared objectives, domestic political pressures and concerns about competitive disadvantage can weaken implementation. Effective agreements must therefore combine measurable commitments with credible monitoring and appropriate financial support. Their success ultimately depends not only on diplomatic consensus but also on whether participating countries consider the obligations fair, achievable and consistent with their broader development objectives.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/144.mp3",
+  modelAnswer: "International environmental agreements face difficulties arising from unequal economic capacity, historical responsibility and competing national priorities. Disputes over costs and development restrictions can weaken implementation despite formal commitments. Effective cooperation requires fair obligations, measurable targets, credible monitoring and financial support that makes participation achievable."
+},
+{
+  id: "145",
+  title: "The Relationship Between Academic Freedom and Institutional Accountability",
+  transcript: "Academic freedom is widely regarded as essential to the development of knowledge because researchers must be able to question established assumptions and investigate controversial subjects without inappropriate interference. However, freedom within universities does not remove the responsibility to maintain rigorous research standards or account for the use of public and private funding. Concerns arise when demands for institutional accountability are interpreted as justification for controlling research conclusions, particularly when findings challenge political or commercial interests. Conversely, unrestricted autonomy without effective oversight may weaken public confidence when misconduct or conflicts of interest occur. Universities must therefore distinguish legitimate scrutiny of research methods and institutional conduct from attempts to influence intellectual outcomes. Transparent procedures, independent review and protection against improper interference can help maintain both academic independence and public trust.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/145.mp3",
+  modelAnswer: "Academic freedom enables researchers to challenge established ideas, but universities must also uphold research standards and financial accountability. Excessive oversight can interfere with intellectual independence, while inadequate scrutiny may undermine public confidence. Transparent procedures and independent review help protect both academic freedom and institutional integrity."
+},
+{
+  id: "146",
+  title: "The Limits of Evidence-Based Decision-Making",
+  transcript: "Evidence-based decision-making is often presented as the most rational approach to complex institutional problems. By drawing on systematic research, statistical analysis and measurable outcomes, decision-makers can reduce reliance on intuition and unsupported assumptions. Nevertheless, evidence does not interpret itself. The selection of indicators, the definition of success and the relative importance assigned to competing outcomes all involve judgements that may reflect institutional priorities or underlying values. Furthermore, research findings are frequently incomplete, context-dependent or subject to uncertainty. Treating quantitative evidence as conclusive can therefore conceal important ethical and social considerations. Effective decision-making requires a combination of empirical knowledge, professional judgement and transparent reasoning. Evidence should inform choices and expose assumptions to scrutiny, rather than create the misleading impression that complex policy questions can always be resolved through technical analysis alone.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/146.mp3",
+  modelAnswer: "Evidence-based decisions improve consistency through research and measurable outcomes, but evidence requires interpretation and may reflect institutional priorities. Incomplete findings and uncertainty also limit its conclusions. Effective decisions combine empirical knowledge with professional judgement, ethical consideration and transparent reasoning rather than relying exclusively on technical analysis."
+},
+{
+  id: "147",
+  title: "The Institutional Challenges of Preserving Cultural Heritage",
+  transcript: "Preserving cultural heritage involves more than protecting historic buildings, monuments and collections. It also requires maintaining the traditions, knowledge and social practices through which communities understand their identities. However, heritage conservation frequently creates tensions between preservation and economic development. Urban redevelopment may provide housing and employment while threatening historically significant environments. Equally, excessive commercialisation can transform cultural sites into tourist attractions that no longer reflect the values of the communities they represent. Institutional responsibility is further complicated when ownership, funding and historical interpretation are contested. Sustainable conservation therefore requires meaningful community participation, professional expertise and policies that recognise both tangible and intangible heritage. Rather than treating the past as something separate from contemporary life, effective preservation should allow cultural traditions to remain relevant while accommodating carefully considered social and economic change.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/147.mp3",
+  modelAnswer: "Cultural heritage includes historic structures, traditions and community knowledge, but preservation can conflict with redevelopment and commercialisation. Conservation must also address contested ownership, funding and interpretation. Effective protection requires community participation, professional expertise and policies that preserve cultural identity while allowing responsible social and economic change."
+},
+{
+  id: "148",
+  title: "The Consequences of Overreliance on Quantitative Performance Indicators",
+  transcript: "Quantitative performance indicators have become central to the management of public institutions, educational organisations and private companies. Their appeal lies in their ability to make performance visible, facilitate comparisons and provide a basis for allocating resources. However, when indicators become targets in themselves, organisations may begin prioritising measurable outcomes over the underlying objectives they were designed to represent. Educational institutions, for example, may concentrate on examination results while neglecting intellectual curiosity and broader personal development. Similarly, healthcare providers may focus on processing targets rather than the quality of individual patient experiences. This phenomenon does not mean that measurement is inherently harmful, but that indicators must be interpreted within their wider context. Effective evaluation combines numerical evidence with professional judgement, qualitative assessment and regular reconsideration of whether existing measures continue to reflect institutional purposes.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/148.mp3",
+  modelAnswer: "Quantitative indicators improve comparison and resource allocation, but treating them as objectives can distort institutional priorities. Organisations may pursue measurable targets while neglecting broader outcomes such as learning quality or patient experience. Balanced evaluation combines numerical evidence with professional judgement, qualitative assessment and regular review."
+},
+{
+  id: "149",
+  title: "The Philosophical Implications of Scientific Uncertainty",
+  transcript: "Scientific knowledge is sometimes misunderstood as a collection of established facts that become progressively more certain through research. In reality, scientific progress frequently involves revising existing explanations when new evidence challenges accepted theories. Uncertainty is therefore not necessarily a weakness of scientific investigation; it is an essential feature of methods that remain open to correction. Difficulties arise when provisional findings are communicated as definitive conclusions or when legitimate uncertainty is exploited to undermine well-supported research. Both practices distort public understanding of how knowledge develops. Scientists and institutions must communicate the strength of available evidence, distinguish established findings from emerging hypotheses and acknowledge the limitations of particular studies. Public confidence is more likely to be maintained when scientific communication demonstrates intellectual honesty rather than presenting certainty where the evidence does not justify it.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/149.mp3",
+  modelAnswer: "Scientific knowledge develops through evidence and the revision of existing explanations, making uncertainty an essential part of research. Problems occur when provisional findings are presented as final or uncertainty is used to discredit reliable evidence. Clear communication of evidence strength and research limitations supports public understanding and trust."
+},
+{
+  id: "150",
+  title: "The Future of Global Cooperation in an Increasingly Fragmented World",
+  transcript: "Global cooperation is becoming increasingly difficult as international relationships are shaped by geopolitical competition, economic nationalism and differing interpretations of national interests. Yet many of the most significant contemporary challenges, including climate change, infectious diseases, technological risks and financial instability, cannot be managed effectively by individual countries acting independently. International institutions provide mechanisms for negotiation, coordination and the development of shared standards, but their effectiveness depends on the willingness of member states to respect collective commitments. Fragmentation can weaken these institutions by encouraging short-term national advantages at the expense of longer-term common interests. Strengthening cooperation does not require eliminating national differences. Rather, it requires recognising areas of mutual dependence, developing credible mechanisms of accountability and ensuring that international agreements reflect the legitimate concerns of participating societies. Durable cooperation depends on both institutional capacity and sustained political commitment.",
+  audioUrl: "https://storage.googleapis.com/pte_flow_audio/listening/Summarize%20Spoken%20Text%20v2/150.mp3",
+  modelAnswer: "Global cooperation is increasingly challenged by geopolitical competition and economic nationalism, although issues such as climate change, disease and financial instability require collective action. International institutions can coordinate responses, but their effectiveness depends on accountability and political commitment. Durable cooperation requires balancing national interests with shared responsibilities."
 }
 ];

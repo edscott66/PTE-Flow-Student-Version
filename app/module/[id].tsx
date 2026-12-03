@@ -23,7 +23,7 @@ import { WRITE_DICTATION_QUESTIONS } from '../../constants/writeDictationData';
 import { HIGHLIGHT_INCORRECT_QUESTIONS } from '../../constants/highlightIncorrectData';
 import { MULTIPLE_CHOICE_QUESTIONS } from '../../constants/multipleChoiceData';
 import { SUMMARIZE_WRITTEN_QUESTIONS } from '../../constants/summarizeWrittenDataNew';
-import { RETELL_LECTURE_QUESTIONS } from '../../constants/retellLectureData';
+import { RETELL_LECTURE_QUESTIONS_V2 } from '../../constants/retellLectureDataV2';
 import { ANSWER_SHORT_QUESTION_DATA } from '../../constants/answerShortQuestionData';
 import { FILL_BLANKS_RW_QUESTIONS } from '../../constants/fillBlanksRWData';
 import { MULTIPLE_CHOICE_SINGLE_QUESTIONS } from '../../constants/multipleChoiceSingleData';
@@ -36,7 +36,7 @@ import { SUMMARIZE_GROUP_QUESTIONS } from '../../constants/summarizeGroupData';
 import { RESPOND_SITUATION_QUESTIONS } from '../../constants/respondSituationData';
 import { db, auth, ensureAuth, handleFirestoreError, OperationType } from '../../services/firebase';
 import { collection, doc, setDoc, query, orderBy, limit, getDocs, where, increment, updateDoc, onSnapshot } from 'firebase/firestore';
-import { analyzeSpeech, analyzeWriting, analyzeSummarizeWritten, analyzeEssay, synthesizeSpeech } from '../../services/geminiService';
+import { analyzeSpeech, analyzeWriting, analyzeSummarizeWritten, analyzeEssay, analyzeSummarizeGroupDiscussion, synthesizeSpeech } from '../../services/geminiService';
 import { scoreService } from '../../services/scoreService';
 import { networkService } from '../../services/networkService';
 import { Config } from '../../constants/config';
@@ -261,10 +261,23 @@ const ListeningFillBlanksContent = React.memo(({ item, lFibAnswers, lFibResult, 
   );
 });
 
-type EssayCefrLevel = 'A1' | 'A2' | 'B1' | 'B1+' | 'C1' | 'C2';
+const getCefrLevelLabel = (level: string): string => {
+  switch (level) {
+    case 'A1': return 'Beginner';
+    case 'A2': return 'Elementary';
+    case 'B1': return 'Intermediate';
+    case 'B1+': return 'Upper Intermediate';
+    case 'B2': return 'Upper Intermediate';
+    case 'C1': return 'Advanced';
+    case 'C2': return 'Proficient';
+    default: return level;
+  }
+};
 
-const getEssayLevel = (essayId: string | number): EssayCefrLevel | null => {
-  const idNumber = Number(essayId);
+type SummarizeSpokenCefrLevel = 'A1' | 'A2' | 'B1' | 'B1+' | 'C1' | 'C2';
+
+const getSummarizeSpokenLevel = (questionId: string | number): SummarizeSpokenCefrLevel | null => {
+  const idNumber = Number(questionId);
   if (!Number.isInteger(idNumber)) return null;
   if (idNumber >= 1 && idNumber <= 25) return 'A1';
   if (idNumber >= 26 && idNumber <= 50) return 'A2';
@@ -274,6 +287,279 @@ const getEssayLevel = (essayId: string | number): EssayCefrLevel | null => {
   if (idNumber >= 141 && idNumber <= 150) return 'C2';
   return null;
 };
+
+type SummarizeWrittenLevel = 'A1' | 'A2' | 'B1' | 'B1+' | 'C1' | 'C2';
+
+const getSummarizeWrittenLevel = (questionId: string | number): SummarizeWrittenLevel | null => {
+  const idNumber = Number(questionId);
+  if (!Number.isInteger(idNumber)) return null;
+  if (idNumber >= 1 && idNumber <= 25) return 'A1';
+  if (idNumber >= 26 && idNumber <= 50) return 'A2';
+  if (idNumber >= 51 && idNumber <= 90) return 'B1';
+  if (idNumber >= 91 && idNumber <= 130) return 'B1+';
+  if (idNumber >= 131 && idNumber <= 140) return 'C1';
+  if (idNumber >= 141 && idNumber <= 150) return 'C2';
+  return null;
+};
+
+const SUMMARIZE_WRITTEN_LEVELS: {
+  level: SummarizeWrittenLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 25 },
+  { level: 'A2', firstQuestion: 26, lastQuestion: 50 },
+  { level: 'B1', firstQuestion: 51, lastQuestion: 90 },
+  { level: 'B1+', firstQuestion: 91, lastQuestion: 130 },
+  { level: 'C1', firstQuestion: 131, lastQuestion: 140 },
+  { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
+];
+
+type EssayCefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
+const getEssayLevel = (essayId: string | number): EssayCefrLevel | null => {
+  const idNumber = Number(essayId);
+  if (!Number.isInteger(idNumber)) return null;
+  if (idNumber >= 1 && idNumber <= 25) return 'A1';
+  if (idNumber >= 26 && idNumber <= 50) return 'A2';
+  if (idNumber >= 51 && idNumber <= 90) return 'B1';
+  if (idNumber >= 91 && idNumber <= 130) return 'B2';
+  if (idNumber >= 131 && idNumber <= 140) return 'C1';
+  if (idNumber >= 141 && idNumber <= 150) return 'C2';
+  return null;
+};
+
+const ESSAY_LEVELS: {
+  level: EssayCefrLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 25 },
+  { level: 'A2', firstQuestion: 26, lastQuestion: 50 },
+  { level: 'B1', firstQuestion: 51, lastQuestion: 90 },
+  { level: 'B2', firstQuestion: 91, lastQuestion: 130 },
+  { level: 'C1', firstQuestion: 131, lastQuestion: 140 },
+  { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
+];
+
+type ReadAloudCefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
+const getReadAloudLevel = (questionId: string | number): ReadAloudCefrLevel | null => {
+  const idNumber = Number(questionId);
+  if (!Number.isInteger(idNumber)) return null;
+  if (idNumber >= 1 && idNumber <= 25) return 'A1';
+  if (idNumber >= 26 && idNumber <= 50) return 'A2';
+  if (idNumber >= 51 && idNumber <= 90) return 'B1';
+  if (idNumber >= 91 && idNumber <= 130) return 'B2';
+  if (idNumber >= 131 && idNumber <= 140) return 'C1';
+  if (idNumber >= 141 && idNumber <= 150) return 'C2';
+  return null;
+};
+
+type DescribeImageLevel = 'A1' | 'A2' | 'PTE';
+
+const getDescribeImageLevel = (questionId: string | number): DescribeImageLevel | null => {
+  const idNumber = Number(questionId);
+  if (!Number.isInteger(idNumber)) return null;
+  if (idNumber >= 1 && idNumber <= 15) return 'A1';
+  if (idNumber >= 16 && idNumber <= 30) return 'A2';
+  if (idNumber >= 31 && idNumber <= 99) return 'PTE';
+  return null;
+};
+
+const DESCRIBE_IMAGE_LEVELS: {
+  level: DescribeImageLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 15 },
+  { level: 'A2', firstQuestion: 16, lastQuestion: 30 },
+  { level: 'PTE', firstQuestion: 31, lastQuestion: 99 },
+];
+
+type AnswerShortQuestionLevel = 'A1' | 'A1–A2' | 'A2–B1' | 'Specialist Vocabulary';
+
+const getAnswerShortQuestionLevel = (questionId: string | number): AnswerShortQuestionLevel | null => {
+  const idNumber = Number(questionId);
+  if (!Number.isInteger(idNumber)) return null;
+  if (idNumber >= 1 && idNumber <= 50) return 'A1';
+  if (idNumber >= 51 && idNumber <= 100) return 'A1–A2';
+  if (idNumber >= 101 && idNumber <= 125) return 'A2–B1';
+  if (idNumber >= 126 && idNumber <= 150) return 'Specialist Vocabulary';
+  return null;
+};
+
+const ANSWER_SHORT_QUESTION_LEVELS: {
+  level: AnswerShortQuestionLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 50 },
+  { level: 'A1–A2', firstQuestion: 51, lastQuestion: 100 },
+  { level: 'A2–B1', firstQuestion: 101, lastQuestion: 125 },
+  { level: 'Specialist Vocabulary', firstQuestion: 126, lastQuestion: 150 },
+];
+
+type WriteDictationCefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
+const getWriteDictationLevel = (questionId: string | number): WriteDictationCefrLevel | null => {
+  const idNumber = Number(questionId);
+  if (!Number.isInteger(idNumber)) return null;
+  if (idNumber >= 1 && idNumber <= 25) return 'A1';
+  if (idNumber >= 26 && idNumber <= 50) return 'A2';
+  if (idNumber >= 51 && idNumber <= 90) return 'B1';
+  if (idNumber >= 91 && idNumber <= 130) return 'B2';
+  if (idNumber >= 131 && idNumber <= 140) return 'C1';
+  if (idNumber >= 141 && idNumber <= 150) return 'C2';
+  return null;
+};
+
+const WRITE_DICTATION_LEVELS: {
+  level: WriteDictationCefrLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 25 },
+  { level: 'A2', firstQuestion: 26, lastQuestion: 50 },
+  { level: 'B1', firstQuestion: 51, lastQuestion: 90 },
+  { level: 'B2', firstQuestion: 91, lastQuestion: 130 },
+  { level: 'C1', firstQuestion: 131, lastQuestion: 140 },
+  { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
+];
+
+type SummarizeGroupCefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
+const getSummarizeGroupLevel = (questionId: string | number): SummarizeGroupCefrLevel | null => {
+  const idNumber = Number(questionId);
+  if (!Number.isInteger(idNumber)) return null;
+  if (idNumber >= 1 && idNumber <= 25) return 'A1';
+  if (idNumber >= 26 && idNumber <= 50) return 'A2';
+  if (idNumber >= 51 && idNumber <= 90) return 'B1';
+  if (idNumber >= 91 && idNumber <= 130) return 'B2';
+  if (idNumber >= 131 && idNumber <= 140) return 'C1';
+  if (idNumber >= 141 && idNumber <= 150) return 'C2';
+  return null;
+};
+
+const SUMMARIZE_GROUP_LEVELS: {
+  level: SummarizeGroupCefrLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 25 },
+  { level: 'A2', firstQuestion: 26, lastQuestion: 50 },
+  { level: 'B1', firstQuestion: 51, lastQuestion: 90 },
+  { level: 'B2', firstQuestion: 91, lastQuestion: 130 },
+  { level: 'C1', firstQuestion: 131, lastQuestion: 140 },
+  { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
+];
+
+type RepeatSentenceCefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
+const getRepeatSentenceLevel = (questionId: string | number): RepeatSentenceCefrLevel | null => {
+  const idNumber = Number(questionId);
+  if (!Number.isInteger(idNumber)) return null;
+  if (idNumber >= 1 && idNumber <= 25) return 'A1';
+  if (idNumber >= 26 && idNumber <= 50) return 'A2';
+  if (idNumber >= 51 && idNumber <= 90) return 'B1';
+  if (idNumber >= 91 && idNumber <= 130) return 'B2';
+  if (idNumber >= 131 && idNumber <= 140) return 'C1';
+  if (idNumber >= 141 && idNumber <= 150) return 'C2';
+  return null;
+};
+
+const REPEAT_SENTENCE_LEVELS: {
+  level: RepeatSentenceCefrLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 25 },
+  { level: 'A2', firstQuestion: 26, lastQuestion: 50 },
+  { level: 'B1', firstQuestion: 51, lastQuestion: 90 },
+  { level: 'B2', firstQuestion: 91, lastQuestion: 130 },
+  { level: 'C1', firstQuestion: 131, lastQuestion: 140 },
+  { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
+];
+
+const READ_ALOUD_LEVELS: {
+  level: ReadAloudCefrLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 25 },
+  { level: 'A2', firstQuestion: 26, lastQuestion: 50 },
+  { level: 'B1', firstQuestion: 51, lastQuestion: 90 },
+  { level: 'B2', firstQuestion: 91, lastQuestion: 130 },
+  { level: 'C1', firstQuestion: 131, lastQuestion: 140 },
+  { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
+];
+
+type RetellLectureCefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
+const getRetellLectureLevel = (questionId: string | number): RetellLectureCefrLevel | null => {
+  const idNumber = Number(questionId);
+  if (!Number.isInteger(idNumber)) return null;
+  if (idNumber >= 1 && idNumber <= 25) return 'A1';
+  if (idNumber >= 26 && idNumber <= 50) return 'A2';
+  if (idNumber >= 51 && idNumber <= 90) return 'B1';
+  if (idNumber >= 91 && idNumber <= 130) return 'B2';
+  if (idNumber >= 131 && idNumber <= 140) return 'C1';
+  if (idNumber >= 141 && idNumber <= 150) return 'C2';
+  return null;
+};
+
+const RETELL_LECTURE_LEVELS: {
+  level: RetellLectureCefrLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 25 },
+  { level: 'A2', firstQuestion: 26, lastQuestion: 50 },
+  { level: 'B1', firstQuestion: 51, lastQuestion: 90 },
+  { level: 'B2', firstQuestion: 91, lastQuestion: 130 },
+  { level: 'C1', firstQuestion: 131, lastQuestion: 140 },
+  { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
+];
+
+type RespondSituationCefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
+const getRespondSituationLevel = (questionId: string | number): RespondSituationCefrLevel | null => {
+  const idNumber = Number(questionId);
+  if (!Number.isInteger(idNumber)) return null;
+  if (idNumber >= 1 && idNumber <= 25) return 'A1';
+  if (idNumber >= 26 && idNumber <= 50) return 'A2';
+  if (idNumber >= 51 && idNumber <= 90) return 'B1';
+  if (idNumber >= 91 && idNumber <= 130) return 'B2';
+  if (idNumber >= 131 && idNumber <= 140) return 'C1';
+  if (idNumber >= 141 && idNumber <= 150) return 'C2';
+  return null;
+};
+
+const RESPOND_SITUATION_LEVELS: {
+  level: RespondSituationCefrLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 25 },
+  { level: 'A2', firstQuestion: 26, lastQuestion: 50 },
+  { level: 'B1', firstQuestion: 51, lastQuestion: 90 },
+  { level: 'B2', firstQuestion: 91, lastQuestion: 130 },
+  { level: 'C1', firstQuestion: 131, lastQuestion: 140 },
+  { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
+];
+
+const SUMMARIZE_SPOKEN_LEVELS: {
+  level: SummarizeSpokenCefrLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 25 },
+  { level: 'A2', firstQuestion: 26, lastQuestion: 50 },
+  { level: 'B1', firstQuestion: 51, lastQuestion: 90 },
+  { level: 'B1+', firstQuestion: 91, lastQuestion: 130 },
+  { level: 'C1', firstQuestion: 131, lastQuestion: 140 },
+  { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
+];
 
 export default function ModuleScreen() {
   const params = useLocalSearchParams();
@@ -285,6 +571,9 @@ export default function ModuleScreen() {
   const startIndex = Array.isArray(params.startIndex)
     ? params.startIndex[0]
     : params.startIndex;
+  const respondSituationLevelParam = Array.isArray(params.level)
+    ? params.level[0]
+    : params.level;
   const customConfig = Array.isArray(params.customConfig)
     ? params.customConfig[0]
     : params.customConfig;
@@ -565,7 +854,7 @@ export default function ModuleScreen() {
       'multiple-choice': MULTIPLE_CHOICE_QUESTIONS,
       'multiple-choice-r-single': MULTIPLE_CHOICE_READING_SINGLE_QUESTIONS,
       'summarize-written': SUMMARIZE_WRITTEN_QUESTIONS,
-      'retell-lecture': RETELL_LECTURE_QUESTIONS,
+      'retell-lecture': RETELL_LECTURE_QUESTIONS_V2,
       'answer-short-question': ANSWER_SHORT_QUESTION_DATA,
       'fill-blanks-rw': FILL_BLANKS_RW_QUESTIONS,
       'highlight-correct-summary': HIGHLIGHT_CORRECT_SUMMARY_QUESTIONS,
@@ -591,8 +880,40 @@ export default function ModuleScreen() {
       ? requestedStartIndex
       : 0;
   });
+  const [summarizeSpokenIndexView, setSummarizeSpokenIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
+  const [selectedSummarizeSpokenLevel, setSelectedSummarizeSpokenLevel] = useState<SummarizeSpokenCefrLevel | null>(null);
+  const [readAloudIndexView, setReadAloudIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
+  const [selectedReadAloudLevel, setSelectedReadAloudLevel] = useState<ReadAloudCefrLevel | null>(null);
+  const [repeatSentenceIndexView, setRepeatSentenceIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
+  const [summarizeGroupIndexView, setSummarizeGroupIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
+  const [selectedSummarizeGroupLevel, setSelectedSummarizeGroupLevel] = useState<SummarizeGroupCefrLevel | null>(null);
+  const [selectedRepeatSentenceLevel, setSelectedRepeatSentenceLevel] = useState<RepeatSentenceCefrLevel | null>(null);
+  const [writeDictationIndexView, setWriteDictationIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
+  const [selectedWriteDictationLevel, setSelectedWriteDictationLevel] = useState<WriteDictationCefrLevel | null>(null);
+  const [describeImageIndexView, setDescribeImageIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
+  const [selectedDescribeImageLevel, setSelectedDescribeImageLevel] = useState<DescribeImageLevel | null>(null);
+  const [answerShortQuestionIndexView, setAnswerShortQuestionIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
+  const [selectedAnswerShortQuestionLevel, setSelectedAnswerShortQuestionLevel] = useState<AnswerShortQuestionLevel | null>(null);
+  const [summarizeWrittenIndexView, setSummarizeWrittenIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
+  const [selectedSummarizeWrittenLevel, setSelectedSummarizeWrittenLevel] = useState<SummarizeWrittenLevel | null>(null);
+  const [essayIndexView, setEssayIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
+  const [selectedEssayLevel, setSelectedEssayLevel] = useState<EssayCefrLevel | null>(null);
+  const [retellLectureIndexView, setRetellLectureIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
+  const [selectedRetellLectureLevel, setSelectedRetellLectureLevel] = useState<RetellLectureCefrLevel | null>(null);
+  const initialRespondSituationLevel = RESPOND_SITUATION_LEVELS.some(
+    item => item.level === respondSituationLevelParam
+  )
+    ? respondSituationLevelParam as RespondSituationCefrLevel
+    : null;
+  const [respondSituationIndexView, setRespondSituationIndexView] = useState<'questions' | 'practice'>(
+    initialRespondSituationLevel ? 'questions' : 'practice'
+  );
+  const [selectedRespondSituationLevel] = useState<RespondSituationCefrLevel | null>(initialRespondSituationLevel);
   useEffect(() => {
-    if (id !== 'summarize-written' || questions.length === 0) return;
+    if (
+      id !== 'summarize-written' ||
+      questions.length === 0
+    ) return;
 
     const requestedStartIndex = Number(startIndex);
     if (
@@ -726,7 +1047,7 @@ const animatedImageStyle = useAnimatedStyle<ImageStyle>(() => ({
 
   // Keep the active question visible in the horizontal section progress bar.
   useEffect(() => {
-    if (id === 'essay' || id === 'summarize-written') {
+    if (id === 'essay' || id === 'summarize-written' || id === 'summarize-spoken' || id === 'read-aloud' || id === 'repeat-sentence' || id === 'describe-image' || id === 'answer-short-question' || id === 'write-dictation' || id === 'retell-lecture' || id === 'respond-to-situation' || id === 'summarize-group-discussion') {
       progressScrollRef.current?.scrollTo({
         x: Math.max(0, currentIndex * 46 - 100),
         animated: true,
@@ -1523,7 +1844,42 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
               return;
           }
 
-          const res = await analyzeSpeech(uri, ctx, moduleInfo?.title || "", isDescribeImage ? q.image : undefined, isReadAloud); 
+          let res;
+
+          if (isSummarizeGroup) {
+            const questionId = Number(q.id);
+            const summarizeGroupLevel =
+              questionId >= 1 && questionId <= 10 ? 'A1' :
+              questionId >= 11 && questionId <= 25 ? 'A2' :
+              questionId >= 26 && questionId <= 76 ? 'B1' :
+              questionId >= 77 && questionId <= 126 ? 'B2' :
+              questionId >= 127 && questionId <= 139 ? 'C1' :
+              questionId >= 140 && questionId <= 150 ? 'C2' :
+              'A1';
+
+            res = await analyzeSummarizeGroupDiscussion(
+              uri,
+              q.topic,
+              q.transcript,
+              q.keyPoints,
+              q.modelAnswer,
+              summarizeGroupLevel
+            );
+          } else {
+            res = await analyzeSpeech(
+              uri,
+              ctx,
+              moduleInfo?.title || "",
+              isDescribeImage ? q.image : undefined,
+              isReadAloud,
+              isRespondSituation ? {
+                situation: q.situation,
+                task: q.task,
+                modelAnswer: q.modelAnswer,
+                level: q.level || 'B1'
+              } : undefined
+            );
+          }
 
           if (!res) throw new Error("AI Analysis returned no result");
 
@@ -1590,7 +1946,19 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
     if (isASQ) ctx = `Question: ${q.text}. Expected Answer: ${q.answer}`;
     if (isRespondSituation) ctx = `Situation: ${q.situation}. Task: ${q.task}`;
 
-    const res = await analyzeSpeech(lastRecordingUri, ctx, moduleInfo?.title || "PTE Practice", undefined, isReadAloud); 
+    const res = await analyzeSpeech(
+      lastRecordingUri,
+      ctx,
+      moduleInfo?.title || "PTE Practice",
+      undefined,
+      isReadAloud,
+      isRespondSituation ? {
+        situation: q.situation,
+        task: q.task,
+        modelAnswer: q.modelAnswer,
+        level: q.level || 'B1'
+      } : undefined
+    );
     
     if (!res) throw new Error("AI returned empty result");
 
@@ -1678,26 +2046,45 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
       Alert.alert("Wait!", "Please complete the exercise before submitting your answers.");
       return;
     }
-    if (wordCount < 5 || wordCount > 75) { Alert.alert("Word Count Error", "Summary must be between 5 and 75 words."); return; }
-    if (isSummarizeWritten && userSummary.split(/[.!?]+/).filter(s => s.trim().length > 0).length > 1) { Alert.alert("Form Error", "You must write exactly ONE sentence."); return; }
+
+    const q = questions[currentIndex];
+    const summarizeLevel = getSummarizeSpokenLevel(q.id);
+    const isBeginnerSummarizeSpoken =
+      !isSummarizeWritten && (summarizeLevel === 'A1' || summarizeLevel === 'A2');
+
+    if (!isBeginnerSummarizeSpoken && (wordCount < 5 || wordCount > 75)) {
+      Alert.alert("Word Count Error", "Summary must be between 5 and 75 words.");
+      return;
+    }
+    if (isSummarizeWritten && userSummary.split(/[.!?]+/).filter(s => s.trim().length > 0).length > 1) {
+      Alert.alert("Form Error", "You must write exactly ONE sentence.");
+      return;
+    }
+
     setMode('PROCESSING');
     try {
-      const q = questions[currentIndex];
       let res: Awaited<ReturnType<typeof analyzeWriting>>;
 
       if (isSummarizeWritten) {
-        const summarizeWrittenLevel = getEssayLevel(q.id);
-        if (!summarizeWrittenLevel) {
+        if (!summarizeLevel) {
           throw new Error(`Unable to determine the CEFR level for Summarize Written Text ID: ${q.id}`);
         }
         res = await analyzeSummarizeWritten(
           userSummary,
           q.text,
           q.exampleAnswer,
-          summarizeWrittenLevel
+          summarizeLevel
         );
       } else {
-        res = await analyzeWriting(userSummary, q.transcript, "Summarize Spoken");
+        if (!summarizeLevel) {
+          throw new Error(`Unable to determine the CEFR level for Summarize Spoken Text ID: ${q.id}`);
+        }
+        res = await analyzeWriting(
+          userSummary,
+          q.transcript,
+          "Summarize Spoken",
+          summarizeLevel
+        );
       }
       
       if (res.breakdown) {
@@ -1849,27 +2236,46 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
       speakText(currentItem.text, onFinish, playbackSpeed);
     }
   };
-  const submitDictation = () => { 
+  const submitDictation = () => {
     if (userSummary.trim() === "") {
       Alert.alert("Wait!", "Please complete the exercise before submitting your answers.");
       return;
     }
-    const ot = questions[currentIndex].text; 
-    const cl = (s:string) => s.toLowerCase().replace(/\W/g,'').split(/\s+/); 
-    const ow = cl(ot); 
-    const uw = cl(userSummary); 
-    let c = 0; 
-    const uwc = [...uw]; 
-    ow.forEach(w => { 
-      const i = uwc.indexOf(w); 
-      if(i>-1) { c++; uwc.splice(i, 1); } 
-    }); 
-    const fs = Math.min(c, ow.length); 
-    const isCorrect = fs === ow.length;
-    setScoredQuestions(prev => ({...prev, [currentIndex]: fs/ow.length})); 
+
+    const ot = questions[currentIndex].text;
+
+    // Ignore punctuation and capitalisation, but preserve word order.
+    const normaliseWords = (text: string) =>
+      text.toLowerCase().replace(/\W/g, ' ').trim().split(/\s+/).filter(Boolean);
+
+    const originalWords = normaliseWords(ot);
+    const userWords = normaliseWords(userSummary);
+
+    // Longest Common Subsequence: each correctly spelled word earns credit
+    // only when it appears in the same order as in the original sentence.
+    const dp: number[][] = Array.from(
+      { length: originalWords.length + 1 },
+      () => Array(userWords.length + 1).fill(0)
+    );
+
+    for (let i = 1; i <= originalWords.length; i++) {
+      for (let j = 1; j <= userWords.length; j++) {
+        if (originalWords[i - 1] === userWords[j - 1]) {
+          dp[i][j] = dp[i - 1][j - 1] + 1;
+        } else {
+          dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+      }
+    }
+
+    const fs = dp[originalWords.length][userWords.length];
+    const max = originalWords.length;
+    const isCorrect = fs === max;
+
+    setScoredQuestions(prev => ({ ...prev, [currentIndex]: max > 0 ? fs / max : 0 }));
     awardPointIfFirstAttempt(isCorrect);
-    setDictationResult({ score: fs, max: ow.length, original: ot, user: userSummary }); 
-    setMode('RESULT'); 
+    setDictationResult({ score: fs, max, original: ot, user: userSummary });
+    setMode('RESULT');
   };
   
   function handlePlayAudio() { 
@@ -2785,9 +3191,11 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
                 onPress={() => {
                   if (!isLocked) {
                     if (task.id === 'essay') {
-                      router.push('/module/essay-intro' as any);
+                      router.push('/module/essay' as any);
                     } else if (task.id === 'summarize-written') {
                       router.push('/module/summarize-written-intro' as any);
+                    } else if (task.id === 'respond-to-situation') {
+                      router.push('/module/respond-to-situation-intro' as any);
                     } else {
                       router.push(`/module/${task.id}`);
                     }
@@ -2864,11 +3272,1511 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
     else handleNext();
   };
 
+  if (id === 'summarize-written' && summarizeWrittenIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Summarize Written Text</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a CEFR Level
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            The 150 exercises are organised by difficulty. Choose a level to see its questions.
+          </Text>
+
+          {SUMMARIZE_WRITTEN_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(question => getSummarizeWrittenLevel(question.id) === level);
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedSummarizeWrittenLevel(level);
+                  setSummarizeWrittenIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 17, fontWeight: 'bold' }}>{level}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {getCefrLevelLabel(level)}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'summarize-written' && summarizeWrittenIndexView === 'questions' && selectedSummarizeWrittenLevel) {
+    const selectedLevelInfo = SUMMARIZE_WRITTEN_LEVELS.find(item => item.level === selectedSummarizeWrittenLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getSummarizeWrittenLevel(question.id) === selectedSummarizeWrittenLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setSummarizeWrittenIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedSummarizeWrittenLevel} Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a topic to begin.`
+              : 'Select a topic to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setSummarizeWrittenIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'essay' && essayIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Write Essay</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a CEFR Level
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            The 150 essay questions are organised by difficulty. Choose a level to see its questions.
+          </Text>
+
+          {ESSAY_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(question => getEssayLevel(question.id) === level);
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedEssayLevel(level);
+                  setEssayIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 17, fontWeight: 'bold' }}>{level}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {getCefrLevelLabel(level)}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'essay' && essayIndexView === 'questions' && selectedEssayLevel) {
+    const selectedLevelInfo = ESSAY_LEVELS.find(item => item.level === selectedEssayLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getEssayLevel(question.id) === selectedEssayLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setEssayIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedEssayLevel} Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select an essay topic to begin.`
+              : 'Select an essay topic to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setEssayIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'read-aloud' && readAloudIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Read Aloud</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a CEFR Level
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            The 150 Read Aloud questions are organised by difficulty. Choose a level to see its questions.
+          </Text>
+
+          {READ_ALOUD_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(question => getReadAloudLevel(question.id) === level);
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedReadAloudLevel(level);
+                  setReadAloudIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 17, fontWeight: 'bold' }}>{level}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {getCefrLevelLabel(level)}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'read-aloud' && readAloudIndexView === 'questions' && selectedReadAloudLevel) {
+    const selectedLevelInfo = READ_ALOUD_LEVELS.find(item => item.level === selectedReadAloudLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getReadAloudLevel(question.id) === selectedReadAloudLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setReadAloudIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedReadAloudLevel} Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a topic to begin.`
+              : 'Select a topic to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setReadAloudIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'describe-image' && describeImageIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Describe Image</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a Practice Level
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            The 99 Describe Image questions are organised by difficulty. Choose a level to see its questions.
+          </Text>
+
+          {DESCRIBE_IMAGE_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(question => getDescribeImageLevel(question.id) === level);
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedDescribeImageLevel(level);
+                  setDescribeImageIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 17, fontWeight: 'bold' }}>{level}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {getCefrLevelLabel(level)}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'describe-image' && describeImageIndexView === 'questions' && selectedDescribeImageLevel) {
+    const selectedLevelInfo = DESCRIBE_IMAGE_LEVELS.find(item => item.level === selectedDescribeImageLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getDescribeImageLevel(question.id) === selectedDescribeImageLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setDescribeImageIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedDescribeImageLevel} Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a topic to begin.`
+              : 'Select a topic to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setDescribeImageIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'summarize-group-discussion' && summarizeGroupIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Summarize Group Discussion</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a CEFR Level
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            The 150 discussion exercises are organised by difficulty. Choose a level to see its questions.
+          </Text>
+
+          {SUMMARIZE_GROUP_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(question => getSummarizeGroupLevel(question.id) === level);
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedSummarizeGroupLevel(level);
+                  setSummarizeGroupIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 17, fontWeight: 'bold' }}>{level}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {getCefrLevelLabel(level)}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'summarize-group-discussion' && summarizeGroupIndexView === 'questions' && selectedSummarizeGroupLevel) {
+    const selectedLevelInfo = SUMMARIZE_GROUP_LEVELS.find(item => item.level === selectedSummarizeGroupLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getSummarizeGroupLevel(question.id) === selectedSummarizeGroupLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setSummarizeGroupIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedSummarizeGroupLevel} Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a discussion to begin.`
+              : 'Select a discussion to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setSummarizeGroupIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'repeat-sentence' && repeatSentenceIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Repeat Sentence</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a CEFR Level
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            The 150 Repeat Sentence questions are organised by difficulty. Choose a level to see its questions.
+          </Text>
+
+          {REPEAT_SENTENCE_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(question => getRepeatSentenceLevel(question.id) === level);
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedRepeatSentenceLevel(level);
+                  setRepeatSentenceIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 17, fontWeight: 'bold' }}>{level}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {getCefrLevelLabel(level)}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'repeat-sentence' && repeatSentenceIndexView === 'questions' && selectedRepeatSentenceLevel) {
+    const selectedLevelInfo = REPEAT_SENTENCE_LEVELS.find(item => item.level === selectedRepeatSentenceLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getRepeatSentenceLevel(question.id) === selectedRepeatSentenceLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setRepeatSentenceIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedRepeatSentenceLevel} Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a topic to begin.`
+              : 'Select a topic to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setRepeatSentenceIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'write-dictation' && writeDictationIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Write from Dictation</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a CEFR Level
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            The 150 Write from Dictation questions are organised by difficulty. Choose a level to see its questions.
+          </Text>
+
+          {WRITE_DICTATION_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(question => getWriteDictationLevel(question.id) === level);
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedWriteDictationLevel(level);
+                  setWriteDictationIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 17, fontWeight: 'bold' }}>{level}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {getCefrLevelLabel(level)}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'write-dictation' && writeDictationIndexView === 'questions' && selectedWriteDictationLevel) {
+    const selectedLevelInfo = WRITE_DICTATION_LEVELS.find(item => item.level === selectedWriteDictationLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getWriteDictationLevel(question.id) === selectedWriteDictationLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setWriteDictationIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedWriteDictationLevel} Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a question to begin.`
+              : 'Select a question to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setWriteDictationIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'answer-short-question' && answerShortQuestionIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Answer Short Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a Practice Group
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            The 150 Answer Short Questions are organised into four practice groups. Choose a group to see its questions.
+          </Text>
+
+          {ANSWER_SHORT_QUESTION_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(question => getAnswerShortQuestionLevel(question.id) === level);
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedAnswerShortQuestionLevel(level);
+                  setAnswerShortQuestionIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  minWidth: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  paddingHorizontal: 8,
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 15, fontWeight: 'bold', textAlign: 'center' }}>{level}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {level}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'answer-short-question' && answerShortQuestionIndexView === 'questions' && selectedAnswerShortQuestionLevel) {
+    const selectedLevelInfo = ANSWER_SHORT_QUESTION_LEVELS.find(item => item.level === selectedAnswerShortQuestionLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getAnswerShortQuestionLevel(question.id) === selectedAnswerShortQuestionLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setAnswerShortQuestionIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedAnswerShortQuestionLevel}</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a question to begin.`
+              : 'Select a question to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setAnswerShortQuestionIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.text
+                  ? `${question.text.trim().split(/\s+/).slice(0, 2).join(' ')}${question.text.trim().split(/\s+/).length > 2 ? '…' : ''}`
+                  : `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'retell-lecture' && retellLectureIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Retell Lecture</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a CEFR Level
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            The 150 Retell Lecture questions are organised by difficulty. Choose a level to see its questions.
+          </Text>
+
+          {RETELL_LECTURE_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(question => getRetellLectureLevel(question.id) === level);
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedRetellLectureLevel(level);
+                  setRetellLectureIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 17, fontWeight: 'bold' }}>{level}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {getCefrLevelLabel(level)}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'retell-lecture' && retellLectureIndexView === 'questions' && selectedRetellLectureLevel) {
+    const selectedLevelInfo = RETELL_LECTURE_LEVELS.find(item => item.level === selectedRetellLectureLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getRetellLectureLevel(question.id) === selectedRetellLectureLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setRetellLectureIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedRetellLectureLevel} Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a lecture to begin.`
+              : 'Select a lecture to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setRetellLectureIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'summarize-spoken' && summarizeSpokenIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Summarize Spoken Text</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a CEFR Level
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            The 150 practice questions are organised by difficulty. Choose a level to see its questions.
+          </Text>
+
+          {SUMMARIZE_SPOKEN_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(question => getSummarizeSpokenLevel(question.id) === level);
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedSummarizeSpokenLevel(level);
+                  setSummarizeSpokenIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 17, fontWeight: 'bold' }}>{level}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {getCefrLevelLabel(level)}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'summarize-spoken' && summarizeSpokenIndexView === 'questions' && selectedSummarizeSpokenLevel) {
+    const selectedLevelInfo = SUMMARIZE_SPOKEN_LEVELS.find(item => item.level === selectedSummarizeSpokenLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getSummarizeSpokenLevel(question.id) === selectedSummarizeSpokenLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setSummarizeSpokenIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedSummarizeSpokenLevel} Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a question to begin.`
+              : 'Select a question to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setSummarizeSpokenIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (id === 'respond-to-situation' && respondSituationIndexView === 'questions' && selectedRespondSituationLevel) {
+    const selectedLevelInfo = RESPOND_SITUATION_LEVELS.find(item => item.level === selectedRespondSituationLevel);
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => getRespondSituationLevel(question.id) === selectedRespondSituationLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>{selectedRespondSituationLevel} Questions</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a situation to begin.`
+              : 'Select a situation to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setRespondSituationIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{question.id}</Text>
+              </View>
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-            <TouchableOpacity onPress={() => router.back()}>
+            <TouchableOpacity onPress={() => {
+              if (id === 'read-aloud' && readAloudIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setReadAloudIndexView('questions');
+              } else if (id === 'describe-image' && describeImageIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setDescribeImageIndexView('questions');
+              } else if (id === 'repeat-sentence' && repeatSentenceIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setRepeatSentenceIndexView('questions');
+              } else if (id === 'write-dictation' && writeDictationIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setWriteDictationIndexView('questions');
+              } else if (id === 'summarize-spoken' && summarizeSpokenIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setSummarizeSpokenIndexView('questions');
+              } else if (id === 'answer-short-question' && answerShortQuestionIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setAnswerShortQuestionIndexView('questions');
+              } else if (id === 'retell-lecture' && retellLectureIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setRetellLectureIndexView('questions');
+              } else if (id === 'summarize-written' && summarizeWrittenIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setSummarizeWrittenIndexView('questions');
+              } else if (id === 'summarize-group-discussion' && summarizeGroupIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setSummarizeGroupIndexView('questions');
+              } else if (id === 'respond-to-situation' && respondSituationIndexView === 'practice' && selectedRespondSituationLevel) {
+                stopTimer();
+                Speech.stop();
+                setRespondSituationIndexView('questions');
+              } else if (id === 'summarize-group-discussion' && summarizeGroupIndexView === 'questions') {
+                setSummarizeGroupIndexView('levels');
+              } else if (id === 'essay' && essayIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setEssayIndexView('questions');
+              } else {
+                router.back();
+              }
+            }}>
                 <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
             </TouchableOpacity>
         </View>
@@ -2908,7 +4816,7 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.jumpToScroll}
             onContentSizeChange={() => {
-              if (id === 'essay' || id === 'summarize-written') {
+              if (id === 'essay' || id === 'summarize-written' || id === 'summarize-spoken' || id === 'read-aloud' || id === 'repeat-sentence' || id === 'describe-image' || id === 'answer-short-question' || id === 'write-dictation' || id === 'retell-lecture' || id === 'respond-to-situation' || id === 'summarize-group-discussion') {
                 progressScrollRef.current?.scrollTo({
                   x: Math.max(0, currentIndex * 46 - 100),
                   animated: false,
@@ -3024,7 +4932,7 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
                       </View>
                     )}
 
-                    {result.wordAnalysis && result.wordAnalysis.length > 0 && (
+                    {!isRetellLecture && result.wordAnalysis && result.wordAnalysis.length > 0 && (
                       <View style={{backgroundColor: isDark ? colors.border : '#F1F5F9', padding: 10, borderRadius: 8, marginBottom: 15, borderWidth: 1, borderColor: isDark ? colors.border : '#E2E8F0'}}>
                           <Text style={{fontWeight: 'bold', color: colors.text, marginBottom: 5}}>Pronunciation Heatmap (Tap word to listen):</Text>
                           <View style={{flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center'}}>
@@ -3070,7 +4978,7 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
                       </View>
                     )}
 
-                    {result?.wordAnalysis && result.wordAnalysis.some((w: any) => w.health === 'bad') && (
+                    {!isRetellLecture && result?.wordAnalysis && result.wordAnalysis.some((w: any) => w.health === 'bad') && (
                       <View style={{backgroundColor: '#FEF2F2', padding: 12, borderRadius: 8, marginBottom: 15, borderWidth: 1, borderColor: '#FECACA'}}>
                           <Text style={{fontWeight: 'bold', color: '#991B1B', marginBottom: 8}}>Missed / Mispronounced Words:</Text>
                           {result.wordAnalysis.filter((w: any) => w.health === 'bad').map((item: any, idx: number) => (

@@ -123,7 +123,7 @@ export default function WelcomeScreen() {
       const localBackup = await scoreService.getAllLocalData();
       const deviceId = await scoreService.getDeviceId();
       const groupId = await scoreService.getGroupId();
-      const currentScore = await scoreService.getScore();
+      //const currentScore = await scoreService.getScore();
 
       const updateData: any = {
         userId: firebaseUid,
@@ -132,7 +132,7 @@ export default function WelcomeScreen() {
         attemptedQuestions: attempted,
         localBackup,
         lastUpdate: new Date().toISOString(),
-        score: currentScore,
+        //score: currentScore,
       };
 
       if (groupId) updateData.groupId = groupId;
@@ -162,7 +162,7 @@ export default function WelcomeScreen() {
       if (existingName && existingName !== trimmedName) {
         Alert.alert(
           "Name Locked",
-          "This device already has a registered user.\n\nTo use a different name, please go to Settings and tap 'Reset My Progress'.",
+          "This device already has a registered student name.\n\nResetting your progress does not unlock a different name. Please use the original registered name.",
           [{ text: "OK" }]
         );
         setIsLoggingIn(false);

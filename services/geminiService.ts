@@ -28,7 +28,21 @@ const getAI = () => {
  * Analyze speech for PTE tasks.
  * Uses Gemini as the primary engine for high-quality coaching and scoring.
  */
-export const analyzeSpeech = async (audioUri: string, questionText: string, questionType: string, imageUri?: string, isReadAloudTask = false) => {
+type RespondSituationEvaluationContext = {
+  situation: string;
+  task: string;
+  modelAnswer: string;
+  level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+};
+
+export const analyzeSpeech = async (
+  audioUri: string,
+  questionText: string,
+  questionType: string,
+  imageUri?: string,
+  isReadAloudTask = false,
+  respondSituation?: RespondSituationEvaluationContext
+) => {
   // The Read Aloud-specific scoring path will use this flag in the next step.
   void isReadAloudTask;
 
@@ -64,6 +78,7 @@ export const analyzeSpeech = async (audioUri: string, questionText: string, ques
 
     const isDescribeImageTask = /describe\s*image/i.test(questionType);
     const isAnswerShortQuestionTask = /answer\s*short\s*question|\bASQ\b/i.test(questionType);
+    const isRespondSituationTask = Boolean(respondSituation);
 
 const prompt = isDescribeImageTask
   ? `
@@ -205,6 +220,168 @@ const prompt = isDescribeImageTask
       - breakdown (object with pronunciation, fluency, content numbers)
       - wordAnalysis (empty array)
     `
+  : isRespondSituationTask
+    ? `
+      Act as a fair, experienced spoken-English teacher assessing a Respond to a Situation task.
+
+      TASK TYPE: RESPOND TO A SITUATION
+      LEARNER CEFR LEVEL: ${respondSituation!.level}
+
+      SITUATION:
+      "${respondSituation!.situation}"
+
+      TASK THE STUDENT MUST COMPLETE:
+      "${respondSituation!.task}"
+
+      MODEL ANSWER (REFERENCE ONLY):
+      "${respondSituation!.modelAnswer}"
+
+      STUDENT'S SPOKEN RESPONSE:
+      Assess the supplied audio. First transcribe the student's actual spoken words accurately.
+
+      CORE MARKING PRINCIPLES:
+      1. Assess whether the student responds appropriately to the situation and completes
+         the task. Identify the communication purpose (for example asking, explaining,
+         apologising, requesting, suggesting, refusing or persuading) and judge whether
+         the response achieves it.
+      2. The model answer is an example only. It is NOT a script and must NOT be treated
+         as the only acceptable answer. Accept natural, relevant alternative wording,
+         sentence structures and examples that fulfil the task.
+      3. Do not require the student to include every detail from the model answer unless
+         that detail is necessary to complete the stated task.
+      4. Do not reward fluent speech that fails to address the situation. Equally, do not
+         penalise a concise response when it communicates everything the task requires.
+      5. Judge politeness, tone and register in context. Accept culturally and pragmatically
+         appropriate alternatives; do not enforce one fixed phrase.
+      6. Assess grammar and vocabulary against the stated CEFR level. Do not expect advanced
+         structures or sophisticated vocabulary from A1 or A2 learners. At higher levels,
+         expect increasingly precise, flexible and well-controlled language appropriate
+         to the situation.
+      7. Assess pronunciation by intelligibility, clarity, word stress and sound production.
+         Do not penalise an understandable non-native accent by itself.
+      8. Assess oral fluency by continuity, pace, phrasing and hesitation. The response should
+         be long enough to complete the task, but do not reward unnecessary length.
+      9. Do not invent speech, errors, intentions or details that cannot be established
+         from the audio and task.
+
+      CEFR EXPECTATIONS:
+      - A1: simple words and short basic phrases can score well if the task is achieved.
+      - A2: simple connected sentences and familiar expressions are appropriate.
+      - B1: clear connected speech, relevant explanations and generally effective language.
+      - B2: developed, clear responses with good control and appropriate detail.
+      - C1: fluent, precise and flexible communication with well-controlled language.
+      - C2: nuanced, natural and highly precise communication suited to the situation.
+      Apply the ${respondSituation!.level} standard consistently. Do not assess every learner
+      against C2 or a PTE 79+ target. These 0-90 scores are app learning indicators, not
+      official Pearson scores or a reproduction of Pearson's proprietary scoring algorithm.
+
+      SCORING (0-90) — APPLY THESE BANDS STRICTLY AND CONSISTENTLY:
+
+      GENERAL SCORE BANDS:
+      - 0: No recognizable speech or no meaningful response.
+      - 1-24: Very limited performance. The response is mostly unintelligible,
+        unrelated, or communicates almost none of the required message.
+      - 25-44: Weak performance. Some intention or relevant words may be understood,
+        but the response is fragmented, substantially inaccurate, or only minimally
+        fulfils the task.
+      - 45-59: Developing performance. The main intention is partly understandable
+        and some task requirements are met, but noticeable language or communication
+        problems remain.
+      - 60-74: Competent performance. The task is mostly achieved and the message is
+        clear, although there are noticeable weaknesses in language, appropriateness,
+        or delivery.
+      - 75-89: Strong performance. The task is completed clearly and appropriately,
+        with good control for the learner's CEFR level and only minor weaknesses.
+      - 90: Excellent performance. The response fully and naturally achieves the task
+        with very strong control appropriate to the learner's CEFR level.
+      These bands are score anchors, not automatic scores. Select the band that matches
+      the actual performance. Do not award a high score merely because the listener can
+      guess the student's intention.
+
+      CONTENT (0-90):
+      - This is the main task-specific score. Judge whether the response actually
+        completes the communication task, not merely whether its topic can be guessed.
+      - Consider the required message, relevant information, appropriate tone/register,
+        and CEFR-appropriate grammar and vocabulary.
+      - 0-24: No meaningful task response, or the response is unrelated.
+      - 25-44: The intention is only partly recoverable; the response consists mainly
+        of isolated or badly arranged words and does not adequately complete the task.
+      - 45-59: The main intention is understandable, but the response is incomplete,
+        noticeably awkward, or misses an important part of the task.
+      - 60-74: The task is mostly completed, but there are clear weaknesses in sentence
+        construction, word order, vocabulary, or appropriateness.
+      - 75-89: The task is completed clearly and appropriately using language controlled
+        for the stated CEFR level.
+      - 90: The task is fully and naturally completed with excellent level-appropriate
+        language.
+      - IMPORTANT CEILING: If the response is only a fragment or a string of words with
+        seriously incorrect word order (for example, "Hey supermarket where?"), do not
+        give Content above 44, even if the listener can infer the intended meaning.
+        If the task is understandable but only partly completed, do not give Content
+        above 59. Do not apply these caps to a genuinely correct, natural short answer
+        that fully completes the task.
+
+      PRONUNCIATION (0-90):
+      - Assess only the audio evidence: intelligibility, clarity, word stress and sound
+        production. Do not deduct pronunciation marks for grammar or vocabulary errors.
+      - Use the general score bands above. Do not assume pronunciation is excellent
+        simply because the words can be recognized.
+
+      ORAL FLUENCY (0-90):
+      - Assess continuity, pace, phrasing, rhythm and disruptive hesitation.
+      - A short response is not automatically weak; judge whether its delivery is
+        smooth and appropriate for the task.
+      - However, do not award a high fluency score solely because a few words were
+        spoken quickly. A disconnected list or abrupt sequence without natural
+        phrasing is not strong fluent communication.
+      - Use the general score bands above and base the score on the actual audio.
+
+      SCORE CONSISTENCY:
+      - Each component must be scored independently from 0 to 90.
+      - The written feedback must explain and agree with the numerical scores.
+      - Do not describe major grammar or word-order problems while awarding a strong
+        Content score.
+      - Do not describe fragmented or unnatural delivery while awarding a strong
+        Oral Fluency score.
+      - Do not let good pronunciation or fast delivery compensate for failure to
+        complete the communication task.
+      - The application calculates Overall as Content 40%, Pronunciation 30% and
+        Oral Fluency 30%. Do not manipulate component scores to force a desired
+        overall result.
+
+      NO-SPEECH RULE:
+      If the audio is silent, contains only background noise, or has no recognizable
+      student speech, set content, pronunciation, fluency and overall to 0; set
+      userTranscript to "[No speech detected]"; explain that no speech was heard; and
+      return an empty wordAnalysis array.
+
+      FEEDBACK:
+      - Give a short, useful overall summary in clear English.
+      - pronunciation feedback must discuss only pronunciation.
+      - fluency feedback must discuss only oral fluency.
+      - content feedback must explain task fulfilment, appropriateness, grammar and
+        vocabulary, with specific examples from the student's response where possible.
+      - Give practical next steps suitable for ${respondSituation!.level}.
+      - Keep feedback supportive and proportionate. For A1/A2, use simple English and
+        focus on one or two achievable improvements.
+      - Do not compare the student with a PTE 79+ target or call the result an official score.
+
+      WORD-LEVEL ANALYSIS:
+      There is no single required spoken script for this task. The student may use many
+      different valid responses. Do NOT compare the transcript word by word with the
+      model answer and do NOT create a target-text heatmap. Return an empty wordAnalysis array.
+
+      Return a JSON object with:
+      - userTranscript (string)
+      - pronunciation (number, 0-90)
+      - fluency (number, 0-90)
+      - content (number, 0-90)
+      - overall (number, 0-90; provisional only, the application recalculates it)
+      - feedback (string)
+      - sectionFeedback (object with pronunciation, fluency, content strings)
+      - breakdown (object with pronunciation, fluency, content numbers)
+      - wordAnalysis (empty array)
+    `
   : `
       Act as a strict professional PTE Academic examiner and coach.
       Task Type: ${questionType}
@@ -315,8 +492,17 @@ const prompt = isDescribeImageTask
     let rawText = response.text || "{}";
     rawText = rawText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
     const res = JSON.parse(rawText);
+    const overall = isRespondSituationTask
+      ? Math.round(
+          (Number(res.content) || 0) * 0.40 +
+          (Number(res.pronunciation) || 0) * 0.30 +
+          (Number(res.fluency) || 0) * 0.30
+        )
+      : res.overall;
+
     return {
       ...res,
+      overall,
       sectionFeedback: res.sectionFeedback || null,
       breakdown: res.breakdown || {
         pronunciation: res.pronunciation || 0,
@@ -327,6 +513,275 @@ const prompt = isDescribeImageTask
     };
   } catch (error) {
     console.error("AI Speech Analysis Error:", error);
+    throw error;
+  }
+};
+
+/**
+ * Dedicated CEFR-based evaluator for Summarize Group Discussion.
+ * This evaluator is intentionally isolated from the shared PTE speaking evaluator.
+ */
+export type SummarizeGroupDiscussionLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
+export const analyzeSummarizeGroupDiscussion = async (
+  audioUri: string,
+  topic: string,
+  discussionTranscript: string,
+  keyPoints: string[],
+  modelAnswer: string,
+  level: SummarizeGroupDiscussionLevel
+) => {
+  try {
+    if (!audioUri) throw new Error("No audio URI provided");
+    if (!discussionTranscript?.trim()) throw new Error("No discussion transcript provided");
+    if (!Array.isArray(keyPoints) || keyPoints.length === 0) {
+      throw new Error("No discussion key points provided");
+    }
+    if (!modelAnswer?.trim()) throw new Error("No discussion model answer provided");
+
+    const base64Audio = await FileSystem.readAsStringAsync(audioUri, {
+      encoding: 'base64',
+    });
+
+    const prompt = `
+      Act as an experienced and fair spoken-English teacher assessing a
+      SUMMARIZE GROUP DISCUSSION task.
+
+      LEARNER CEFR LEVEL: ${level}
+      DISCUSSION TOPIC: "${topic}"
+
+      ORIGINAL DISCUSSION TRANSCRIPT:
+      """
+      ${discussionTranscript}
+      """
+
+      IMPORTANT KEY POINTS FROM THE DISCUSSION:
+      ${keyPoints.map((point, index) => `${index + 1}. ${point}`).join('\n')}
+
+      MODEL SUMMARY (REFERENCE ONLY):
+      """
+      ${modelAnswer}
+      """
+
+      STUDENT'S SPOKEN RESPONSE:
+      Listen to the supplied audio and first transcribe the student's actual words.
+
+      CORE TASK ASSESSMENT:
+      1. Assess how accurately the student understands and summarises the discussion.
+      2. Identify the main viewpoints expressed by the different speakers and assess
+         whether the student communicates the important viewpoints and information.
+      3. Assess whether the student preserves the meaning of the speakers and avoids
+         confusing, contradicting or inventing their opinions.
+      4. Consider whether the student connects or contrasts viewpoints where this is
+         appropriate to the learner's CEFR level.
+      5. The key points are a marking guide, not a mandatory word list. Award credit
+         for accurate paraphrases and other wording that communicates the same meaning.
+      6. The model summary is an example only. It is NOT a script. Do not require the
+         student to reproduce its wording or include every detail when the main meaning
+         has been communicated appropriately for the learner's level.
+      7. Do not award a high Content score merely because the student mentions several
+         topic words. The response must communicate meaningful and accurate information.
+      8. Do not invent speech, omissions, errors or interpretations that cannot be
+         supported by the recording and original discussion.
+
+      CEFR EXPECTATIONS — APPLY THE ${level} STANDARD:
+      - A1: Reward basic understanding of the topic and simple, relevant statements
+        about one or more important ideas. Short phrases and simple sentences are
+        acceptable. Do not expect a complete synthesis of every speaker's viewpoint.
+      - A2: Reward a simple, understandable summary of the main topic and important
+        familiar information. Simple connected sentences are appropriate. Do not expect
+        sophisticated comparisons or complex language.
+      - B1: Expect the main viewpoints and relevant supporting information to be
+        communicated in clear connected speech. Some linking or comparison is expected.
+      - B2: Expect a well-developed summary covering the important viewpoints and their
+        relationships, with clear organisation and good language control.
+      - C1: Expect a coherent and accurate synthesis of the discussion, including
+        significant contrasts, reasons and relationships, expressed fluently and precisely.
+      - C2: Expect a complete, nuanced and highly accurate synthesis that preserves the
+        speakers' intended meanings and subtle relationships with natural, precise speech.
+
+      SCORING (0-90):
+      CONTENT:
+      - Assess understanding, accuracy, relevance and coverage of the discussion.
+      - Judge completeness against the stated CEFR level, not against an advanced-level
+        expectation for every learner.
+      - Do not penalise an A1/A2 learner simply for omitting secondary details or for
+        using simple language when the main meaning is communicated.
+      - Penalise significant misunderstandings, invented claims or confusion about
+        which speaker expressed an important viewpoint.
+      - A list of disconnected keywords is not a meaningful summary.
+
+      PRONUNCIATION:
+      - Assess intelligibility, clarity, word stress and sound production from the audio.
+      - Do not penalise a non-native accent by itself.
+      - Do not deduct pronunciation marks for grammar or vocabulary errors.
+
+      ORAL FLUENCY:
+      - Assess continuity, pace, phrasing, rhythm and disruptive hesitation.
+      - Judge fluency in relation to the response required at ${level}.
+      - Do not reward speed alone or penalise a concise response merely because it is short.
+
+      OVERALL SCORE:
+      - Score Content, Pronunciation and Oral Fluency independently from 0 to 90.
+      - The application calculates Overall as Content 40%, Pronunciation 30% and
+        Oral Fluency 30%. Provide component scores that honestly reflect the recording.
+      - These scores are app learning indicators, not official Pearson scores and not
+        a reproduction of Pearson's proprietary scoring algorithm.
+      - Do not compare the learner with PTE 79+, an official examination target, or
+        expectations above the stated CEFR level.
+
+      NO-SPEECH RULE:
+      If the audio is silent, contains only background noise, or has no recognizable
+      student speech, set content, pronunciation and fluency to 0 and userTranscript to
+      "[No speech detected]". Explain that no speech was heard.
+
+      FEEDBACK:
+      - Give a short, supportive overall summary in clear English.
+      - Provide separate Content, Pronunciation and Oral Fluency feedback.
+      - Content feedback must identify what the student understood well and which
+        important viewpoint or meaning needs attention, using specific examples where
+        possible.
+      - Give practical next steps suitable for ${level}.
+      - For A1/A2, use simple English and focus on one or two achievable improvements.
+      - Keep the written feedback consistent with the numerical scores.
+
+      WORD-LEVEL PRONUNCIATION AND SPOKEN GRAMMAR ANALYSIS (HEATMAP):
+      This task allows students to summarise ideas in their own words. Therefore:
+      - NEVER compare the student's wording with the discussion transcript, key points,
+        or model answer to decide whether the student's wording is correct.
+      - Analyse the words and sentences the student ACTUALLY SPOKE. Use the supplied
+        audio and the full spoken context as evidence.
+      - Include every clearly identifiable spoken word, in the order spoken, in
+        wordAnalysis. Include small grammar words such as articles, prepositions and
+        auxiliary verbs. Use the correctly recognised spelling of each spoken word.
+      - Check each spoken word for BOTH pronunciation and grammatical use in context.
+      - Set health to "good" when the word is intelligible, its pronunciation is
+        reasonably clear, and it is grammatically appropriate in the spoken sentence.
+      - Set health to "bad" when there is clear evidence that the word was mispronounced,
+        garbled, or not completed in a way that affects intelligibility, OR when the
+        word is clearly grammatically incorrect in the sentence the student spoke.
+      - For a grammar error, flag the word or words that cause the error. Do not mark
+        every word in the sentence as wrong when only one or two words cause the problem.
+      - Set health to "uncertain" when the audio or spoken context does not allow a
+        reliable judgement. Do not guess and do not mark uncertain words as bad.
+      - For every bad word, give a short explanation in SIMPLE, CLEAR ENGLISH that tells
+        the learner exactly why it is wrong. Start the label with "Pronunciation:" or
+        "Grammar:" so the learner can identify the type of mistake. For grammar, explain
+        the correction in plain English where possible. For example:
+          * "Grammar: Do not use 'a' before the plural word 'clothes'."
+          * "Grammar: Use 'are' because the subject is plural."
+          * "Pronunciation: The ending sound is missing."
+      - If a word has both a pronunciation and grammar problem, explain both briefly.
+      - For uncertain words, give a short, simple reason why they cannot be judged.
+        For good words, label may be an empty string.
+      - Do not mark a word wrong just because the student uses different vocabulary,
+        gives a different example, or expresses an idea differently from the model answer.
+      - Do not penalise acceptable spoken English, natural short forms, self-corrections,
+        or incomplete sentence fragments unless there is a clear grammar mistake.
+      - Do not create heatmap entries for words the student did not say.
+      - If no recognizable speech is present, return an empty wordAnalysis array.
+
+      Return a JSON object with:
+      - userTranscript (string)
+      - pronunciation (number, 0-90)
+      - fluency (number, 0-90)
+      - content (number, 0-90)
+      - overall (number, 0-90; the application recalculates it)
+      - feedback (string)
+      - sectionFeedback (object with pronunciation, fluency, content strings)
+      - breakdown (object with pronunciation, fluency, content numbers)
+      - wordAnalysis (array of objects with word, health and label)
+    `;
+
+    const ai = getAI();
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: [
+        { text: prompt },
+        { inlineData: { mimeType: "audio/mp3", data: base64Audio } }
+      ],
+      config: {
+        responseMimeType: "application/json",
+        maxOutputTokens: 5000,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            userTranscript: { type: Type.STRING },
+            pronunciation: { type: Type.NUMBER },
+            fluency: { type: Type.NUMBER },
+            content: { type: Type.NUMBER },
+            overall: { type: Type.NUMBER },
+            feedback: { type: Type.STRING },
+            sectionFeedback: {
+              type: Type.OBJECT,
+              properties: {
+                pronunciation: { type: Type.STRING },
+                fluency: { type: Type.STRING },
+                content: { type: Type.STRING }
+              },
+              required: ["pronunciation", "fluency", "content"]
+            },
+            breakdown: {
+              type: Type.OBJECT,
+              properties: {
+                pronunciation: { type: Type.NUMBER },
+                fluency: { type: Type.NUMBER },
+                content: { type: Type.NUMBER }
+              },
+              required: ["pronunciation", "fluency", "content"]
+            },
+            wordAnalysis: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  word: { type: Type.STRING },
+                  health: { type: Type.STRING },
+                  label: { type: Type.STRING }
+                },
+                required: ["word", "health"]
+              }
+            }
+          },
+          required: ["userTranscript", "pronunciation", "fluency", "content", "overall", "feedback", "sectionFeedback", "breakdown", "wordAnalysis"]
+        }
+      }
+    });
+
+    let rawText = response.text || "{}";
+    rawText = rawText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    const result = JSON.parse(rawText);
+
+    const pronunciation = Math.max(0, Math.min(90, Number(result.pronunciation) || 0));
+    const fluency = Math.max(0, Math.min(90, Number(result.fluency) || 0));
+    const content = Math.max(0, Math.min(90, Number(result.content) || 0));
+    const overall = Math.round(content * 0.40 + pronunciation * 0.30 + fluency * 0.30);
+
+    return {
+      ...result,
+      pronunciation,
+      fluency,
+      content,
+      overall,
+      sectionFeedback: result.sectionFeedback || null,
+      breakdown: {
+        pronunciation,
+        fluency,
+        content
+      },
+      wordAnalysis: Array.isArray(result.wordAnalysis)
+        ? result.wordAnalysis
+            .filter((item: any) => item && typeof item.word === "string" && item.word.trim())
+            .map((item: any) => ({
+              word: item.word.trim(),
+              health: item.health === "bad" || item.health === "uncertain" ? item.health : "good",
+              label: typeof item.label === "string" ? item.label : ""
+            }))
+        : []
+    };
+  } catch (error) {
+    console.error("SGD Speech Analysis Error:", error);
     throw error;
   }
 };
@@ -409,7 +864,7 @@ export const synthesizeSpeech = async (text: string): Promise<string | null> => 
 export const analyzeEssay = async (
   essay: string,
   essayTopic: string,
-  level: 'A1' | 'A2' | 'B1' | 'B1+' | 'C1' | 'C2'
+  level: 'A1' | 'A2' | 'B1' | 'B2' | 'B1+' | 'C1' | 'C2'
 ) => {
   try {
     const isBeginnerLevel = level === 'A1' || level === 'A2';
@@ -820,17 +1275,135 @@ export const analyzeSummarizeWritten = async (
   }
 };
 
-export const analyzeWriting = async (userSummary: string, originalTranscript: string, taskType: string) => {
+export const analyzeWriting = async (
+  userSummary: string,
+  originalTranscript: string,
+  taskType: string,
+  level: 'A1' | 'A2' | 'B1' | 'B1+' | 'C1' | 'C2'
+) => {
   try {
-    const prompt = `
-      Act as a strict professional PTE Academic examiner and expert coach. 
+    const isBeginnerLevel = level === 'A1' || level === 'A2';
+
+    const prompt = isBeginnerLevel
+      ? `
+      Act as a kind, supportive English teacher assessing a beginner learner.
+
+      TASK TYPE: ${taskType}
+      LEARNER LEVEL: ${level}
+
+      SOURCE TRANSCRIPT:
+      "${originalTranscript}"
+
+      STUDENT'S SUMMARY:
+      "${userSummary}"
+
+      ASSESSMENT APPROACH:
+      - Assess the student's understanding of the spoken source and their ability
+        to communicate its main message in written English.
+      - Apply expectations suitable for ${level}, not PTE Academic examination standards.
+      - Reward clear basic meaning, relevant key information and understandable
+        simple sentences.
+      - Accept simple vocabulary and basic sentence structures when they communicate
+        the message successfully.
+      - Do not require a PTE word count, a particular number of sentences, advanced
+        vocabulary, complex grammar or formal academic writing.
+      - Do not compare the student with PTE, Pearson or a 79+ target.
+      - Do not invent information or language errors that are not present in the
+        student's response.
+      - Treat all scores as learning-progress indicators for this app, not official
+        examination scores.
+
+      SCORE THESE SEVEN AREAS FROM 0 TO 90:
+
+      1. CONTENT — assess meaning, not keyword matching:
+         - First identify the source's central message and its most important
+           supporting ideas.
+         - Check whether the student communicates those ideas accurately and
+           shows how they relate to one another.
+         - Mentioning several relevant words or topics is not enough for a high
+           Content score. The response must communicate meaningful information
+           about those topics.
+         - Give credit for accurate paraphrases and simple wording. Do not require
+           the student to copy the source or the model answer.
+         - Do not give credit for an idea merely because a related keyword appears.
+           Check the meaning of the complete phrase or sentence.
+         - Do not penalise basic grammar in the Content score unless the errors
+           make the intended meaning unclear or change the source's meaning.
+         - Do not invent details or assume that an unclear sentence communicates
+           an idea that the student has not expressed.
+
+         CONTENT SCORE GUIDANCE:
+         - 0-15: No meaningful understanding is shown, or the response is unrelated.
+         - 16-30: A few relevant words or isolated details appear, but the main
+           message is missing or substantially misunderstood.
+         - 31-45: Some relevant ideas are communicated, but important information
+           is missing, confused or expressed so unclearly that the message is weak.
+         - 46-60: The main topic is understood and some important information is
+           communicated, but the central message or relationships between ideas
+           are only partly clear.
+         - 61-75: The main message is mostly clear and several important details
+           are accurately explained or connected, with some omissions or imprecision.
+         - 76-90: The main message and the most important supporting ideas are
+           communicated accurately and clearly, including their relationships.
+         These bands are guidance, not automatic keyword counts. Choose the score
+         that best reflects the meaning actually communicated.
+
+      2. Form: Whether the response is clear and suitable as a short summary at
+         the learner's level. Do not apply a fixed word-count or sentence-count rule.
+      3. Grammar: Accuracy of basic sentence construction, word order and tense.
+         Assess the errors that are actually present; do not invent missing words
+         or grammatical mistakes.
+      4. Vocabulary: Appropriate and accurate word choice for ${level}. Reward
+         useful, correctly used basic vocabulary; do not demand advanced synonyms.
+      5. Spelling: Accuracy of spelling. Do not invent spelling mistakes.
+      6. Structure: Whether the ideas are expressed in a clear, understandable
+         order and whether the reader can follow the student's meaning.
+      7. Linguistic Range: The range of words and sentence patterns expected at
+         ${level}. A simple but accurate response can score well.
+
+      OVERALL SCORE:
+      - Give a fair overall learning-progress score from 0 to 90.
+      - Consider the student's level and the complete response.
+      - Content must reflect the accuracy and completeness of the meaning actually
+        communicated; do not inflate it because the student mentions many source
+        keywords.
+      - Do not let minor language errors outweigh a summary that communicates the
+        main message accurately.
+      - Do not reward fluent language if the summary misunderstands the source.
+      - Keep the category scores consistent with the written feedback. If the
+        Content score is limited because key relationships are unclear, explain
+        that specifically in the Content feedback.
+
+      FEEDBACK:
+      - Write a short, encouraging overall summary in simple English.
+      - Provide useful feedback for all seven assessment areas.
+      - Keep advice suitable for an A1/A2 learner and focus on a few achievable
+        improvements.
+      - Explain what the student did well and what they can try next.
+      - Do not mention PTE, Pearson, official examination scores or high-score targets.
+
+      MODEL ANSWER:
+      - Write a clear, accurate short summary of the source suitable for ${level}.
+      - Use common vocabulary and simple sentence structures.
+      - Do not require the student to reproduce this wording exactly.
+
+      Return the result as a JSON object with:
+      - overall (number, 0-90)
+      - feedback (string, summary)
+      - sectionFeedback (object with keys: content, grammar, vocabulary, spelling, structure, form, linguisticRange. Each value is a helpful coaching string)
+      - breakdown (object with keys: grammar, vocabulary, spelling, content, structure, form, linguistic)
+      - modelAnswer (string)
+      `
+      : `
+      Act as a strict professional PTE Academic examiner and expert coach.
       Task Type: ${taskType}
+      Learner Level: ${level}
       Source Text/Prompt: "${originalTranscript}"
       Student Response: "${userSummary}"
-      
+
       Your Task:
-      Analyze the student's response based on the official PTE Academic scoring rubric (0-90 scale).
-      
+      Analyze the student's response based on the official PTE Academic scoring rubric (0-90 scale), applying fair expectations for ${level}.
+
       Scoring Criteria (Strictly Adhere to PTE Standards):
       1. Content (0-90): Does the response cover all key points of the source text?
       2. Form (0-90): Does it meet word count requirements? (Summarize Written: 5-75 words, exactly 1 sentence. Essay: 200-300 words).
@@ -839,7 +1412,7 @@ export const analyzeWriting = async (userSummary: string, originalTranscript: st
       5. Spelling (0-90): Consistency and accuracy.
       6. Structure (0-90): Logical flow and coherence.
       7. Linguistic Range (0-90): Complexity and variety of sentence structures.
-      
+
       Feedback Requirements:
       - Summary Feedback (3-4 sentences): A professional overview. Explicitly state how this response compares to a PTE "High Score" (79+) target.
       - Section Feedback (Plain English Coaching):
@@ -847,15 +1420,15 @@ export const analyzeWriting = async (userSummary: string, originalTranscript: st
         * Use simple, actionable language.
         * ALWAYS refer back to specific PTE requirements.
         * Explain exactly WHAT to do to improve (e.g., "To improve your Vocabulary score, replace common words like 'good' with academic synonyms like 'beneficial' or 'advantageous'").
-      
+
       Return the result as a JSON object with:
       - overall (number, 0-90)
       - feedback (string, summary)
       - sectionFeedback (object with keys: content, grammar, vocabulary, spelling, structure, form, linguisticRange. Each value is a detailed coaching string)
       - breakdown (object with keys: grammar, vocabulary, spelling, content, structure, form, linguistic)
       - modelAnswer (string): Write a top-scoring (90/90) model response for this prompt.
-    `;
 
+    `;
     const ai = getAI();
     const response = await ai.models.generateContent({
       model: "gemini-3.8-flash",

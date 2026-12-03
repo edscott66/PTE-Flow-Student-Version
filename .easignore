@@ -1,4 +1,35 @@
-node_modules/  
-.expo/  
-dist/  
-dist-server/ 
+
+node_modules/
+.expo/
+dist/
+dist-server/
+
+# Protect environment files and credentials
+.env
+.env.local
+
+# Exclude Firestore security rules and audit material
+firestore.rules*
+firestore-access-audit.txt
+firestore-published-rules-*.txt
+firestore-security-*.txt
+firestore-usage-inventory.txt
+
+# Exclude backups and recovery candidates
+*.bak
+*.before-*
+*.backup.*
+
+# Exclude development-only files and generated audio
+generated-audio/
+scripts/
+LiveSprint.tsx.txt
+
+# Exclude temporary build folders
+dist-*/
+eas-archive/
+
+# Preserve all remaining .gitignore exclusions
+.DS_Store
+pte_flow_download/
+expo-env.d.ts
