@@ -28,6 +28,7 @@ import { ANSWER_SHORT_QUESTION_DATA } from '../../constants/answerShortQuestionD
 import { FILL_BLANKS_RW_QUESTIONS } from '../../constants/fillBlanksRWData';
 import { MULTIPLE_CHOICE_SINGLE_QUESTIONS } from '../../constants/multipleChoiceSingleData';
 import { MULTIPLE_CHOICE_LISTENING_MULTI_QUESTIONS } from '../../constants/multipleChoiceListeningMultiData';
+import { LISTENING_MULTIPLE_CHOICE_MULTIPLE_QUESTIONS } from '../../constants/multipleChoiceListeningMultiData_v1';
 import { LISTENING_FILL_BLANKS_QUESTIONS } from '../../constants/listeningFillBlanksData';
 import { SELECT_MISSING_WORD_QUESTIONS } from '../../constants/selectMissingWordData';
 import { HIGHLIGHT_CORRECT_SUMMARY_QUESTIONS } from '../../constants/highlightCorrectSummaryData';
@@ -481,6 +482,27 @@ const REPEAT_SENTENCE_LEVELS: {
   { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
 ];
 
+type ListeningMultipleChoiceCefrLevel =
+  | 'A1'
+  | 'A2'
+  | 'B1'
+  | 'B2'
+  | 'C1'
+  | 'C2';
+
+const LISTENING_MULTIPLE_CHOICE_LEVELS: {
+  level: ListeningMultipleChoiceCefrLevel;
+  firstQuestion: number;
+  lastQuestion: number;
+}[] = [
+  { level: 'A1', firstQuestion: 1, lastQuestion: 25 },
+  { level: 'A2', firstQuestion: 26, lastQuestion: 50 },
+  { level: 'B1', firstQuestion: 51, lastQuestion: 90 },
+  { level: 'B2', firstQuestion: 91, lastQuestion: 130 },
+  { level: 'C1', firstQuestion: 131, lastQuestion: 140 },
+  { level: 'C2', firstQuestion: 141, lastQuestion: 150 },
+];
+
 const READ_ALOUD_LEVELS: {
   level: ReadAloudCefrLevel;
   firstQuestion: number;
@@ -863,7 +885,7 @@ export default function ModuleScreen() {
       'summarize-group-discussion': SUMMARIZE_GROUP_QUESTIONS,
       'respond-to-situation': RESPOND_SITUATION_QUESTIONS,
       'multiple-choice-l-single': MULTIPLE_CHOICE_SINGLE_QUESTIONS,
-      'multiple-choice-l-multi': MULTIPLE_CHOICE_LISTENING_MULTI_QUESTIONS,
+      'multiple-choice-l-multi': [...LISTENING_MULTIPLE_CHOICE_MULTIPLE_QUESTIONS],
       'fill-blanks-listening': LISTENING_FILL_BLANKS_QUESTIONS,
       'personal-intro': [{ id: 'pi1', type: 'personal-intro', prompt: 'Please introduce yourself. This is not scored but will be sent to institutions.' }],
     };
@@ -884,6 +906,8 @@ export default function ModuleScreen() {
   const [selectedSummarizeSpokenLevel, setSelectedSummarizeSpokenLevel] = useState<SummarizeSpokenCefrLevel | null>(null);
   const [readAloudIndexView, setReadAloudIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
   const [selectedReadAloudLevel, setSelectedReadAloudLevel] = useState<ReadAloudCefrLevel | null>(null);
+  const [listeningMultipleChoiceIndexView, setListeningMultipleChoiceIndexView] =useState<'levels' | 'questions' | 'practice'>('levels');
+  const [selectedListeningMultipleChoiceLevel, setSelectedListeningMultipleChoiceLevel] = useState<ListeningMultipleChoiceCefrLevel | null>(null);
   const [repeatSentenceIndexView, setRepeatSentenceIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
   const [summarizeGroupIndexView, setSummarizeGroupIndexView] = useState<'levels' | 'questions' | 'practice'>('levels');
   const [selectedSummarizeGroupLevel, setSelectedSummarizeGroupLevel] = useState<SummarizeGroupCefrLevel | null>(null);
@@ -1047,7 +1071,7 @@ const animatedImageStyle = useAnimatedStyle<ImageStyle>(() => ({
 
   // Keep the active question visible in the horizontal section progress bar.
   useEffect(() => {
-    if (id === 'essay' || id === 'summarize-written' || id === 'summarize-spoken' || id === 'read-aloud' || id === 'repeat-sentence' || id === 'describe-image' || id === 'answer-short-question' || id === 'write-dictation' || id === 'retell-lecture' || id === 'respond-to-situation' || id === 'summarize-group-discussion') {
+    if (id === 'essay' || id === 'summarize-written' || id === 'summarize-spoken' || id === 'read-aloud' || id === 'repeat-sentence' || id === 'describe-image' || id === 'answer-short-question' || id === 'write-dictation' || id === 'retell-lecture' || id === 'respond-to-situation' || id === 'summarize-group-discussion' || id === 'multiple-choice-l-multi') {
       progressScrollRef.current?.scrollTo({
         x: Math.max(0, currentIndex * 46 - 100),
         animated: true,
@@ -3548,6 +3572,166 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
     );
   }
 
+
+  if (id === 'multiple-choice-l-multi' && listeningMultipleChoiceIndexView === 'levels') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>Listening – Multiple Choice (Multiple)</Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: colors.text, marginBottom: 8 }}>
+            Choose a CEFR Level
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 20 }}>
+            Choose a difficulty level to see the available listening questions.
+          </Text>
+
+          {LISTENING_MULTIPLE_CHOICE_LEVELS.map(({ level, firstQuestion, lastQuestion }) => {
+            const levelQuestions = questions.filter(
+              question => question.cefrLevel === level
+            );
+
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => {
+                  setSelectedListeningMultipleChoiceLevel(level);
+                  setListeningMultipleChoiceIndexView('questions');
+                }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: colors.surface,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  borderRadius: 16,
+                  padding: 18,
+                  marginBottom: 12,
+                }}
+              >
+                <View style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 14,
+                  backgroundColor: colors.primary + '15',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 15,
+                }}>
+                  <Text style={{ color: colors.primary, fontSize: 17, fontWeight: 'bold' }}>
+                    {level}
+                  </Text>
+                </View>
+
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: 'bold', marginBottom: 4 }}>
+                    {getCefrLevelLabel(level)}
+                  </Text>
+                  <Text style={{ color: colors.subtext, fontSize: 13 }}>
+                    Questions {firstQuestion}–{lastQuestion} · {levelQuestions.length} questions
+                  </Text>
+                </View>
+
+                <MaterialCommunityIcons name="chevron-right" size={25} color={colors.subtext} />
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (
+    id === 'multiple-choice-l-multi' &&
+    listeningMultipleChoiceIndexView === 'questions' &&
+    selectedListeningMultipleChoiceLevel
+  ) {
+    const selectedLevelInfo = LISTENING_MULTIPLE_CHOICE_LEVELS.find(
+      item => item.level === selectedListeningMultipleChoiceLevel
+    );
+
+    const selectedLevelQuestions = questions
+      .map((question, originalIndex) => ({ question, originalIndex }))
+      .filter(({ question }) => question.cefrLevel === selectedListeningMultipleChoiceLevel);
+
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity onPress={() => setListeningMultipleChoiceIndexView('levels')}>
+              <MaterialCommunityIcons name="arrow-left" size={28} color="#334155" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>
+              {selectedListeningMultipleChoiceLevel} Questions
+            </Text>
+          </View>
+          <View style={styles.headerRight} />
+        </View>
+
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
+          <Text style={{ fontSize: 14, lineHeight: 21, color: colors.subtext, marginBottom: 18 }}>
+            {selectedLevelInfo
+              ? `Questions ${selectedLevelInfo.firstQuestion}–${selectedLevelInfo.lastQuestion}. Select a topic to begin.`
+              : 'Select a topic to begin.'}
+          </Text>
+
+          {selectedLevelQuestions.map(({ question, originalIndex }) => (
+            <TouchableOpacity
+              key={String(question.id)}
+              onPress={() => {
+                scrollToQuestion(originalIndex);
+                setListeningMultipleChoiceIndexView('practice');
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 12,
+                padding: 15,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{
+                width: 42,
+                height: 42,
+                borderRadius: 12,
+                backgroundColor: colors.primary + '15',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>
+                  {question.id}
+                </Text>
+              </View>
+
+              <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>
+                {question.title || `Question ${question.id}`}
+              </Text>
+
+              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subtext} />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+
   if (id === 'read-aloud' && readAloudIndexView === 'levels') {
     return (
       <SafeAreaView style={styles.container}>
@@ -4727,7 +4911,16 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
       <View style={styles.header}>
         <View style={styles.headerLeft}>
             <TouchableOpacity onPress={() => {
-              if (id === 'read-aloud' && readAloudIndexView === 'practice') {
+              if (id === 'multiple-choice-l-multi' && listeningMultipleChoiceIndexView === 'practice') {
+                stopTimer();
+                Speech.stop();
+                setListeningMultipleChoiceIndexView('questions');
+              } else if (
+                id === 'multiple-choice-l-multi' &&
+                listeningMultipleChoiceIndexView === 'questions'
+              ) {
+                setListeningMultipleChoiceIndexView('levels');
+              } else if (id === 'read-aloud' && readAloudIndexView === 'practice') {
                 stopTimer();
                 Speech.stop();
                 setReadAloudIndexView('questions');
@@ -4816,7 +5009,7 @@ const FeedbackRow = ({label, text, isIncorrect}: {label: string, text: string, i
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.jumpToScroll}
             onContentSizeChange={() => {
-              if (id === 'essay' || id === 'summarize-written' || id === 'summarize-spoken' || id === 'read-aloud' || id === 'repeat-sentence' || id === 'describe-image' || id === 'answer-short-question' || id === 'write-dictation' || id === 'retell-lecture' || id === 'respond-to-situation' || id === 'summarize-group-discussion') {
+              if (id === 'essay' || id === 'summarize-written' || id === 'summarize-spoken' || id === 'read-aloud' || id === 'repeat-sentence' || id === 'describe-image' || id === 'answer-short-question' || id === 'write-dictation' || id === 'retell-lecture' || id === 'respond-to-situation' || id === 'summarize-group-discussion' || id === 'multiple-choice-l-multi') {
                 progressScrollRef.current?.scrollTo({
                   x: Math.max(0, currentIndex * 46 - 100),
                   animated: false,
